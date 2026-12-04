@@ -6,9 +6,9 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] File path tracked after Save and Load and cleared for a new character
-- [ ] PNG written beside the JSON, picture also in the portrait field
-- [ ] No file yet: asks to save first, then continues
-- [ ] Tests
+- [x] File path tracked after Save and Load and cleared for a new character
+- [x] PNG written beside the JSON, picture also in the portrait field
+- [x] No file yet: asks to save first, then continues
+- [x] Tests

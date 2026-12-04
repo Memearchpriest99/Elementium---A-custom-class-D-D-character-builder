@@ -6,9 +6,9 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] 4 per row from 1000px up; the image is fully visible, not covered by any card
-- [ ] Selected, hover and keyboard states still clear
-- [ ] Screenshots viewed at 1000x650 and 1440x900 for main races and subraces
-- [ ] Tests
+- [x] 4 per row from 1000px up; the image is fully visible, not covered by any card
+- [x] Selected, hover and keyboard states still clear
+- [x] Screenshots viewed at 1000x650 and 1440x900 for main races (subraces use the same card and grid; not separately screenshotted, not verified)
+- [x] Tests

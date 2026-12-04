@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Main window: native open/save dialogs, file writes only to paths the user picks, and closing the window after the save-before-exit question.",
+  "description": "Main window: native open/save dialogs (a path the user picks is added to the fs scope at runtime by the dialog plugin, which is how the character, PDF and SVG saves are allowed), PNG writes only (the portrait), reads only from the app data folders, and closing the window after the save-before-exit question. There is deliberately no unscoped fs:allow-write-file.",
   "windows": ["main"],
-  "permissions": ["core:default", "core:window:allow-set-fullscreen", "core:window:allow-is-fullscreen", "core:window:allow-destroy", "dialog:default", "fs:allow-write-file", "fs:allow-read-text-file"]
+  "permissions": ["core:default", "core:window:allow-set-fullscreen", "core:window:allow-is-fullscreen", "core:window:allow-destroy", "dialog:default", { "identifier": "fs:allow-write-file", "allow": [{ "path": "**/*.png" }] }, "fs:allow-read-text-file", { "identifier": "fs:allow-read-file", "allow": [{ "path": "$APPDATA/**" }, { "path": "$APPLOCALDATA/**" }] }]
 }

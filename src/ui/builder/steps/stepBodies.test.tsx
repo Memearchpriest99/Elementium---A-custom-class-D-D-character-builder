@@ -71,7 +71,7 @@ describe('Race step', () => {
     for (const b of all) expect(b.querySelector('.race-card-benefit')?.textContent).toBeTruthy();
   });
 
-  it('cards show the race image as background under a scroll-frame stat card, with the silhouette as fallback', () => {
+  it('cards show the race portrait above a separate scroll-frame stat card, with the silhouette as fallback', () => {
     const host = mountStep(RaceStep, newCharacter());
     const all = cards(host, 'race-card');
     let withImage = 0;
@@ -84,8 +84,14 @@ describe('Race step', () => {
         withImage++;
         expect(img.getAttribute('alt')).toBe('');
       }
-      // the stats sit on a scroll-frame card on top of the image
+      // the stats are a separate card below the portrait, never inside or over it
+      const portrait = b.querySelector('.race-card-portrait');
+      expect(portrait?.querySelector('img, .race-art')).not.toBeNull();
       const stats = b.querySelector('.race-card-stats');
+      expect(portrait?.contains(stats!)).toBe(false);
+      expect(
+        portrait!.compareDocumentPosition(stats!) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
       expect(stats?.classList.contains('scroll-frame')).toBe(true);
       expect(stats?.querySelector('.race-card-name')).not.toBeNull();
       expect(stats?.querySelector('.race-card-benefit')).not.toBeNull();

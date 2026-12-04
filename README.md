@@ -13,6 +13,10 @@ Some files are not the author's, so they are left out:
 
 Race portraits in `src/assets/races/` were generated with Dungeons-and-Diffusion by 0xJustin (CreativeML OpenRAIL-M, finetuned from Protogen and Stable Diffusion); the elf, gith and custom lineage portraits are reference pictures supplied by the project owner.
 
+## Portrait model (AI character portraits)
+
+The character page can generate a portrait with Dungeons-and-Diffusion by 0xJustin (CreativeML OpenRAIL-M, finetuned from Protogen and Stable Diffusion), converted to ONNX in three tiers (fp16, int8, int4). The app downloads the chosen tier on first use from the release `models-v1` of this repository; the conversion scripts are in `scripts/imagegen/` and the helper program is `imagegen-helper/` (see `docs/imagegen-helper.md`). Run `pnpm build:helper` before `pnpm tauri build`. The model licence's use restrictions apply to the weights and to anything generated with them.
+
 ## Develop
 
 ```

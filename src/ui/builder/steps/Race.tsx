@@ -31,13 +31,15 @@ function RaceCard({
   const url = raceImageUrl(entry.raceName);
   return (
     <button type="button" className="race-card" aria-pressed={pressed} onClick={onPick}>
-      {url ? (
-        <img className="race-card-image" src={url} alt="" loading="lazy" draggable={false} />
-      ) : (
-        <span className="race-card-fallback">
-          <RaceArt raceName={entry.raceName} />
-        </span>
-      )}
+      <span className="race-card-portrait">
+        {url ? (
+          <img className="race-card-image" src={url} alt="" loading="lazy" draggable={false} />
+        ) : (
+          <span className="race-card-fallback">
+            <RaceArt raceName={entry.raceName} />
+          </span>
+        )}
+      </span>
       <span className="race-card-stats scroll-frame">
         <span className="race-card-name">
           {name}

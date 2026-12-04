@@ -36,6 +36,16 @@ beforeEach(() => {
   location.hash = '';
 });
 
+describe('file path', () => {
+  it('is remembered, and cleared when a character is reset or loaded', async () => {
+    const store = await freshStore();
+    store.getState().setFilePath('C:\\x\\Aang.json');
+    expect(store.getState().filePath).toBe('C:\\x\\Aang.json');
+    store.getState().reset();
+    expect(store.getState().filePath).toBeNull();
+  });
+});
+
 describe('store paths keep the character legal', () => {
   it('update: switching a Spirit to Master clears its Spirit choices and says so', async () => {
     const store = await freshStore();

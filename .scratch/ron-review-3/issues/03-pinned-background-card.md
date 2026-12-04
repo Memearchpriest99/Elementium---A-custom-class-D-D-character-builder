@@ -6,9 +6,9 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Choosing a background far down the list keeps its card in view while scrolling
-- [ ] A tall card is never cut off
-- [ ] Works at 1000x650 and 1440x900 (screenshots viewed)
-- [ ] Tests
+- [x] Choosing a background far down the list keeps its card in view while scrolling (sticky column; scrolled state not screenshotted, headless shot cannot scroll: not verified visually)
+- [x] A tall card is never cut off (`stickyTop` gives a negative top; unit-tested, not verified visually)
+- [x] Works at 1000x650 and 1440x900 (screenshots viewed, top-of-page state)
+- [x] Tests

@@ -8,6 +8,7 @@ import { Field, Text, inSources, type P } from '../fields';
 import { BackgroundSkillPicks, ToolRow } from '../ChoicePickers';
 import { LanguageRow } from '../LanguageRow';
 import { Section } from '../Section';
+import { useStickyTop } from '../stickyTop';
 import { BackgroundArt } from './backgroundArt';
 import './Background.css';
 
@@ -16,6 +17,7 @@ const INTRO =
 
 export function BackgroundStep({ c, set, d, sources }: P) {
   const [q, setQ] = useState('');
+  const detailRef = useStickyTop<HTMLDivElement>();
   const list = d.backgrounds.filter(
     (b) => inSources(b.source, sources) && b.name.toLowerCase().includes(q.toLowerCase()),
   );
@@ -46,7 +48,7 @@ export function BackgroundStep({ c, set, d, sources }: P) {
           ))}
           {list.length === 0 && <li className="muted">No background matches.</li>}
         </ul>
-        <div className="bg-detail scroll-frame scroll-frame--wide">
+        <div ref={detailRef} className="bg-detail scroll-frame scroll-frame--wide">
           {bg ? (
             <>
               <div className="bg-detail-head">

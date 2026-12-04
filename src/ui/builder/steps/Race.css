@@ -8,7 +8,10 @@
 
 .race-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(
+    4,
+    minmax(0, 1fr)
+  ); /* always 4 per row, down to the 1000px minimum window */
   gap: 0.6rem;
 }
 
@@ -26,15 +29,13 @@
   align-items: flex-end;
 }
 
-/* the card: the race image fills it, a scroll-frame stat card sits on the lower part; no image = silhouette on a dark ground */
+/* the card: the portrait on top, a separate scroll-frame stat card below it (never over the image); no image = silhouette on a dark ground */
 .race-card {
-  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  min-height: 15rem;
+  gap: 0.4rem;
+  min-width: 0;
   padding: 0.4rem;
-  overflow: hidden;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -42,6 +43,15 @@
   cursor: pointer;
   text-align: center;
   font: inherit;
+}
+
+.race-card-portrait {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #1a1510;
 }
 
 .race-card:hover {
@@ -77,13 +87,11 @@
 }
 
 .race-card-stats {
-  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
   padding: 0.5rem 0.6rem;
-  /* a more opaque pane than the shared frame so the text stays readable over any image */
-  background: rgba(46, 36, 24, 0.94);
+  flex: 1;
 }
 
 .race-card[aria-pressed='true'] .race-card-name {

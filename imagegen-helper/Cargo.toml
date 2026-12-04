@@ -1,0 +1,30 @@
+[package]
+name = "elementium-imagegen"
+version = "0.1.0"
+edition = "2021"
+description = "Elementium portrait generator helper (ONNX Runtime, DirectML and CPU). Shipped as a Tauri sidecar."
+
+# Not part of the src-tauri workspace: a separate crate that builds into its own target folder.
+[workspace]
+
+[lib]
+name = "elementium_imagegen"
+path = "src/lib.rs"
+
+[[bin]]
+name = "elementium-imagegen"
+path = "src/main.rs"
+
+[dependencies]
+half = "2"
+# ort 2.0.0-rc.12 targets ONNX Runtime 1.24 (the onnxruntime-directml 1.24.x DLL the tiers were measured with); the DLL is loaded at run time
+# (pyke's download CDN is not reachable from every machine, and the DLL must sit next to the exe anyway).
+ort = { version = "=2.0.0-rc.12", default-features = false, features = ["std", "ndarray", "load-dynamic", "directml", "half", "api-24"] }
+png = "0.18"
+regex = "1"
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true

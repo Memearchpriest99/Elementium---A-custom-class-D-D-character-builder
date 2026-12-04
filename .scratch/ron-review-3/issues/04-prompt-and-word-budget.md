@@ -6,9 +6,9 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Every race and background maps to a trained race/class word (test over all of them)
-- [ ] Token count matches the reference CLIP tokenizer on sample prompts
-- [ ] Counter shown in the Appearance box; typing stops at the limit; over-limit old text kept and flagged
-- [ ] Tests
+- [x] Every race and background maps to a trained race/class word (test over all of them)
+- [x] Token count matches the reference CLIP tokenizer on sample prompts
+- [x] Counter shown in the Appearance box; typing stops at the limit; over-limit old text kept and flagged
+- [x] Tests

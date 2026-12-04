@@ -36,6 +36,7 @@ New findings go in the matching `docs/` file (not here); update `docs/status.md`
 | `docs/builder-and-export.md` | character builder, 5e snapshot, languages, PDF sheet (`core/character`, `export`) |
 | `docs/class-design.md` | class levels 1-20, Chi, Ward, Calling features, Spirit and Weaver wiring |
 | `docs/tree-content.md` | `abilities.json` / `docs/design/Skill_Tree.md` rules |
+| `docs/imagegen-helper.md` | the portrait generator sidecar (`imagegen-helper/`, ONNX Runtime DirectML/CPU, JSON-lines protocol, `pnpm build:helper`) |
 | `docs/sim-overview.md` | balance sim engine and bands (`src/sim`) |
 | `docs/sim-v2.md` | six-axis balance model (damage, survivability, support, control, mobility, utility), build specs for all 118 subclasses, class-weighted baseline, Elementium compiler and radar profile (`src/sim/v2`) |
 | `docs/sim-data.md` | 5e class/subclass/spell snapshot for the sim (`pnpm snapshot:classes`, `src/data/5e/classes.json`, `spells.json`) |

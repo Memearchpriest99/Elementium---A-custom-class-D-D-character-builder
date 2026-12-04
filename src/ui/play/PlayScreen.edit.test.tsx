@@ -166,6 +166,23 @@ describe('PlayScreen tabs, notes and identity', () => {
     }
   });
 
+  it('the Appearance box shows words left, stops typing at the limit and keeps older over-limit text flagged', () => {
+    const host = mountPlay();
+    click(tab(host, 'Backstory & notes'));
+    const box = () => host.querySelector('textarea')!;
+    const count = () => host.querySelector('.appearance-count')!;
+    expect(count().textContent).toMatch(/^\d+ words left$/);
+    typeInto(box(), 'tall '.repeat(200));
+    expect(state().character.appearance).toBe('');
+    const long = 'tall '.repeat(60).trim();
+    act(() => state().update((ch) => ({ ...ch, appearance: long })));
+    expect(count().getAttribute('data-over')).toBe('true');
+    typeInto(box(), long + ' more');
+    expect(state().character.appearance).toBe(long);
+    typeInto(box(), long.slice(5));
+    expect(state().character.appearance).toBe(long.slice(5));
+  });
+
   it('appearance and notes edits are stored in the character and the autosave', () => {
     const host = mountPlay();
     click(tab(host, 'Backstory & notes'));

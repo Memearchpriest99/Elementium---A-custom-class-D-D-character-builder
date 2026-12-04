@@ -14,9 +14,13 @@
   .bg-layout {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   }
-  .bg-detail {
+  /* two classes: .scroll-frame sets position: relative and would otherwise win by load order */
+  .bg-layout > .bg-detail {
     position: sticky;
-    top: 0.5rem;
+    top: var(
+      --sticky-top,
+      0.5rem
+    ); /* set by useStickyTop: negative for a card taller than the window */
   }
 }
 

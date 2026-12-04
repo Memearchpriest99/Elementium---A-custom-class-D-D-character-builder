@@ -1,19 +1,12 @@
 import type { Character } from '../../core/character/character';
+import { AppearanceBox } from './AppearanceBox';
 import type { Update } from './PlayScreen';
 
 /** Free text the player keeps: appearance, notes and the wide backstory box. Each keystroke autosaves through the store. */
 export function PlayNotes({ c, update }: { c: Character; update: Update }) {
   return (
     <div className="play-grid">
-      <label className="scroll-frame play-card play-text scroll-frame--wide">
-        <h2>Appearance</h2>
-        <textarea
-          rows={6}
-          value={c.appearance}
-          placeholder="Height, build, clothes, distinguishing marks…"
-          onChange={(e) => update((ch) => ({ ...ch, appearance: e.target.value }))}
-        />
-      </label>
+      <AppearanceBox c={c} update={update} />
       <label className="scroll-frame play-card play-text scroll-frame--wide">
         <h2>Notes</h2>
         <textarea

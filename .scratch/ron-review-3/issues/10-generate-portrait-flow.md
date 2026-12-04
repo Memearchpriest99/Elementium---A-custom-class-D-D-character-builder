@@ -6,9 +6,9 @@
 
 **Blocked by:** 04 Prompt builder; 06 Generation helper; 07 Hardware check; 08 Download manager; 09 Remember the JSON path
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] End to end on this machine: button to portrait to Use it saves PNG and portrait
-- [ ] Discard keeps the old portrait; Generate another gives a new image
-- [ ] Cancel works at every stage; licence credit shown
-- [ ] Screenshots viewed; tests for the flow logic
+- [x] End to end on this machine: button to portrait to Use it saves PNG and portrait (verified twice in the built exe over CDP and UI Automation: real fp16 generation on the GPU, Use it, name.png beside the JSON; scopes confirmed)
+- [x] Discard keeps the old portrait; Generate another gives a new image
+- [x] Cancel works at every stage (checking, choosing, download, generation: tested); licence credit shown
+- [x] Screenshots viewed (dialog states choose, generating, preview via the dev hash #portrait=<phase>; the others not viewed); tests for the flow logic

@@ -16,6 +16,11 @@ const loadImage = (url: string) =>
  * transparency survives; anything else becomes JPEG). Throws when the file is not a readable image.
  */
 export async function readPortrait(file: File): Promise<string> {
+  return portraitFromBlob(file);
+}
+
+/** Same scaling for any image blob (the generated PNG goes through here too). */
+export async function portraitFromBlob(file: Blob): Promise<string> {
   const url = URL.createObjectURL(file);
   try {
     const img = await loadImage(url);

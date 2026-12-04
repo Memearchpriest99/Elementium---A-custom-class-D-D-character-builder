@@ -133,6 +133,26 @@ describe('Back', () => {
   });
 });
 
+describe('floating Back and Next', () => {
+  it('float over the page: sticky to the bottom, no bar border or background, clicks pass through the gap', async () => {
+    const { readFileSync } = await import('node:fs');
+    const css = readFileSync('src/ui/shell.css', 'utf8');
+    const rule = css.match(/\n\.step-next \{([^}]*)\}/)![1]!;
+    expect(rule).toMatch(/position:\s*sticky/);
+    expect(rule).toMatch(/bottom:\s*0/);
+    expect(rule).toMatch(/pointer-events:\s*none/);
+    expect(rule).not.toMatch(/border|background/);
+    expect(css).toMatch(/\.step-next button\s*\{[^}]*pointer-events:\s*auto/);
+  });
+  it('the Sheet step shows Finish character in Next place', () => {
+    startAt('sheet');
+    const host = mountNode(createElement(Builder));
+    expect(host.querySelector('.step-next')!.lastElementChild!.textContent).toContain(
+      'Finish character',
+    );
+  });
+});
+
 describe('Next', () => {
   it('is disabled while the step has issues, and says how many are left', () => {
     startAt('basics');

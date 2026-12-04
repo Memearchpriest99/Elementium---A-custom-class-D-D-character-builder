@@ -62,6 +62,9 @@ interface Store {
   /** True after any change until the character is saved to a file, loaded or reset. */
   dirty: boolean;
   markSaved: () => void;
+  /** The character's JSON file path from Save or Load (null for a new character or one never saved). */
+  filePath: string | null;
+  setFilePath: (p: string | null) => void;
   sources: string[] | null; // null = all sources
   message: string | null;
   /** Why the last autosave to localStorage failed, or null while autosave works (the footer shows a warning). */
@@ -159,6 +162,8 @@ export const useStore = create<Store>((set, get) => ({
     set((st) => (st.lockedSteps.includes(s) ? {} : { lockedSteps: [...st.lockedSteps, s] })),
   dirty: false,
   markSaved: () => set({ dirty: false }),
+  filePath: null,
+  setFilePath: (filePath) => set({ filePath }),
   sources: null,
   message: restoreError,
   autosaveError: null,
@@ -219,6 +224,7 @@ export const useStore = create<Store>((set, get) => ({
       step: 'basics',
       message: null,
       dirty: false,
+      filePath: null,
       lockedSteps: completedSteps(next, DATA),
     });
     set(autosaveState(saveError, get().autosaveError));

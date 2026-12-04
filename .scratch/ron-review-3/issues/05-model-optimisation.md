@@ -6,9 +6,9 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Three tiers produced and sized; formats chosen by measurement
-- [ ] Same-seed comparison images viewed; rejected tiers dropped with a reason
-- [ ] GPU and CPU timings recorded against the targets
-- [ ] Upload folder with checksums; notes and scripts kept and committed (no weights in git)
+- [x] Three tiers produced and sized; formats chosen by measurement
+- [x] Same-seed comparison images viewed; rejected tiers dropped with a reason
+- [x] GPU and CPU timings recorded against the targets
+- [x] Upload folder with checksums; notes and scripts kept and committed (no weights in git)

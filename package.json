@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && vitest run --exclude \"src/sim/**\" && pnpm gen:weaver --check",
     "shot": "node scripts/shot.mjs",
+    "build:helper": "node scripts/build-helper.mjs",
     "tauri": "tauri",
     "snapshot:5e": "node scripts/fetch-5etools.ts",
     "snapshot:classes": "node scripts/fetch-5etools-classes.ts",

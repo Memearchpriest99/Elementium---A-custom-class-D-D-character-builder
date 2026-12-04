@@ -338,6 +338,15 @@
 }
 
 /* ---- free text ---- */
+.appearance-count {
+  margin: 4px 0 0;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+.appearance-count.over {
+  color: #e0705a;
+  opacity: 1;
+}
 .play-text {
   display: flex;
   flex-direction: column;
@@ -393,4 +402,69 @@
   .play-abilities {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* ---- Generate portrait ---- */
+.generate-portrait {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+}
+.play-portrait .generate-portrait {
+  align-items: center;
+  margin-top: 0;
+  max-width: 11rem;
+}
+.generate-portrait button {
+  font-size: 0.8rem;
+  padding: 0.2rem 0.5rem;
+}
+.generate-portrait-reason {
+  font-size: 0.75rem;
+  color: #e0705a;
+  text-align: center;
+}
+.portrait-modal {
+  max-width: 34rem;
+}
+.portrait-progress progress {
+  width: 100%;
+  height: 0.9rem;
+}
+.portrait-progress p,
+.portrait-note {
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.portrait-warning {
+  margin: 0.3rem 0;
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+.portrait-error {
+  color: #e0705a;
+}
+.portrait-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0.6rem 0;
+}
+.portrait-preview {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: min(50vh, 40rem);
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.portrait-credit {
+  margin: 1rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--muted);
 }

@@ -7,6 +7,10 @@ import { mountNode, unmountAll } from '../testing/fixtures';
 
 vi.mock('../platform/files', () => ({
   saveFile: vi.fn(),
+  saveFilePath: vi.fn(),
+  openTextFilePath: vi.fn(),
+  askYesNo: vi.fn(),
+  writeBytes: vi.fn(),
   openTextFile: vi.fn(),
   quitApp: vi.fn(),
   interceptWindowClose: vi.fn(async () => () => {}),

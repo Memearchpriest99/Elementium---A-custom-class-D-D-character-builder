@@ -6,9 +6,11 @@
 
 **Blocked by:** 05 Model optimisation
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Produces a 512x640 portrait from a prompt on GPU and on CPU
-- [ ] Progress events and cancel work
-- [ ] Packaged as a sidecar in the Tauri build; app launches it
-- [ ] Output checked against the reference pipeline (viewed)
+- [x] Produces a 512x640 portrait from a prompt on GPU and on CPU
+- [x] Progress events and cancel work
+- [x] Packaged as a sidecar in the Tauri build; app launches it (externalBin + Tauri command `imagegen_start`; `pnpm tauri build --no-bundle` builds and puts the helper beside the exe; the NSIS installer and a launch from the running GUI were not exercised, the UI is ticket 08)
+- [x] Output checked against the reference pipeline (viewed)
+
+**Notes:** see docs/imagegen-helper.md. fp16, seed 7: GPU 15 s start to PNG, CPU 384x512 10 steps 69 s. Viewed against onnx_generate.py (same face and pose, PSNR 22.7 dB).

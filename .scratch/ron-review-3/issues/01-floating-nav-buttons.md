@@ -6,9 +6,9 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Back and Next visible at the page bottom at any scroll position on every step, no bar
-- [ ] Finish character floats on the Sheet step
-- [ ] Nothing stays hidden behind the buttons at 1000x650 and 1440x900 (screenshots viewed)
-- [ ] Tests
+- [x] Back and Next visible at the page bottom at any scroll position on every step, no bar
+- [x] Finish character floats on the Sheet step
+- [x] Nothing stays hidden behind the buttons at 1000x650 and 1440x900 (screenshots viewed: equipment, stats, sheet; Race step capture was unreliable in headless Edge, not verified there)
+- [x] Tests

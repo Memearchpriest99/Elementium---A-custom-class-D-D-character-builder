@@ -6,9 +6,9 @@
 
 **Blocked by:** 05 Model optimisation
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Download with progress, checksum verified, resumes after an interruption
-- [ ] Only the chosen tier is stored; switching tiers works
-- [ ] Address is one config value; clear error when unreachable
-- [ ] Tests with a local test server
+- [x] Download with progress, checksum verified, resumes after an interruption
+- [x] Only the chosen tier is stored; switching tiers works
+- [x] Address is one config value; clear error when unreachable
+- [x] Tests with a local test server

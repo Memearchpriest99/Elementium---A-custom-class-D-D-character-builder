@@ -6,9 +6,9 @@
 
 **Blocked by:** 06 Generation helper program
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Detection works on this machine and falls back safely when it fails
-- [ ] Under 6 GB / no GPU shows both options with the estimate
-- [ ] The feature is never disabled, only warned
-- [ ] Tests with faked hardware reports
+- [x] Detection works on this machine and falls back safely when it fails
+- [x] Under 6 GB / no GPU shows both options with the estimate
+- [x] The feature is never disabled, only warned
+- [x] Tests with faked hardware reports

@@ -9,6 +9,7 @@ import { PlayChakra } from './PlayChakra';
 import { PlayGear } from './PlayGear';
 import { PlayHeader } from './PlayHeader';
 import { PlayNotes } from './PlayNotes';
+import { PortraitDialog } from './PortraitDialog';
 import { PlayStats } from './PlayStats';
 import { PlayVitals } from './PlayVitals';
 import './PlayScreen.css';
@@ -111,6 +112,7 @@ export function PlayScreen() {
           </button>
         )}
       </footer>
+      <PortraitDialog />
     </div>
   );
 }

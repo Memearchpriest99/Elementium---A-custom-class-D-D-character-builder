@@ -5,6 +5,7 @@ import { lookup, type GameData } from '../../core/character/derived';
 import { ElementIcon } from '../ElementIcon';
 import { useStore } from '../../state/store';
 import { readPortrait } from './portrait';
+import { GeneratePortraitButton } from './GeneratePortraitButton';
 import type { Update } from './PlayScreen';
 
 /** Portrait, name, level, race, Calling and element icons. */
@@ -40,6 +41,7 @@ export function PlayHeader({ c, d, update }: { c: Character; d: GameData; update
               Remove
             </button>
           )}
+          <GeneratePortraitButton c={c} />
           <input
             ref={fileRef}
             type="file"

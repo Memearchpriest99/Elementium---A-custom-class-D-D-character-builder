@@ -1,7 +1,7 @@
 /** Native file access and window control (Tauri dialog, fs and window APIs). */
 import { getCurrentWindow } from '@tauri-apps/api/window';
-import { open, save } from '@tauri-apps/plugin-dialog';
-import { readTextFile, writeFile } from '@tauri-apps/plugin-fs';
+import { ask, open, save } from '@tauri-apps/plugin-dialog';
+import { readFile, readTextFile, writeFile } from '@tauri-apps/plugin-fs';
 
 export interface FileKind {
   name: string;
@@ -11,29 +11,60 @@ export const JSON_FILE: FileKind = { name: 'Elementium character', extensions: [
 export const SVG_FILE: FileKind = { name: 'SVG image', extensions: ['svg'] };
 export const PDF_FILE: FileKind = { name: 'PDF document', extensions: ['pdf'] };
 
+/** Saves through the dialog; resolves the chosen path, or null if the user cancelled. */
+export async function saveFilePath(
+  defaultName: string,
+  data: string | Uint8Array,
+  kind: FileKind,
+): Promise<string | null> {
+  const path = await save({
+    defaultPath: defaultName,
+    filters: [{ name: kind.name, extensions: kind.extensions }],
+  });
+  if (!path) return null;
+  await writeFile(path, typeof data === 'string' ? new TextEncoder().encode(data) : data);
+  return path;
+}
+
 /** Returns false if the user cancelled. */
 export async function saveFile(
   defaultName: string,
   data: string | Uint8Array,
   kind: FileKind,
 ): Promise<boolean> {
-  const path = await save({
-    defaultPath: defaultName,
-    filters: [{ name: kind.name, extensions: kind.extensions }],
-  });
-  if (!path) return false;
-  await writeFile(path, typeof data === 'string' ? new TextEncoder().encode(data) : data);
-  return true;
+  return (await saveFilePath(defaultName, data, kind)) !== null;
 }
 
-/** Opens a text file; resolves null if cancelled. */
-export async function openTextFile(kind: FileKind): Promise<string | null> {
+/** Writes bytes to a known path (no dialog). */
+export async function writeBytes(path: string, bytes: Uint8Array): Promise<void> {
+  await writeFile(path, bytes);
+}
+
+/** Reads a file's bytes (the generated portrait in the app data folder). */
+export async function readBytes(path: string): Promise<Uint8Array> {
+  return readFile(path);
+}
+
+/** Asks a yes/no question with the native dialog. */
+export async function askYesNo(message: string): Promise<boolean> {
+  return ask(message, { title: 'Elementium', kind: 'info' });
+}
+
+/** Opens a text file; resolves its path and text, or null if cancelled. */
+export async function openTextFilePath(
+  kind: FileKind,
+): Promise<{ path: string; text: string } | null> {
   const path = await open({
     multiple: false,
     filters: [{ name: kind.name, extensions: kind.extensions }],
   });
   if (!path || Array.isArray(path)) return null;
-  return readTextFile(path);
+  return { path, text: await readTextFile(path) };
+}
+
+/** Opens a text file; resolves null if cancelled. */
+export async function openTextFile(kind: FileKind): Promise<string | null> {
+  return (await openTextFilePath(kind))?.text ?? null;
 }
 
 export async function toggleFullscreen(): Promise<void> {

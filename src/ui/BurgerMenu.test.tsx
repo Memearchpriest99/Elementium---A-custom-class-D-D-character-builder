@@ -15,6 +15,13 @@ const files = vi.hoisted(() => ({
 }));
 vi.mock('../platform/files', () => ({
   ...files,
+  saveFilePath: async (...a: unknown[]) => ((await files.saveFile(...a)) ? 'C:\\x\\f.json' : null),
+  openTextFilePath: async (...a: unknown[]) => {
+    const text = await files.openTextFile(...a);
+    return text === null ? null : { path: 'C:\\x\\f.json', text };
+  },
+  askYesNo: vi.fn(async () => true),
+  writeBytes: vi.fn(async () => {}),
   JSON_FILE: { name: 'Elementium character', extensions: ['json'] },
   SVG_FILE: { name: 'SVG image', extensions: ['svg'] },
   PDF_FILE: { name: 'PDF document', extensions: ['pdf'] },
