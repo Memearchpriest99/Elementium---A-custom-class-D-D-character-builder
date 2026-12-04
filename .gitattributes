@@ -1,0 +1,19 @@
+# Text files are LF in the repository and in the working copy, on every machine
+* text=auto eol=lf
+
+# Windows batch files need CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Never touch binaries
+*.docx binary
+*.xlsx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.icns binary
+*.exe binary
+*.woff binary
+*.woff2 binary
+*.mp3 binary

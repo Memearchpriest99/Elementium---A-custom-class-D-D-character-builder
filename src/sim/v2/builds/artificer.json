@@ -1,0 +1,1400 @@
+[
+  {
+    "id": "artificer-alchemist",
+    "class": "Artificer",
+    "subclass": "Alchemist",
+    "source": "TCE",
+    "note": "Intelligence 16/18/20, standard array, no feats; scale mail and shield, Enhanced Defense then Repulsion Shield then Enhanced Defense +2 in the AC. Prepared spells = level / 2 + Int modifier (always-prepared specialist spells are extra). Tasha's Caustic Brew replaces Catapult (acid benefits Alchemical Savant). Experimental Elixir is the average of the six table results; Restorative Reagents adds temporary hit points to each elixir.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "int",
+      "ac": [
+        {
+          "from": 1,
+          "value": 17
+        },
+        {
+          "from": 2,
+          "value": 18
+        },
+        {
+          "from": 6,
+          "value": 19
+        },
+        {
+          "from": 10,
+          "value": 20
+        }
+      ],
+      "saves": ["con", "int"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Artificer",
+        "progression": "artificer",
+        "ability": "int"
+      },
+      "pools": [
+        {
+          "id": "flash",
+          "per": "long",
+          "n": "max(1, castMod)",
+          "from": 7
+        },
+        {
+          "id": "spell-store",
+          "per": "long",
+          "n": "max(2, 2 * castMod)",
+          "from": 11
+        },
+        {
+          "id": "repulsion",
+          "per": "long",
+          "n": "4",
+          "from": 6
+        },
+        {
+          "id": "elixir",
+          "per": "long",
+          "n": "1 + (level >= 6) + (level >= 15)",
+          "from": 3
+        },
+        {
+          "id": "reagent-heal",
+          "per": "long",
+          "n": "1",
+          "from": 15
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Fire Bolt", "Guidance", "Mending", "Message"],
+      "1": [
+        "Cure Wounds",
+        "Faerie Fire",
+        "Absorb Elements",
+        {
+          "name": "Tasha's Caustic Brew",
+          "from": 2
+        },
+        {
+          "name": "Detect Magic",
+          "from": 4
+        },
+        {
+          "name": "Healing Word",
+          "from": 3
+        },
+        {
+          "name": "Ray of Sickness",
+          "from": 3
+        }
+      ],
+      "2": [
+        {
+          "name": "Heat Metal",
+          "from": 5
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 6
+        },
+        {
+          "name": "Web",
+          "from": 8
+        },
+        {
+          "name": "Aid",
+          "from": 8
+        },
+        {
+          "name": "Flaming Sphere",
+          "from": 5
+        },
+        {
+          "name": "Melf's Acid Arrow",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Haste",
+          "from": 10
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 12
+        },
+        {
+          "name": "Gaseous Form",
+          "from": 9
+        },
+        {
+          "name": "Mass Healing Word",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Freedom of Movement",
+          "from": 14
+        },
+        {
+          "name": "Summon Construct",
+          "from": 16
+        },
+        {
+          "name": "Blight",
+          "from": 13
+        },
+        {
+          "name": "Death Ward",
+          "from": 13
+        }
+      ],
+      "5": [
+        {
+          "name": "Greater Restoration",
+          "from": 18
+        },
+        {
+          "name": "Wall of Stone",
+          "from": 20
+        },
+        {
+          "name": "Cloudkill",
+          "from": 17
+        },
+        {
+          "name": "Raise Dead",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Magical Tinkering",
+        "per": {
+          "utility": "0.5 * craft"
+        },
+        "source": "Artificer 1: give a Tiny object a small magical property (light, a message, a smell, a picture); craft 0.5"
+      },
+      {
+        "name": "Artificer skills and tools",
+        "per": {
+          "utility": "2 * skill + 3 * tool"
+        },
+        "source": "Artificer 1: two skills, thieves' tools, tinker's tools and one artisan's tool (the background is not counted)"
+      },
+      {
+        "name": "Ritual casting",
+        "per": {
+          "utility": "ritual"
+        },
+        "source": "Artificer 1: cast prepared artificer spells with the ritual tag as rituals (ritual rubric 3)"
+      },
+      {
+        "name": "Infuse Item (crafting)",
+        "from": 2,
+        "per": {
+          "utility": "2 * craft"
+        },
+        "source": "Artificer 2: four infusions known (6 at 6, 8 at 10, 10 at 14, 12 at 18) turn mundane items into magic items; Infused items: 2 at 2, 3 at 6, 4 at 10, 5 at 14, 6 at 18 (class table); crafting 2"
+      },
+      {
+        "name": "The Right Tool for the Job",
+        "from": 3,
+        "per": {
+          "utility": "0.5 * craft"
+        },
+        "source": "Artificer 3: create a set of artisan's tools in an hour (craft 0.5)"
+      },
+      {
+        "name": "Tool Expertise",
+        "from": 6,
+        "per": {
+          "utility": "expertise"
+        },
+        "source": "Artificer 6: double proficiency on tool checks (expertise 1 across the tool set)"
+      },
+      {
+        "name": "Flash of Genius",
+        "from": 7,
+        "lane": "reaction",
+        "pool": "flash",
+        "per": {
+          "support": "castMod / 20 * 0.25 * incoming * fightRounds * 0.6"
+        },
+        "source": "Artificer 7: reaction, add the Int modifier to your or a visible creature's check or save, Int modifier uses a long rest; about a quarter of damage is from saves, a swing of modifier / 20 on one save",
+        "cut": "castMod / 20 * 0.25 * fightRounds * 0.4"
+      },
+      {
+        "name": "Magic Item Adept",
+        "from": 10,
+        "per": {
+          "utility": "craft"
+        },
+        "source": "Artificer 10: four attuned items (not counted), common and uncommon items crafted in a quarter of the time and half the gold (craft 1)"
+      },
+      {
+        "name": "Spell-Storing Item",
+        "from": 11,
+        "lane": "action",
+        "pool": "spell-store",
+        "conc": true,
+        "rounds": 2,
+        "per": {
+          "control": "min(T, 3) * pFail * 0.4 * enemyDpr"
+        },
+        "source": "Artificer 11: after a long rest store a 1st or 2nd level spell (Web) in an item; it can be cast 2 x Int modifier times by anyone holding it"
+      },
+      {
+        "name": "Magic Item Savant",
+        "from": 14,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Artificer 14: five attuned items (not counted) and ignore attunement requirements (utility 0.5)"
+      },
+      {
+        "name": "Boots of the Winding Path",
+        "from": 10,
+        "per": {
+          "mobility": "3"
+        },
+        "source": "Infusion (known 8 at 10): bonus action teleport 15 ft to a space you occupied this turn, about two uses a fight: 15 ft x 2 / 10 = 3 points"
+      },
+      {
+        "name": "Homunculus Servant",
+        "from": 14,
+        "lane": "bonus",
+        "per": {
+          "damage": "spHit * (2.5 + prof)",
+          "utility": "craft"
+        },
+        "source": "Infusion (known 10 at 14): a homunculus with its own turn, force strike on your spell attack modifier of 1d4 + proficiency bonus commanded as a bonus action; companion craft 1"
+      },
+      {
+        "name": "Enhanced Arcane Focus",
+        "from": 2,
+        "per": {
+          "damage": "(1 + (level >= 10)) * 0.05 * 5.5 * (1 + (level >= 5) + (level >= 11) + (level >= 17))"
+        },
+        "source": "Infusion (known 4 at 2): a rod, staff or wand with +1 to spell attack rolls (+2 at 10), valued on the attack cantrip"
+      },
+      {
+        "name": "Repulsion Shield",
+        "from": 6,
+        "lane": "reaction",
+        "pool": "repulsion",
+        "per": {
+          "control": "0.1 * enemyDpr"
+        },
+        "source": "Infusion (known 6 at 6): +1 AC (in the chassis) and a reaction after a melee hit to push the attacker 15 ft, 4 charges a day"
+      },
+      {
+        "name": "Alchemist's supplies",
+        "from": 3,
+        "per": {
+          "utility": "tool"
+        },
+        "source": "Alchemist 3: proficiency with alchemist's supplies"
+      },
+      {
+        "name": "Experimental Elixir",
+        "from": 3,
+        "pool": "elixir",
+        "rounds": 3,
+        "per": {
+          "support": "((5 + castMod) * 0.8 + 3 * acValue + 3 * allyPerAttack * 2.5 / 20 / allyHit + (level >= 9) * (7 + castMod) * 0.8) / 18",
+          "mobility": "0.2",
+          "utility": "0.2"
+        },
+        "source": "Alchemist 3 and 6 and 15, 9: one elixir a long rest (two at 6, three at 15), d6 table: healing 2d4 + Int, swiftness, +1 AC, d4 to attacks and saves, flight, alter self; drinker gets 2d6 + Int temporary hit points at 9"
+      },
+      {
+        "name": "Lesser Restoration (free)",
+        "from": 9,
+        "per": {
+          "utility": "1"
+        },
+        "source": "Restorative Reagents 9: lesser restoration without a slot, Int modifier times a long rest (utility spell 1)"
+      },
+      {
+        "name": "Chemical Mastery (resistance)",
+        "from": 15,
+        "per": {},
+        "source": "Alchemist 15: resistance to acid and poison damage and immunity to poisoned (poison is common: 0.15 of incoming)",
+        "cut": "0.15"
+      },
+      {
+        "name": "Chemical Mastery (Heal)",
+        "from": 15,
+        "lane": "action",
+        "pool": "reagent-heal",
+        "per": {
+          "support": "70 * 0.8 * 0.75",
+          "survivability": "70 * 0.8 * 0.25",
+          "utility": "1"
+        },
+        "source": "Alchemist 15: heal and greater restoration without a slot, each once a long rest (Heal restores 70 hit points; utility spell 1)"
+      }
+    ],
+    "riders": [
+      {
+        "name": "Alchemical Savant (damage)",
+        "from": 5,
+        "to": "damage",
+        "damageType": ["acid", "fire", "necrotic", "poison"],
+        "add": "castMod",
+        "source": "Alchemist 5: with alchemist's supplies as the focus add the Int modifier to one acid, fire, necrotic or poison damage roll of a spell"
+      },
+      {
+        "name": "Alchemical Savant (healing)",
+        "from": 5,
+        "to": "heal",
+        "add": "castMod",
+        "source": "Alchemist 5: add the Int modifier to one healing roll of a spell cast through the supplies"
+      }
+    ]
+  },
+  {
+    "id": "artificer-armorer",
+    "class": "Artificer",
+    "subclass": "Armorer",
+    "source": "TCE",
+    "note": "Intelligence 16/18/20, standard array, no feats; scale mail and shield, Enhanced Defense then Repulsion Shield then Enhanced Defense +2 in the AC. Prepared spells = level / 2 + Int modifier (always-prepared specialist spells are extra). Guardian model: Thunder Gauntlets (d8 thunder, Int), splint then plate (no shield: the gauntlets are the hands), Defensive Field. Extra Attack 5 is the chassis attacks. The second infused item before 9 is not counted (no useful infusion for the armor), Repulsion Shield is absent (no shield); Enhanced Weapon arrives with Armor Modifications at 9. Infiltrator is not taken.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "int",
+      "ac": [
+        {
+          "from": 1,
+          "value": 17
+        },
+        {
+          "from": 2,
+          "value": 18
+        },
+        {
+          "from": 3,
+          "value": 18
+        },
+        {
+          "from": 8,
+          "value": 19
+        },
+        {
+          "from": 10,
+          "value": 20
+        }
+      ],
+      "saves": ["con", "int"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 0
+        },
+        {
+          "from": 3,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "flat": 0,
+        "atk": 0
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Artificer",
+        "progression": "artificer",
+        "ability": "int"
+      },
+      "pools": [
+        {
+          "id": "flash",
+          "per": "long",
+          "n": "max(1, castMod)",
+          "from": 7
+        },
+        {
+          "id": "spell-store",
+          "per": "long",
+          "n": "max(2, 2 * castMod)",
+          "from": 11
+        },
+        {
+          "id": "defensive-field",
+          "per": "long",
+          "n": "prof",
+          "from": 3
+        },
+        {
+          "id": "pull",
+          "per": "long",
+          "n": "prof",
+          "from": 15
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Fire Bolt", "Guidance", "Mending", "Message"],
+      "1": [
+        "Cure Wounds",
+        "Faerie Fire",
+        "Absorb Elements",
+        {
+          "name": "Catapult",
+          "from": 2
+        },
+        {
+          "name": "Detect Magic",
+          "from": 4
+        },
+        {
+          "name": "Magic Missile",
+          "from": 3
+        },
+        {
+          "name": "Thunderwave",
+          "from": 3
+        }
+      ],
+      "2": [
+        {
+          "name": "Heat Metal",
+          "from": 5
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 6
+        },
+        {
+          "name": "Web",
+          "from": 8
+        },
+        {
+          "name": "Aid",
+          "from": 8
+        },
+        {
+          "name": "Mirror Image",
+          "from": 5
+        },
+        {
+          "name": "Shatter",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Haste",
+          "from": 10
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 12
+        },
+        {
+          "name": "Hypnotic Pattern",
+          "from": 9
+        },
+        {
+          "name": "Lightning Bolt",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Freedom of Movement",
+          "from": 14
+        },
+        {
+          "name": "Summon Construct",
+          "from": 16
+        },
+        {
+          "name": "Fire Shield",
+          "from": 13
+        },
+        {
+          "name": "Greater Invisibility",
+          "from": 13
+        }
+      ],
+      "5": [
+        {
+          "name": "Greater Restoration",
+          "from": 18
+        },
+        {
+          "name": "Wall of Stone",
+          "from": 20
+        },
+        {
+          "name": "Passwall",
+          "from": 17
+        },
+        {
+          "name": "Wall of Force",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Magical Tinkering",
+        "per": {
+          "utility": "0.5 * craft"
+        },
+        "source": "Artificer 1: give a Tiny object a small magical property (light, a message, a smell, a picture); craft 0.5"
+      },
+      {
+        "name": "Artificer skills and tools",
+        "per": {
+          "utility": "2 * skill + 3 * tool"
+        },
+        "source": "Artificer 1: two skills, thieves' tools, tinker's tools and one artisan's tool (the background is not counted)"
+      },
+      {
+        "name": "Ritual casting",
+        "per": {
+          "utility": "ritual"
+        },
+        "source": "Artificer 1: cast prepared artificer spells with the ritual tag as rituals (ritual rubric 3)"
+      },
+      {
+        "name": "Infuse Item (crafting)",
+        "from": 2,
+        "per": {
+          "utility": "2 * craft"
+        },
+        "source": "Artificer 2: four infusions known (6 at 6, 8 at 10, 10 at 14, 12 at 18) turn mundane items into magic items; Infused items: 2 at 2, 3 at 6, 4 at 10, 5 at 14, 6 at 18 (class table); crafting 2"
+      },
+      {
+        "name": "The Right Tool for the Job",
+        "from": 3,
+        "per": {
+          "utility": "0.5 * craft"
+        },
+        "source": "Artificer 3: create a set of artisan's tools in an hour (craft 0.5)"
+      },
+      {
+        "name": "Tool Expertise",
+        "from": 6,
+        "per": {
+          "utility": "expertise"
+        },
+        "source": "Artificer 6: double proficiency on tool checks (expertise 1 across the tool set)"
+      },
+      {
+        "name": "Flash of Genius",
+        "from": 7,
+        "lane": "reaction",
+        "pool": "flash",
+        "per": {
+          "support": "castMod / 20 * 0.25 * incoming * fightRounds * 0.6"
+        },
+        "source": "Artificer 7: reaction, add the Int modifier to your or a visible creature's check or save, Int modifier uses a long rest; about a quarter of damage is from saves, a swing of modifier / 20 on one save",
+        "cut": "castMod / 20 * 0.25 * fightRounds * 0.4"
+      },
+      {
+        "name": "Magic Item Adept",
+        "from": 10,
+        "per": {
+          "utility": "craft"
+        },
+        "source": "Artificer 10: four attuned items (not counted), common and uncommon items crafted in a quarter of the time and half the gold (craft 1)"
+      },
+      {
+        "name": "Spell-Storing Item",
+        "from": 11,
+        "lane": "action",
+        "pool": "spell-store",
+        "conc": true,
+        "rounds": 2,
+        "per": {
+          "control": "min(T, 3) * pFail * 0.4 * enemyDpr"
+        },
+        "source": "Artificer 11: after a long rest store a 1st or 2nd level spell (Web) in an item; it can be cast 2 x Int modifier times by anyone holding it"
+      },
+      {
+        "name": "Magic Item Savant",
+        "from": 14,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Artificer 14: five attuned items (not counted) and ignore attunement requirements (utility 0.5)"
+      },
+      {
+        "name": "Boots of the Winding Path",
+        "from": 10,
+        "per": {
+          "mobility": "3"
+        },
+        "source": "Infusion (known 8 at 10): bonus action teleport 15 ft to a space you occupied this turn, about two uses a fight: 15 ft x 2 / 10 = 3 points"
+      },
+      {
+        "name": "Homunculus Servant",
+        "from": 14,
+        "lane": "bonus",
+        "per": {
+          "damage": "spHit * (2.5 + prof)",
+          "utility": "craft"
+        },
+        "source": "Infusion (known 10 at 14): a homunculus with its own turn, force strike on your spell attack modifier of 1d4 + proficiency bonus commanded as a bonus action; companion craft 1"
+      },
+      {
+        "name": "Smith's tools and heavy armor",
+        "from": 3,
+        "per": {
+          "utility": "tool"
+        },
+        "source": "Armorer 3: proficiency with smith's tools (heavy armor is in the chassis)"
+      },
+      {
+        "name": "Thunder Gauntlets",
+        "from": 3,
+        "per": {
+          "control": "hit * 0.5 * 0.25 * enemyDpr"
+        },
+        "source": "Armorer 3, Guardian: once per turn a gauntlet hit gives the target disadvantage on attacks against anyone but you (half of its attacks, a quarter damage each)"
+      },
+      {
+        "name": "Defensive Field",
+        "from": 3,
+        "lane": "bonus",
+        "pool": "defensive-field",
+        "per": {
+          "survivability": "level * 0.8"
+        },
+        "source": "Armorer 3, Guardian: bonus action, temporary hit points equal to your artificer level, proficiency bonus uses a long rest"
+      },
+      {
+        "name": "Enhanced Weapon",
+        "from": 9,
+        "per": {
+          "damage": "attacks * (1 + (level >= 10)) * (hit + 0.05 * (weaponDie + weaponFlat))"
+        },
+        "source": "Infusion (known 4 at 2): a magic weapon with +1 to attack and damage rolls (+2 at 10)"
+      },
+      {
+        "name": "Perfected Armor (Guardian)",
+        "from": 15,
+        "lane": "reaction",
+        "pool": "pull",
+        "per": {
+          "damage": "strike",
+          "control": "pFail * 0.3 * enemyDpr"
+        },
+        "source": "Armorer 15, Guardian: reaction, a creature ending its turn within 30 ft makes a Strength save or is pulled up to 25 ft and you may make a melee attack; proficiency bonus uses a long rest"
+      }
+    ],
+    "riders": []
+  },
+  {
+    "id": "artificer-artillerist",
+    "class": "Artificer",
+    "subclass": "Artillerist",
+    "source": "TCE",
+    "note": "Intelligence 16/18/20, standard array, no feats; scale mail and shield, Enhanced Defense then Repulsion Shield then Enhanced Defense +2 in the AC. Prepared spells = level / 2 + Int modifier (always-prepared specialist spells are extra). Flamethrower or Force Ballista (the better each round) and Protector (temporary hit points) share the bonus action; the cannon is recreated with a slot, so it is up every fight. Two cannons at 15 double the damage.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "int",
+      "ac": [
+        {
+          "from": 1,
+          "value": 17
+        },
+        {
+          "from": 2,
+          "value": 18
+        },
+        {
+          "from": 6,
+          "value": 19
+        },
+        {
+          "from": 10,
+          "value": 20
+        }
+      ],
+      "saves": ["con", "int"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Artificer",
+        "progression": "artificer",
+        "ability": "int"
+      },
+      "pools": [
+        {
+          "id": "flash",
+          "per": "long",
+          "n": "max(1, castMod)",
+          "from": 7
+        },
+        {
+          "id": "spell-store",
+          "per": "long",
+          "n": "max(2, 2 * castMod)",
+          "from": 11
+        },
+        {
+          "id": "repulsion",
+          "per": "long",
+          "n": "4",
+          "from": 6
+        },
+        {
+          "id": "detonate",
+          "per": "long",
+          "n": "2",
+          "from": 9
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Fire Bolt", "Guidance", "Mending", "Message"],
+      "1": [
+        "Cure Wounds",
+        "Faerie Fire",
+        "Absorb Elements",
+        {
+          "name": "Catapult",
+          "from": 2
+        },
+        {
+          "name": "Detect Magic",
+          "from": 4
+        },
+        {
+          "name": "Shield",
+          "from": 3
+        },
+        {
+          "name": "Thunderwave",
+          "from": 3
+        }
+      ],
+      "2": [
+        {
+          "name": "Heat Metal",
+          "from": 5
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 6
+        },
+        {
+          "name": "Web",
+          "from": 8
+        },
+        {
+          "name": "Aid",
+          "from": 8
+        },
+        {
+          "name": "Scorching Ray",
+          "from": 5
+        },
+        {
+          "name": "Shatter",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Haste",
+          "from": 10
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 12
+        },
+        {
+          "name": "Fireball",
+          "from": 9
+        },
+        {
+          "name": "Wind Wall",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Freedom of Movement",
+          "from": 14
+        },
+        {
+          "name": "Summon Construct",
+          "from": 16
+        },
+        {
+          "name": "Ice Storm",
+          "from": 13
+        },
+        {
+          "name": "Wall of Fire",
+          "from": 13
+        }
+      ],
+      "5": [
+        {
+          "name": "Greater Restoration",
+          "from": 18
+        },
+        {
+          "name": "Wall of Stone",
+          "from": 20
+        },
+        {
+          "name": "Cone of Cold",
+          "from": 17
+        },
+        {
+          "name": "Wall of Force",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Magical Tinkering",
+        "per": {
+          "utility": "0.5 * craft"
+        },
+        "source": "Artificer 1: give a Tiny object a small magical property (light, a message, a smell, a picture); craft 0.5"
+      },
+      {
+        "name": "Artificer skills and tools",
+        "per": {
+          "utility": "2 * skill + 3 * tool"
+        },
+        "source": "Artificer 1: two skills, thieves' tools, tinker's tools and one artisan's tool (the background is not counted)"
+      },
+      {
+        "name": "Ritual casting",
+        "per": {
+          "utility": "ritual"
+        },
+        "source": "Artificer 1: cast prepared artificer spells with the ritual tag as rituals (ritual rubric 3)"
+      },
+      {
+        "name": "Infuse Item (crafting)",
+        "from": 2,
+        "per": {
+          "utility": "2 * craft"
+        },
+        "source": "Artificer 2: four infusions known (6 at 6, 8 at 10, 10 at 14, 12 at 18) turn mundane items into magic items; Infused items: 2 at 2, 3 at 6, 4 at 10, 5 at 14, 6 at 18 (class table); crafting 2"
+      },
+      {
+        "name": "The Right Tool for the Job",
+        "from": 3,
+        "per": {
+          "utility": "0.5 * craft"
+        },
+        "source": "Artificer 3: create a set of artisan's tools in an hour (craft 0.5)"
+      },
+      {
+        "name": "Tool Expertise",
+        "from": 6,
+        "per": {
+          "utility": "expertise"
+        },
+        "source": "Artificer 6: double proficiency on tool checks (expertise 1 across the tool set)"
+      },
+      {
+        "name": "Flash of Genius",
+        "from": 7,
+        "lane": "reaction",
+        "pool": "flash",
+        "per": {
+          "support": "castMod / 20 * 0.25 * incoming * fightRounds * 0.6"
+        },
+        "source": "Artificer 7: reaction, add the Int modifier to your or a visible creature's check or save, Int modifier uses a long rest; about a quarter of damage is from saves, a swing of modifier / 20 on one save",
+        "cut": "castMod / 20 * 0.25 * fightRounds * 0.4"
+      },
+      {
+        "name": "Magic Item Adept",
+        "from": 10,
+        "per": {
+          "utility": "craft"
+        },
+        "source": "Artificer 10: four attuned items (not counted), common and uncommon items crafted in a quarter of the time and half the gold (craft 1)"
+      },
+      {
+        "name": "Spell-Storing Item",
+        "from": 11,
+        "lane": "action",
+        "pool": "spell-store",
+        "conc": true,
+        "rounds": 2,
+        "per": {
+          "control": "min(T, 3) * pFail * 0.4 * enemyDpr"
+        },
+        "source": "Artificer 11: after a long rest store a 1st or 2nd level spell (Web) in an item; it can be cast 2 x Int modifier times by anyone holding it"
+      },
+      {
+        "name": "Magic Item Savant",
+        "from": 14,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Artificer 14: five attuned items (not counted) and ignore attunement requirements (utility 0.5)"
+      },
+      {
+        "name": "Boots of the Winding Path",
+        "from": 10,
+        "per": {
+          "mobility": "3"
+        },
+        "source": "Infusion (known 8 at 10): bonus action teleport 15 ft to a space you occupied this turn, about two uses a fight: 15 ft x 2 / 10 = 3 points"
+      },
+      {
+        "name": "Homunculus Servant",
+        "from": 14,
+        "lane": "bonus",
+        "per": {
+          "damage": "spHit * (2.5 + prof)",
+          "utility": "craft"
+        },
+        "source": "Infusion (known 10 at 14): a homunculus with its own turn, force strike on your spell attack modifier of 1d4 + proficiency bonus commanded as a bonus action; companion craft 1"
+      },
+      {
+        "name": "Enhanced Arcane Focus",
+        "from": 2,
+        "per": {
+          "damage": "(1 + (level >= 10)) * 0.05 * 5.5 * (1 + (level >= 5) + (level >= 11) + (level >= 17))"
+        },
+        "source": "Infusion (known 4 at 2): a rod, staff or wand with +1 to spell attack rolls (+2 at 10), valued on the attack cantrip"
+      },
+      {
+        "name": "Repulsion Shield",
+        "from": 6,
+        "lane": "reaction",
+        "pool": "repulsion",
+        "per": {
+          "control": "0.1 * enemyDpr"
+        },
+        "source": "Infusion (known 6 at 6): +1 AC (in the chassis) and a reaction after a melee hit to push the attacker 15 ft, 4 charges a day"
+      },
+      {
+        "name": "Woodcarver's tools",
+        "from": 3,
+        "per": {
+          "utility": "tool"
+        },
+        "source": "Artillerist 3: proficiency with woodcarver's tools"
+      },
+      {
+        "name": "Eldritch Cannon (Flamethrower or Force Ballista)",
+        "from": 3,
+        "lane": "bonus",
+        "per": {
+          "damage": "(1 + (level >= 15)) * max(spHit * 4.5 * (2 + (level >= 9)), T * 4.5 * (2 + (level >= 9)) * (0.5 + 0.5 * pFail))"
+        },
+        "source": "Artillerist 3 and 9, 15: bonus action to activate; flamethrower 15 ft cone 2d8 fire (Dex save half) or force ballista 2d8 ranged spell attack; +1d8 at 9 (Explosive Cannon); two cannons at 15"
+      },
+      {
+        "name": "Eldritch Cannon (Protector)",
+        "from": 3,
+        "lane": "bonus",
+        "per": {
+          "support": "(4.5 + castMod) * 0.8 * allies * 0.5",
+          "survivability": "(4.5 + castMod) * 0.8 * 0.5"
+        },
+        "source": "Artillerist 3: bonus action, creatures of your choice within 10 ft gain 1d8 + Int temporary hit points (half of them absorbed; temporary hit points do not stack, so a second cannon adds nothing)"
+      },
+      {
+        "name": "Explosive Cannon (detonate)",
+        "from": 9,
+        "lane": "action",
+        "pool": "detonate",
+        "per": {
+          "damage": "min(T, 3) * 13.5 * (0.5 + 0.5 * pFail)"
+        },
+        "source": "Artillerist 9: action, the cannon explodes for 3d8 force in 20 ft (Dex save half); the cannon is rebuilt with a slot, two a day"
+      },
+      {
+        "name": "Fortified Position",
+        "from": 15,
+        "per": {
+          "support": "allies * 2 * acValue * 0.6"
+        },
+        "source": "Artillerist 15: you and allies within 10 ft of a cannon have cover (+2 AC and Dexterity saves)",
+        "cut": "2 * acCut"
+      }
+    ],
+    "riders": [
+      {
+        "name": "Arcane Firearm",
+        "from": 5,
+        "to": "damage",
+        "add": "4.5",
+        "source": "Artillerist 5: a d8 bonus to one damage roll of every artificer spell cast through the wand, staff or rod"
+      }
+    ]
+  },
+  {
+    "id": "artificer-battle-smith",
+    "class": "Artificer",
+    "subclass": "Battle Smith",
+    "source": "TCE",
+    "note": "Intelligence 16/18/20, standard array, no feats; scale mail and shield, Enhanced Defense then Repulsion Shield then Enhanced Defense +2 in the AC. Prepared spells = level / 2 + Int modifier (always-prepared specialist spells are extra). Longsword and shield with Int (Battle Ready), Enhanced Weapon as the second infused item (a magic weapon is required). Steel Defender: strike on a bonus action plus Deflect Attack on its reaction. Arcane Jolt is the damage mode (healing is the alternative).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "int",
+      "ac": [
+        {
+          "from": 1,
+          "value": 17
+        },
+        {
+          "from": 2,
+          "value": 18
+        },
+        {
+          "from": 6,
+          "value": 19
+        },
+        {
+          "from": 10,
+          "value": 20
+        }
+      ],
+      "saves": ["con", "int"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 0
+        },
+        {
+          "from": 3,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "flat": 0,
+        "atk": 0
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Artificer",
+        "progression": "artificer",
+        "ability": "int"
+      },
+      "pools": [
+        {
+          "id": "flash",
+          "per": "long",
+          "n": "max(1, castMod)",
+          "from": 7
+        },
+        {
+          "id": "spell-store",
+          "per": "long",
+          "n": "max(2, 2 * castMod)",
+          "from": 11
+        },
+        {
+          "id": "repulsion",
+          "per": "long",
+          "n": "4",
+          "from": 6
+        },
+        {
+          "id": "jolt",
+          "per": "long",
+          "n": "max(1, castMod)",
+          "from": 9
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Fire Bolt", "Guidance", "Mending", "Message"],
+      "1": [
+        "Cure Wounds",
+        "Faerie Fire",
+        "Absorb Elements",
+        {
+          "name": "Catapult",
+          "from": 2
+        },
+        {
+          "name": "Detect Magic",
+          "from": 4
+        },
+        {
+          "name": "Heroism",
+          "from": 3
+        },
+        {
+          "name": "Shield",
+          "from": 3
+        }
+      ],
+      "2": [
+        {
+          "name": "Heat Metal",
+          "from": 5
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 6
+        },
+        {
+          "name": "Web",
+          "from": 8
+        },
+        {
+          "name": "Aid",
+          "from": 8
+        },
+        {
+          "name": "Branding Smite",
+          "from": 5
+        },
+        {
+          "name": "Warding Bond",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Haste",
+          "from": 10
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 12
+        },
+        {
+          "name": "Aura of Vitality",
+          "from": 9
+        },
+        {
+          "name": "Conjure Barrage",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Freedom of Movement",
+          "from": 14
+        },
+        {
+          "name": "Summon Construct",
+          "from": 16
+        },
+        {
+          "name": "Aura of Purity",
+          "from": 13
+        },
+        {
+          "name": "Fire Shield",
+          "from": 13
+        }
+      ],
+      "5": [
+        {
+          "name": "Greater Restoration",
+          "from": 18
+        },
+        {
+          "name": "Wall of Stone",
+          "from": 20
+        },
+        {
+          "name": "Banishing Smite",
+          "from": 17
+        },
+        {
+          "name": "Mass Cure Wounds",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Magical Tinkering",
+        "per": {
+          "utility": "0.5 * craft"
+        },
+        "source": "Artificer 1: give a Tiny object a small magical property (light, a message, a smell, a picture); craft 0.5"
+      },
+      {
+        "name": "Artificer skills and tools",
+        "per": {
+          "utility": "2 * skill + 3 * tool"
+        },
+        "source": "Artificer 1: two skills, thieves' tools, tinker's tools and one artisan's tool (the background is not counted)"
+      },
+      {
+        "name": "Ritual casting",
+        "per": {
+          "utility": "ritual"
+        },
+        "source": "Artificer 1: cast prepared artificer spells with the ritual tag as rituals (ritual rubric 3)"
+      },
+      {
+        "name": "Infuse Item (crafting)",
+        "from": 2,
+        "per": {
+          "utility": "2 * craft"
+        },
+        "source": "Artificer 2: four infusions known (6 at 6, 8 at 10, 10 at 14, 12 at 18) turn mundane items into magic items; Infused items: 2 at 2, 3 at 6, 4 at 10, 5 at 14, 6 at 18 (class table); crafting 2"
+      },
+      {
+        "name": "The Right Tool for the Job",
+        "from": 3,
+        "per": {
+          "utility": "0.5 * craft"
+        },
+        "source": "Artificer 3: create a set of artisan's tools in an hour (craft 0.5)"
+      },
+      {
+        "name": "Tool Expertise",
+        "from": 6,
+        "per": {
+          "utility": "expertise"
+        },
+        "source": "Artificer 6: double proficiency on tool checks (expertise 1 across the tool set)"
+      },
+      {
+        "name": "Flash of Genius",
+        "from": 7,
+        "lane": "reaction",
+        "pool": "flash",
+        "per": {
+          "support": "castMod / 20 * 0.25 * incoming * fightRounds * 0.6"
+        },
+        "source": "Artificer 7: reaction, add the Int modifier to your or a visible creature's check or save, Int modifier uses a long rest; about a quarter of damage is from saves, a swing of modifier / 20 on one save",
+        "cut": "castMod / 20 * 0.25 * fightRounds * 0.4"
+      },
+      {
+        "name": "Magic Item Adept",
+        "from": 10,
+        "per": {
+          "utility": "craft"
+        },
+        "source": "Artificer 10: four attuned items (not counted), common and uncommon items crafted in a quarter of the time and half the gold (craft 1)"
+      },
+      {
+        "name": "Spell-Storing Item",
+        "from": 11,
+        "lane": "action",
+        "pool": "spell-store",
+        "conc": true,
+        "rounds": 2,
+        "per": {
+          "control": "min(T, 3) * pFail * 0.4 * enemyDpr"
+        },
+        "source": "Artificer 11: after a long rest store a 1st or 2nd level spell (Web) in an item; it can be cast 2 x Int modifier times by anyone holding it"
+      },
+      {
+        "name": "Magic Item Savant",
+        "from": 14,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Artificer 14: five attuned items (not counted) and ignore attunement requirements (utility 0.5)"
+      },
+      {
+        "name": "Boots of the Winding Path",
+        "from": 10,
+        "per": {
+          "mobility": "3"
+        },
+        "source": "Infusion (known 8 at 10): bonus action teleport 15 ft to a space you occupied this turn, about two uses a fight: 15 ft x 2 / 10 = 3 points"
+      },
+      {
+        "name": "Homunculus Servant",
+        "from": 14,
+        "lane": "bonus",
+        "per": {
+          "damage": "spHit * (2.5 + prof)",
+          "utility": "craft"
+        },
+        "source": "Infusion (known 10 at 14): a homunculus with its own turn, force strike on your spell attack modifier of 1d4 + proficiency bonus commanded as a bonus action; companion craft 1"
+      },
+      {
+        "name": "Enhanced Weapon",
+        "from": 3,
+        "per": {
+          "damage": "attacks * (1 + (level >= 10)) * (hit + 0.05 * (weaponDie + weaponFlat))"
+        },
+        "source": "Infusion (known 4 at 2): a magic weapon with +1 to attack and damage rolls (+2 at 10)"
+      },
+      {
+        "name": "Repulsion Shield",
+        "from": 6,
+        "lane": "reaction",
+        "pool": "repulsion",
+        "per": {
+          "control": "0.1 * enemyDpr"
+        },
+        "source": "Infusion (known 6 at 6): +1 AC (in the chassis) and a reaction after a melee hit to push the attacker 15 ft, 4 charges a day"
+      },
+      {
+        "name": "Smith's tools",
+        "from": 3,
+        "per": {
+          "utility": "tool"
+        },
+        "source": "Battle Smith 3: proficiency with smith's tools (martial weapons are in the chassis)"
+      },
+      {
+        "name": "Steel Defender (strike)",
+        "from": 3,
+        "lane": "bonus",
+        "per": {
+          "damage": "spHit * (4.5 + prof) + spCrit * 4.5",
+          "control": "0.08 * enemyDpr"
+        },
+        "source": "Battle Smith 3: command the defender as a bonus action, force-empowered rend on your spell attack modifier, 1d8 + proficiency bonus; it also blocks a lane (0.08 of an enemy round)"
+      },
+      {
+        "name": "Steel Defender (Deflect Attack)",
+        "from": 3,
+        "per": {
+          "survivability": "0.5 * (enemyDpr / enemyAttacks) * (enemyHit - enemyHit * enemyHit)",
+          "support": "0.5 * (enemyDpr / enemyAttacks) * (enemyHit - enemyHit * enemyHit)"
+        },
+        "source": "Battle Smith 3: the defender's reaction imposes disadvantage on an attack against a creature within 5 ft of it each round (half the time you, half an ally)"
+      },
+      {
+        "name": "Arcane Jolt",
+        "from": 9,
+        "lane": "free",
+        "pool": "jolt",
+        "per": {
+          "damage": "hit * if(level >= 15, 14, 7)"
+        },
+        "source": "Battle Smith 9 and 15: once a turn when you or the defender hit, 2d6 extra force damage (4d6 at 15); Int modifier uses a long rest"
+      },
+      {
+        "name": "Improved Defender",
+        "from": 15,
+        "per": {
+          "damage": "(2.5 + castMod) * 0.5"
+        },
+        "source": "Battle Smith 15: the defender gets +2 AC and Deflect Attack deals 1d4 + Int force to the attacker (half the rounds); the AC is a small extra defence",
+        "cut": "0.1 * acCut"
+      }
+    ],
+    "riders": []
+  }
+]

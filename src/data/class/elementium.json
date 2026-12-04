@@ -1,0 +1,525 @@
+{
+  "hitDie": 8,
+  "levelTable": [
+    {
+      "level": 1,
+      "prof": 2,
+      "features": [
+        "Elemental Calling",
+        "Elemental Bending",
+        "Chi"
+      ],
+      "chakra": 0
+    },
+    {
+      "level": 2,
+      "prof": 2,
+      "features": [
+        "Chakra",
+        "Elemental Ward",
+        "Elemental Stride"
+      ],
+      "chakra": 2
+    },
+    {
+      "level": 3,
+      "prof": 2,
+      "features": [
+        "Elemental Calling Feature"
+      ],
+      "chakra": 3
+    },
+    {
+      "level": 4,
+      "prof": 2,
+      "features": [
+        "Ability Score Improvement"
+      ],
+      "chakra": 4
+    },
+    {
+      "level": 5,
+      "prof": 3,
+      "features": [
+        "Advanced Bender"
+      ],
+      "chakra": 5
+    },
+    {
+      "level": 6,
+      "prof": 3,
+      "features": [
+        "Elemental Resistance"
+      ],
+      "chakra": 6
+    },
+    {
+      "level": 7,
+      "prof": 3,
+      "features": [
+        "Elemental Calling Feature"
+      ],
+      "chakra": 7
+    },
+    {
+      "level": 8,
+      "prof": 3,
+      "features": [
+        "Ability Score Improvement"
+      ],
+      "chakra": 8
+    },
+    {
+      "level": 9,
+      "prof": 4,
+      "features": [
+        "Elemental Ward Improvement"
+      ],
+      "chakra": 9
+    },
+    {
+      "level": 10,
+      "prof": 4,
+      "features": [
+        "Elemental Calling Feature"
+      ],
+      "chakra": 10
+    },
+    {
+      "level": 11,
+      "prof": 4,
+      "features": [
+        "Expert Bender"
+      ],
+      "chakra": 11
+    },
+    {
+      "level": 12,
+      "prof": 4,
+      "features": [
+        "Ability Score Improvement"
+      ],
+      "chakra": 12
+    },
+    {
+      "level": 13,
+      "prof": 5,
+      "features": [],
+      "chakra": 13
+    },
+    {
+      "level": 14,
+      "prof": 5,
+      "features": [
+        "Elemental Body"
+      ],
+      "chakra": 14
+    },
+    {
+      "level": 15,
+      "prof": 5,
+      "features": [
+        "Elemental Calling Feature"
+      ],
+      "chakra": 15
+    },
+    {
+      "level": 16,
+      "prof": 5,
+      "features": [
+        "Ability Score Improvement"
+      ],
+      "chakra": 16
+    },
+    {
+      "level": 17,
+      "prof": 6,
+      "features": [],
+      "chakra": 17
+    },
+    {
+      "level": 18,
+      "prof": 6,
+      "features": [
+        "One with the Element"
+      ],
+      "chakra": 18
+    },
+    {
+      "level": 19,
+      "prof": 6,
+      "features": [
+        "Ability Score Improvement"
+      ],
+      "chakra": 19
+    },
+    {
+      "level": 20,
+      "prof": 6,
+      "features": [
+        "Elemental Wholeness"
+      ],
+      "chakra": 20
+    }
+  ],
+  "asiLevels": [
+    4,
+    8,
+    12,
+    16,
+    19
+  ],
+  "elementAbility": {
+    "earth": "str",
+    "air": "dex",
+    "metal": "con",
+    "water": "int",
+    "wood": "wis",
+    "fire": "cha",
+    "light": "wis",
+    "dark": "wis"
+  },
+  "proficienciesByAbility": {
+    "str": {
+      "armor": [
+        "Light",
+        "Medium"
+      ],
+      "weapons": [
+        "Simple",
+        "Martial (melee only)"
+      ]
+    },
+    "dex": {
+      "armor": [
+        "Light"
+      ],
+      "weapons": [
+        "Simple",
+        "Martial (Finesse & Ranged only)"
+      ]
+    },
+    "con": {
+      "armor": [
+        "Light",
+        "Medium"
+      ],
+      "weapons": [
+        "Simple"
+      ]
+    },
+    "int": {
+      "armor": [],
+      "weapons": [
+        "Daggers",
+        "Quarterstaffs",
+        "Light crossbows"
+      ]
+    },
+    "wis": {
+      "armor": [
+        "Light"
+      ],
+      "weapons": [
+        "Simple"
+      ]
+    },
+    "cha": {
+      "armor": [],
+      "weapons": [
+        "Daggers",
+        "Darts",
+        "Shortswords"
+      ]
+    }
+  },
+  "saveChoices": [
+    "str",
+    "int",
+    "cha"
+  ],
+  "skillPicks": 2,
+  "equipment": [
+    {
+      "label": "Weapon",
+      "options": [
+        "a quarterstaff",
+        "a dagger"
+      ],
+      "tags": [
+        "weapon:Quarterstaff",
+        "weapon:Dagger"
+      ]
+    },
+    {
+      "label": "Weapon",
+      "options": [
+        "a simple weapon",
+        "a martial weapon you are proficient in"
+      ],
+      "tags": [
+        "pick:simple",
+        "pick:martial"
+      ]
+    },
+    {
+      "label": "Pack",
+      "options": [
+        "an explorer's pack",
+        "a dungeoneer's pack"
+      ],
+      "tags": [
+        "",
+        ""
+      ]
+    },
+    {
+      "label": "Armor / clothes",
+      "options": [
+        "a set of traveler's clothes",
+        "leather armor",
+        "a chain shirt"
+      ],
+      "tags": [
+        "",
+        "armor:Light",
+        "armor:Medium"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "name": "Elemental Calling",
+      "level": 1,
+      "text": "Choose one of three paths: Master (one element of the 6), Weaver (two elements of the 6 that are not opposites, one of them your main element, fixed once chosen) or Spirit (Light and Dark; main ability Wisdom). Affinities act as this class's subclasses."
+    },
+    {
+      "name": "Chakra",
+      "level": 2,
+      "text": "Your elemental power opens your chakra. Level 1 grants no chakra points; level 2 grants 2, then 1 more per level. Masters gain 1 extra chakra point at every even level, Spirits 1 extra every third level. The origin star is free, and you need 5 inner stars before you can leave the inner band."
+    },
+    {
+      "name": "Chi",
+      "level": 1,
+      "text": "Chi is your class resource. Your maximum chi points equal your Elementium level + your proficiency bonus. You can spend 1 chi point to use Elemental Bending (either mode) as a Bonus Action instead of an Action (before level 5 this costs no chi), and Elemental Ward costs 1 chi point (before level 5 the first Ward in each combat that protects only you is free). When you finish a short rest, you can once per day raise your chi points to half of your maximum (rounded up) if you have fewer. When you finish a long rest, you regain all expended chi points."
+    },
+    {
+      "name": "Elemental Bending",
+      "level": 1,
+      "text": "Create and manipulate your element. Bend it for a minor utility effect, or bolt a single target. Unlimited as an Action; spend 1 chi point to use it as a Bonus Action instead (free before level 5). Elemental Bending is not the Attack action: you can't use the Attack action more than once per turn, and you can't mix its weapon attacks with Elemental Bending options. Only Advanced Bender and Expert Bender let you use Elemental Bending more than once in a turn."
+    },
+    {
+      "name": "Elemental Ward",
+      "level": 2,
+      "text": "Elemental Ward: when you or an ally within 5 feet of you takes damage from a source you can see, you can spend 1 chi point and use your Reaction to bend your element into a barrier and reduce that damage by 1d8 + your main ability modifier + your Elementium level. If the damage is of a type one of your elements can deal with Elemental Bending, reduce it by an additional amount equal to your proficiency bonus. The Ward can't reduce damage below 0, and, being a Reaction, it can be used once per round. Before level 5 the first Elemental Ward you use in each combat costs no chi if it protects only you."
+    },
+    {
+      "name": "Elemental Stride",
+      "level": 2,
+      "text": "Your speed increases by 10 feet. This increase becomes 20 feet at 5th level and 30 feet at 11th level. Starting at 8th level, whenever you use Elemental Bending as a Bonus Action, you can also move up to a number of feet equal to twice your Elementium level, before or after it; this movement doesn't use any of your speed."
+    },
+    {
+      "name": "Advanced Bender",
+      "level": 5,
+      "text": "Your bender training has reached a breaking point. Whenever you use your action to use Elemental Bending, you may do so up to three times, in any combination of bolt and Bend (each bolt still contains a single element). When you spend 1 chi point to use Elemental Bending as a Bonus Action, you still make only a single bolt or Bend. Additionally, you may spend 1 chi point when you use Elemental Bending to use Blast (it counts as one of your uses, and only one use of an Action can be a Blast): as an action, choose one of your elements and a 5-foot-radius sphere within 30 feet. Creatures in the area make a Dexterity saving throw (DC 8 + proficiency bonus + your main ability modifier) or take 2d6 damage of a type you choose from that element's options, plus that element's additional effect. A creature that fails the save is also knocked prone if it is Large or smaller. A creature that succeeds takes half damage, suffers no additional effect and isn't knocked prone."
+    },
+    {
+      "name": "Elemental Resistance",
+      "level": 6,
+      "text": "You gain resistance to the damage your main element deals. If your element deals more than one type of damage, choose one of those types; the choice cannot be changed. A Spirit, who has no main element, chooses Light (radiant) or Dark (necrotic)."
+    },
+    {
+      "name": "Elemental Ward Improvement",
+      "level": 9,
+      "text": "Your control over your element has grown to the point where you can seize it in the moment it is used against you. When a creature you can see hits you with an attack roll or forces you to make a saving throw, and the effect deals damage of a type one of your elements can deal with Elemental Bending, you can use your Reaction to cast Elemental Ward as a Redirect instead of reducing the damage. A Redirect costs 3 chi points instead of 1. Make a ranged attack roll (d20 + your proficiency bonus + your main ability modifier). If the incoming effect was an attack roll, your roll must equal or exceed that attack roll; if it forced a saving throw, your roll must equal or exceed the save DC. On a success you take no damage and choose one: the effect ends, or you turn it on a creature you can see within 30 feet of you (the original creator or another), which takes the same damage, or makes the same saving throw against the same DC if there was one. On a failure you take the full damage, and Elemental Ward cannot reduce it."
+    },
+    {
+      "name": "Expert Bender",
+      "level": 11,
+      "text": "Whenever you use your action to use Elemental Bending, you may do so up to four times, in any combination of bolt and Bend (each bolt still contains a single element). Using Elemental Bending as a Bonus Action still allows only a single bolt or Bend. Additionally, the Bend utilities of each of your elements now also include its advanced utilities (see Elements in Detail)."
+    },
+    {
+      "name": "Elemental Body",
+      "level": 14,
+      "text": "As a bonus action, spend 5 chi points to transform your body and gear into a form of an element you control (a Spirit chooses Light or Dark). You keep your size and statistics except as noted. The form lasts 1 minute and you gain temporary hit points equal to twice your Elementium level when you transform. It ends early if damage reduces those temporary hit points to 0, if you are incapacitated, or if you end it as a bonus action. While transformed: your creature type becomes elemental; you are immune to sleep, paralysis and stunning and need not breathe, eat or drink; the first bolt that hits on each of your turns deals extra damage equal to your proficiency bonus of the type you chose; Blast costs no chi; Elemental Ward costs no chi (a Redirect still costs 3 chi)."
+    },
+    {
+      "name": "One with the Element",
+      "level": 18,
+      "text": "The resistance from Elemental Resistance becomes immunity: you gain immunity to the damage type you chose for it, and resistance to the other damage types your main element can deal (a Spirit chose Light for radiant damage or Dark for necrotic damage there)."
+    },
+    {
+      "name": "Elemental Wholeness",
+      "level": 20,
+      "text": "When you roll for initiative and have no chi points remaining, you regain 6 chi points."
+    }
+  ],
+  "elementBending": {
+    "action": "Action",
+    "range": 30,
+    "die": "1d8",
+    "howItWorks": "Create and manipulate your element. Bend it for a minor utility effect, or bolt a single target. Unlimited as an Action; spend 1 chi point to use it as a Bonus Action instead (free before level 5).",
+    "bend": "Bend: as an Action, create or manipulate a small amount of one of your elements to produce one of its minor utilities (listed per element). Beyond the lists you may propose another minor effect and the DM decides whether it works.",
+    "elementChoice": "Master: your element. Weaver: one of your two elements, chosen each time (your second element, and its Bend list, join you at level 3 with the Weave; before then your main element only). Spirit: Light or Dark, chosen each time.",
+    "guardrails": [
+      "A bending effect deals no damage and imposes no condition on a creature.",
+      "It affects no more than about a 5-foot cube of material, or a 20-foot radius of light or dim light.",
+      "It lasts up to 1 minute (instantaneous for shaping), and you can have only one lasting effect at a time.",
+      "It never duplicates a spell of 1st level or higher, and cannot be used as an attack.",
+      "The DM can always say an effect is too strong and suggest a smaller version."
+    ],
+    "elements": {
+      "fire": {
+        "damage": [
+          "fire"
+        ],
+        "utilities": [
+          "Light or snuff a flame",
+          "Warm or cook food",
+          "Shape a flame the size of a torch",
+          "Send a signal flame or smoke plume that can be seen up to a mile away",
+          "Sense every open flame within 60 ft"
+        ],
+        "effect": "Ignites an unattended flammable object on or next to the target; the target sheds dim light 5 ft until the start of your next turn.",
+        "advancedUtilities": [
+          "Keep a flame burning without fuel for 8 hours",
+          "Shield yourself and up to five creatures from extreme heat or cold for 8 hours"
+        ]
+      },
+      "water": {
+        "damage": [
+          "cold",
+          "bludgeoning"
+        ],
+        "utilities": [
+          "Move, chill or purify up to a gallon of water",
+          "Create a gallon of drinkable water",
+          "Freeze a handful of water",
+          "Sense the weather due in the next hour and the direction of the nearest flowing water within a mile",
+          "Sense creatures swimming in or touching water within 30 ft"
+        ],
+        "effect": "The target is chilled: its speed is reduced by 5 ft until the start of its next turn.",
+        "advancedUtilities": [
+          "Purify and keep fresh up to ten gallons of water or food for a day",
+          "Clear fog, steam or mist from a 20-ft radius"
+        ]
+      },
+      "air": {
+        "damage": [
+          "lightning",
+          "thunder",
+          "bludgeoning"
+        ],
+        "utilities": [
+          "Create a strong gust or still the air",
+          "Carry a sound or scent up to 60 ft",
+          "Move a loose object of up to 5 lb",
+          "Fill a sail or turn a mill to double the speed of a nonmagical boat or cart for 1 hour"
+        ],
+        "effect": "The target is pushed 5 ft directly away from you if it is Large or smaller, and from level 5 it has a -1 penalty to the next attack roll it makes before the start of your next turn.",
+        "advancedUtilities": [
+          "Create a bubble of fresh air around you for 10 minutes",
+          "Muffle the footsteps of up to five creatures within 10 ft for 1 minute"
+        ]
+      },
+      "earth": {
+        "damage": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+        ],
+        "utilities": [
+          "Shape or move a handful of stone or dirt",
+          "Carve simple marks in earth or stone",
+          "Sense creatures standing on the ground within 10 ft",
+          "Carve handholds or steps into an earth or stone wall up to 10 ft high"
+        ],
+        "effect": "The target's space becomes difficult terrain until the end of your next turn.",
+        "advancedUtilities": [
+          "Sense whether a floor, wall or bridge within 30 ft will bear weight",
+          "Firm up or loosen a 5-ft cube of loose earth, clearing a path or crossing a bog"
+        ]
+      },
+      "metal": {
+        "damage": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+        ],
+        "utilities": [
+          "Shape, polish or heat a small metal object",
+          "Magnetize or demagnetize a small object",
+          "Open or close a simple metal latch",
+          "Magnetize your grip to climb a metal surface or cling to it for 1 minute",
+          "Sense the nearest metal object or ore within 30 ft"
+        ],
+        "effect": "The target is pulled 5 ft straight toward you if it is Large or smaller.",
+        "advancedUtilities": [
+          "Mend a broken chain, hinge or latch so it works again",
+          "Ring a metal object to carry a signal up to a mile"
+        ]
+      },
+      "wood": {
+        "damage": [
+          "bludgeoning",
+          "poison"
+        ],
+        "utilities": [
+          "Grow, shape or wither a small plant",
+          "Shape a handful of wood into a simple form",
+          "Sense the nearest plant life within 30 ft",
+          "Coax a living vine or root into a rope, ladder or bridge up to 15 ft long"
+        ],
+        "effect": "Life surges from the strike: you or one ally you can see within 30 ft of the target gains temporary hit points equal to your proficiency bonus (they do not stack; keep the higher), and the target's speed is reduced by 10 ft until the start of your next turn.",
+        "advancedUtilities": [
+          "Learn whether a plant you touch is edible, medicinal or poisonous",
+          "Sense the season and the best path through a wood within a mile"
+        ]
+      },
+      "light": {
+        "damage": [
+          "radiant"
+        ],
+        "utilities": [
+          "Create bright light in a 20-ft radius",
+          "Make a small harmless image of light",
+          "Brighten dim light within 30 ft",
+          "Mark a trail of faint light that only creatures you choose can see, for 1 hour"
+        ],
+        "effect": "The target is outlined in light until the start of your next turn: it gains no benefit from invisibility or darkness against you.",
+        "advancedUtilities": [
+          "Signal by flashes of light to a creature you can see within a mile"
+        ]
+      },
+      "dark": {
+        "damage": [
+          "necrotic"
+        ],
+        "utilities": [
+          "Dim light in a 15-ft radius to darkness",
+          "Mute a small sound source",
+          "Cloak a small object or yourself in shadow",
+          "Muffle your footsteps for 1 minute so they make no sound"
+        ],
+        "effect": "The target cannot regain hit points until the start of your next turn.",
+        "advancedUtilities": [
+          "Hide your tracks and scent so that nonmagical means cannot follow them, for 1 hour"
+        ]
+      }
+    },
+    "bolt": "Bolt: as an Action, choose one of your elements and make a ranged attack roll against one creature within 30 feet (attack bonus: proficiency bonus + your main ability modifier). On a hit it takes 1d8 damage of a damage type you choose from that element's options, plus that element's additional effect, which is small, requires no saving throw and deals no extra damage."
+  },
+  "elementalWard": {
+    "level": 2,
+    "die": "1d8",
+    "text": "Elemental Ward: when you or an ally within 5 feet of you takes damage from a source you can see, you can spend 1 chi point and use your Reaction to bend your element into a barrier and reduce that damage by 1d8 + your main ability modifier + your Elementium level. If the damage is of a type one of your elements can deal with Elemental Bending, reduce it by an additional amount equal to your proficiency bonus. The Ward can't reduce damage below 0, and, being a Reaction, it can be used once per round. Before level 5 the first Elemental Ward you use in each combat costs no chi if it protects only you.",
+    "cost": 1
+  },
+  "chi": {
+    "level": 1,
+    "bonusActionCost": 1,
+    "freeBonusBelowLevel": 5,
+    "wardCost": 1,
+    "text": "Chi is your class resource. Your maximum chi points equal your Elementium level + your proficiency bonus. You can spend 1 chi point to use Elemental Bending (either mode) as a Bonus Action instead of an Action (before level 5 this costs no chi), and Elemental Ward costs 1 chi point (before level 5 the first Ward in each combat that protects only you is free). When you finish a short rest, you can once per day raise your chi points to half of your maximum (rounded up) if you have fewer. When you finish a long rest, you regain all expended chi points."
+  }
+}

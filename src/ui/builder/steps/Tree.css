@@ -1,0 +1,145 @@
+/* Chakra step: sub-headings, primary vs secondary buttons, serif hints, and the unassigned-points glow. */
+
+.chakra-step .sub-heading {
+  font: 600 0.8rem var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0.9rem 0 0.35rem;
+}
+
+.chakra-step .node-pick-box {
+  margin: 0.6rem 0;
+}
+
+.chakra-step .hint {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.3rem 0;
+}
+
+.chakra-step .jargon {
+  border-bottom: 1px dotted var(--muted);
+  cursor: help;
+}
+
+.chakra-step .chakra-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.chakra-step .chakra-actions > section {
+  min-width: 8rem;
+}
+
+.chakra-step button.primary {
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--bg);
+  border: 1px solid var(--accent);
+}
+
+.chakra-step button.secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.chakra-step button.danger {
+  background: transparent;
+  color: var(--bad);
+  border: 1px solid var(--bad);
+}
+
+.chakra-step button:disabled {
+  opacity: 0.45;
+}
+
+.chakra-step .confirm-reset {
+  border: 1px solid var(--bad);
+  padding: 0.5rem 0.7rem;
+  border-radius: 4px;
+}
+
+.chakra-step .confirm-reset p {
+  margin: 0 0 0.4rem;
+}
+
+.chakra-step .edit-mode {
+  font-weight: 600;
+  color: var(--gold);
+  margin: 0.2rem 0 0;
+}
+
+/* Unassigned points: the panel breathes (box-shadow grows and shrinks) until none are left. */
+@keyframes chakra-panel-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--glow);
+  }
+  50% {
+    box-shadow: 0 0 1.1rem 0.4rem var(--glow);
+  }
+}
+
+/* The HUD counter pulses by its text shadow, since an inline span cannot take a box-shadow. */
+@keyframes chakra-hud-pulse {
+  0%,
+  100% {
+    text-shadow: 0 0 0 var(--glow);
+  }
+  50% {
+    text-shadow: 0 0 0.9rem var(--glow);
+  }
+}
+
+.chakra-glow {
+  border-radius: 6px;
+  padding: 0.1rem 0.6rem 0.5rem;
+  animation: chakra-panel-pulse 2.4s ease-in-out infinite;
+}
+
+.hud-glow {
+  animation: chakra-hud-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chakra-glow,
+  .hud-glow {
+    animation: none;
+  }
+
+  .chakra-glow {
+    box-shadow: 0 0 0 0.12rem var(--accent);
+  }
+
+  .hud-glow {
+    text-shadow: 0 0 0.6rem var(--glow);
+  }
+}
+
+/* Locked at level 1: the sidebar page is dimmed and untouchable, the tree is veiled by .chakra-locked */
+.chakra-step-locked {
+  opacity: 0.35;
+  filter: grayscale(0.6);
+  pointer-events: none;
+  user-select: none;
+}
+
+.chakra-locked {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: rgba(2, 3, 10, 0.78);
+  color: var(--muted);
+  font: 700 clamp(3rem, 12cqw, 8rem) var(--font-display);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: not-allowed;
+}

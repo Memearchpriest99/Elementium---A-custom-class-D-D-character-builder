@@ -1,0 +1,19 @@
+.element-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  line-height: 1;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.element-icon-svg {
+  flex: none;
+  display: block;
+  overflow: visible;
+}
+.element-icon-label {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--text);
+}

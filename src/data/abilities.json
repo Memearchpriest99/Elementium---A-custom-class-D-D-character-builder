@@ -1,0 +1,2950 @@
+{
+  "start": {
+    "name": "Origin",
+    "text": "The shared starting star. It is free and not counted as a spent point.",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner",
+      "origin"
+    ]
+  },
+  "inner-r1-00": {
+    "name": "Attunement",
+    "text": "Your maximum chi increases by 1.",
+    "kind": "upgrade",
+    "upgrades": [
+      "chi"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner",
+      "chi"
+    ],
+    "effects": [
+      {
+        "stat": "chiMax",
+        "add": 1
+      }
+    ]
+  },
+  "inner-r1-01": {
+    "name": "Elemental Guard",
+    "text": "While you wear no armor, your AC equals 10 + your Dexterity modifier + your main ability modifier (this part is at most +3).",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner"
+    ],
+    "effects": [
+      {
+        "stat": "unarmoredDefense",
+        "add": 3
+      }
+    ]
+  },
+  "inner-r1-02": {
+    "name": "Student of the Elements",
+    "text": "You gain proficiency in one skill of your choice.",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner"
+    ]
+  },
+  "inner-r1-03": {
+    "name": "Hardy",
+    "text": "Your hit point maximum increases by 1 for each Elementium level you have.",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner"
+    ],
+    "effects": [
+      {
+        "stat": "hpPerLevel",
+        "add": 1
+      }
+    ]
+  },
+  "inner-r2-00": {
+    "name": "Wider Bend",
+    "text": "Your Bend effects can affect a 10-foot cube of material or a 40-foot radius of light or dim light.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bend"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner",
+      "bending"
+    ]
+  },
+  "inner-r2-01": {
+    "name": "Lasting Bend",
+    "text": "A lasting Bend effect can last up to 10 minutes instead of 1 minute.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bend"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner",
+      "bending"
+    ]
+  },
+  "inner-r2-02": {
+    "name": "Far Bend",
+    "text": "Your Bend effects can reach elements within 60 feet of you.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bend"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner",
+      "bending"
+    ]
+  },
+  "inner-r2-03": {
+    "name": "Steady Aim",
+    "text": "You gain a +1 bonus to bolt attack rolls.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner",
+      "bolt"
+    ],
+    "effects": [
+      {
+        "stat": "boltAttack",
+        "add": 1
+      }
+    ]
+  },
+  "inner-r2-04": {
+    "name": "Keen Bolt",
+    "text": "The first bolt that hits on each of your turns deals 2 extra damage.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner",
+      "bolt"
+    ]
+  },
+  "inner-r2-05": {
+    "name": "Wide Blast",
+    "text": "The area of your Blast is a 10-foot-radius sphere instead of 5 feet.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner",
+      "blast"
+    ]
+  },
+  "inner-r2-06": {
+    "name": "Potent Blast",
+    "text": "The save DC of your Blast increases by 1.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner",
+      "blast"
+    ]
+  },
+  "inner-r2-07": {
+    "name": "Stout Ward",
+    "text": "Elemental Ward reduces damage by 2 more.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner",
+      "ward"
+    ]
+  },
+  "inner-r2-08": {
+    "name": "Chi Flow",
+    "text": "Once per turn, when a bolt of yours reduces a creature to 0 hit points, you regain 1 chi.",
+    "kind": "upgrade",
+    "upgrades": [
+      "chi"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner",
+      "chi"
+    ]
+  },
+  "inner-r3-00": {
+    "name": "Lash",
+    "text": "An elemental strike of its own (not a bolt): make a melee attack with reach 10 feet using your bolt attack bonus. On a hit it deals 2d6 damage of a type from your element's options, plus the effect of your element below.",
+    "kind": "ability",
+    "tier": "inner",
+    "cost": 1,
+    "action": "Action",
+    "tags": [
+      "inner",
+      "ability",
+      "damage",
+      "bolt"
+    ],
+    "elementModifiers": {
+      "fire": "Ember Lash: the target ignites and takes 1d4 fire damage at the start of its next turn.",
+      "metal": "Chain Lash: the target's AC is reduced by 2 until the end of its next turn.",
+      "earth": "Stone Lash: the target must succeed on a Strength saving throw against your Blast save DC or fall prone.",
+      "light": "Dawn Lash: the target is dazzled: it has disadvantage on its next attack roll.",
+      "water": "Tide Lash: the target has disadvantage on Dexterity saving throws until the end of its next turn.",
+      "wood": "Thorn Lash: the target takes 1d4 poison damage at the start of its next turn.",
+      "air": "Whip Crack: the target is deafened until the end of its next turn and you can move up to 5 feet without provoking opportunity attacks.",
+      "dark": "Gloom Lash: you gain temporary hit points equal to your proficiency bonus."
+    }
+  },
+  "inner-r3-01": {
+    "name": "Rattling Bolt",
+    "text": "The first bolt that hits on each of your turns gives the target a -2 penalty to its next attack roll before the start of your next turn. (Damage + Control)",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner",
+      "bolt"
+    ]
+  },
+  "inner-r3-02": {
+    "name": "Snare",
+    "text": "Choose one creature within 30 feet. It must succeed on a saving throw against your Blast save DC or suffer a condition until the end of your next turn.",
+    "kind": "ability",
+    "tier": "inner",
+    "cost": 1,
+    "action": "Action",
+    "tags": [
+      "inner",
+      "ability",
+      "control",
+      "blast"
+    ],
+    "elementModifiers": {
+      "fire": "Scorching Dread: Wisdom save; on a failure it is frightened of you.",
+      "metal": "Iron Tether: Strength save; on a failure bands of metal hold it: its speed is reduced by 20 feet and it has disadvantage on attack rolls.",
+      "earth": "Stone Grasp: Strength save; on a failure its feet are held by stone: its speed is 0 and it cannot be moved against its will.",
+      "light": "Dazzle: Constitution save; on a failure it is blinded.",
+      "water": "Numbing Cold: Constitution save; on a failure it has disadvantage on attack rolls and Dexterity saving throws.",
+      "wood": "Rooting Vines: Strength save; on a failure it is restrained by roots.",
+      "air": "Gale Slam: Strength save; on a failure it is knocked prone and deafened.",
+      "dark": "Shroud of Dread: Wisdom save; on a failure it has disadvantage on attack rolls and cannot see farther than 10 feet."
+    }
+  },
+  "inner-r3-03": {
+    "name": "Deflecting Ward",
+    "text": "When you use Elemental Ward against an attack roll, the attacker has disadvantage on its next attack roll against you before the end of its next turn. (Control + Defense)",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner",
+      "ward"
+    ]
+  },
+  "inner-r3-04": {
+    "name": "Barrier",
+    "text": "Create a wall of your element 10 feet long, 10 feet high and 1 foot thick on solid ground within 30 feet. It lasts 1 minute, provides half cover, and has AC 12 and 20 hit points. Its material gives it the property below.",
+    "kind": "ability",
+    "tier": "inner",
+    "cost": 2,
+    "action": "Action",
+    "tags": [
+      "inner",
+      "ability",
+      "defense",
+      "ward"
+    ],
+    "elementModifiers": {
+      "fire": "Wall of Flame: a creature that touches or ends its turn next to the wall takes 1d6 fire damage.",
+      "metal": "Iron Plate: the wall has AC 16 and 30 hit points.",
+      "earth": "Stone Wall: the wall has 40 hit points and cannot be moved by force.",
+      "light": "Radiant Screen: the wall sheds bright light in a 20-foot radius and enemies that touch it have disadvantage on their next attack roll.",
+      "water": "Wall of Water: ranged attacks through the wall have disadvantage and the ground next to it is difficult terrain.",
+      "wood": "Thicket Wall: the wall's sides are difficult terrain for enemies.",
+      "air": "Wall of Wind: ranged weapon attacks through the wall have disadvantage and small objects cannot cross it.",
+      "dark": "Wall of Shadow: the wall blocks line of sight."
+    }
+  },
+  "inner-r3-05": {
+    "name": "Prepared Mind",
+    "text": "You gain a +2 bonus to initiative and to passive Perception. (Defense + Utility)",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner"
+    ]
+  },
+  "inner-r3-06": {
+    "name": "Attune",
+    "text": "Attune your senses to your element for 10 minutes and gain the sense below.",
+    "kind": "ability",
+    "tier": "inner",
+    "cost": 1,
+    "action": "Action",
+    "tags": [
+      "inner",
+      "ability",
+      "utility"
+    ],
+    "elementModifiers": {
+      "fire": "Heat Sight: you see warm-blooded creatures within 60 feet through darkness and smoke.",
+      "metal": "Metal Sense: you sense metal objects, constructs and armored creatures within 60 feet.",
+      "earth": "Tremorsense: you gain tremorsense out to 20 feet.",
+      "light": "True Sight: you can see through magical and mundane illusions of light within 30 feet and read any writing, however faded.",
+      "water": "Tide Sense: you breathe water and gain a swim speed equal to your speed.",
+      "wood": "Verdant Sense: you sense living creatures within 30 feet, even behind cover.",
+      "air": "Wind Whisper: you clearly hear sounds within 120 feet and have advantage on Perception checks that rely on hearing.",
+      "dark": "Night Sight: you gain darkvision out to 60 feet (or extend yours by 30 feet)."
+    }
+  },
+  "inner-r3-07": {
+    "name": "Gentle Hands",
+    "text": "Once per long rest, as part of a Bend you can let one creature you touch regain hit points equal to your Elementium level. (Utility + Healing)",
+    "kind": "upgrade",
+    "upgrades": [
+      "bend"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner",
+      "bending"
+    ]
+  },
+  "inner-r3-08": {
+    "name": "Mend",
+    "text": "One creature within 30 feet regains 1d8 + your main ability modifier hit points (2d8 at level 9), plus the benefit below.",
+    "kind": "ability",
+    "tier": "inner",
+    "cost": 1,
+    "action": "Bonus Action",
+    "tags": [
+      "inner",
+      "ability",
+      "healing"
+    ],
+    "elementModifiers": {
+      "fire": "Cauterize: it also ends the frightened condition on itself.",
+      "metal": "Tempered Mend: it also gains +1 AC until the end of its next turn.",
+      "earth": "Stone Mend: it also gains temporary hit points equal to your proficiency bonus.",
+      "light": "Soothing Light: it also ends the blinded or deafened condition.",
+      "water": "Cleansing Mend: it also ends one effect that is restraining or slowing it.",
+      "wood": "Verdant Mend: it regains additional hit points equal to your proficiency bonus.",
+      "air": "Breath of Life: it can stand up from prone without spending movement and moves 10 feet without provoking opportunity attacks.",
+      "dark": "Borrowed Life: one creature you can see within 30 feet takes necrotic damage equal to half the healing."
+    }
+  },
+  "inner-r3-09": {
+    "name": "Shared Resolve",
+    "text": "When you use Elemental Ward, one ally you can see within 15 feet gains +1 AC until the start of your next turn. (Healing + Support)",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner",
+      "ward"
+    ]
+  },
+  "inner-r3-10": {
+    "name": "Rally",
+    "text": "One ally you can see within 30 feet gains a benefit until the end of your next turn.",
+    "kind": "ability",
+    "tier": "inner",
+    "cost": 1,
+    "action": "Bonus Action",
+    "tags": [
+      "inner",
+      "ability",
+      "support"
+    ],
+    "elementModifiers": {
+      "fire": "Kindled Strikes: their next hit deals an extra 1d4 fire damage.",
+      "metal": "Tempered Guard: they gain +1 AC.",
+      "earth": "Steadfast: they gain temporary hit points equal to your proficiency bonus.",
+      "light": "Guiding Light: they add 1d4 to attack rolls.",
+      "water": "Calm Waters: they have advantage on their next saving throw.",
+      "wood": "Fresh Growth: they regain hit points equal to your proficiency bonus at the start of their next turn.",
+      "air": "Tailwind: their speed increases by 10 feet and they do not provoke opportunity attacks.",
+      "dark": "Shadow Edge: their next hit deals an extra 1d4 necrotic damage."
+    }
+  },
+  "inner-r3-11": {
+    "name": "Swift Allies",
+    "text": "When you use Elemental Bending as a Bonus Action, one ally you can see within 30 feet can move up to 10 feet without provoking opportunity attacks. (Support + Mobility)",
+    "kind": "upgrade",
+    "upgrades": [
+      "bend"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner",
+      "bending"
+    ]
+  },
+  "inner-r3-12": {
+    "name": "Slipstream",
+    "text": "Reposition yourself without provoking opportunity attacks, as described below.",
+    "kind": "ability",
+    "tier": "inner",
+    "cost": 1,
+    "action": "Bonus Action",
+    "tags": [
+      "inner",
+      "ability",
+      "mobility"
+    ],
+    "elementModifiers": {
+      "fire": "Flare Dash: move up to 15 feet in a straight line, leaving a trail of embers that light the path.",
+      "metal": "Magnetic Dash: launch yourself up to 15 feet toward a metal surface or a creature wearing metal.",
+      "earth": "Burrow Step: sink into earth or stone and emerge up to 10 feet away.",
+      "light": "Beam Step: move up to 15 feet to a space you can see along a beam of light.",
+      "water": "Slide: move up to 15 feet, ignoring difficult terrain.",
+      "wood": "Vine Swing: gain a climb speed of 20 feet and move up to 10 feet.",
+      "air": "Gust Hop: jump up to 10 feet, horizontally or vertically.",
+      "dark": "Shadow Step: move up to 15 feet to a space in dim light or darkness you can see."
+    }
+  },
+  "inner-r3-13": {
+    "name": "Nimble",
+    "text": "Your speed increases by 5 feet. (Mobility + Summoning)",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner"
+    ],
+    "effects": [
+      {
+        "stat": "speed",
+        "add": 5
+      }
+    ]
+  },
+  "inner-r3-14": {
+    "name": "Conjure",
+    "text": "Conjure a small servant of your element for 1 minute. It has AC 12, hit points equal to 5 + twice your Elementium level, speed 30 feet, and acts on your turn: you command it as part of your Bonus Action. Its attack uses your bolt attack bonus and deals 1d6 damage of your element's type.",
+    "kind": "ability",
+    "tier": "inner",
+    "cost": 2,
+    "action": "Action",
+    "tags": [
+      "inner",
+      "ability",
+      "summoning",
+      "bolt"
+    ],
+    "elementModifiers": {
+      "fire": "Ember Sprite: its hits ignite the target, which takes 1d4 fire damage at the start of its turn.",
+      "metal": "Iron Pup: it has AC 15.",
+      "earth": "Clay Guardian: it has double hit points.",
+      "light": "Mote of Dawn: it sheds bright light in a 20-foot radius and allies within 10 feet of it add 1d4 to attack rolls.",
+      "water": "Water Mote: it has a swim speed of 40 feet and its hits give the target disadvantage on its next Dexterity saving throw.",
+      "wood": "Sapling Warden: it regains 2 hit points at the start of each of your turns.",
+      "air": "Zephyr: it has a fly speed of 40 feet.",
+      "dark": "Gloom Wisp: it can move through other creatures' spaces and has advantage on attack rolls against creatures in dim light or darkness."
+    }
+  },
+  "inner-r3-15": {
+    "name": "Marked Target",
+    "text": "A creature hit by your bolt is marked until the start of your next turn; the next bolt you hit it with deals 1d4 extra damage. (Summoning + Damage)",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "inner",
+    "tags": [
+      "inner",
+      "bolt"
+    ]
+  },
+  "outer-fire-damage-b": {
+    "name": "Searing Bolt",
+    "text": "The first bolt that hits on each of your turns deals 2 extra damage of its type.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "outer-a",
+    "tags": [
+      "outer",
+      "fire-damage",
+      "bolt",
+      "fire"
+    ]
+  },
+  "outer-metal-control-a": {
+    "name": "Unbalancing Bolt",
+    "text": "The first bolt that hits on each of your turns gives the next two attack rolls made against the target by creatures other than you, before the start of your next turn, a +1 bonus.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "outer-a",
+    "tags": [
+      "outer",
+      "metal-control",
+      "bolt",
+      "metal"
+    ]
+  },
+  "outer-metal-control-b": {
+    "name": "Staggering Blast",
+    "text": "Creatures that fail the saving throw against your Blast cannot take reactions until the start of their next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "outer-a",
+    "tags": [
+      "outer",
+      "metal-control",
+      "blast",
+      "metal"
+    ]
+  },
+  "outer-earth-defense-a": {
+    "name": "Second Skin",
+    "text": "While you wear no armor, your AC increases by 1 (requires Elemental Guard).",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "outer-a",
+    "tags": [
+      "outer",
+      "earth-defense",
+      "earth"
+    ],
+    "effects": [
+      {
+        "stat": "unarmoredAcBonus",
+        "add": 1
+      }
+    ]
+  },
+  "outer-earth-defense-b": {
+    "name": "Guarded",
+    "text": "While you have temporary hit points, you gain +1 AC.",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "outer-a",
+    "tags": [
+      "outer",
+      "earth-defense",
+      "earth"
+    ]
+  },
+  "outer-light-utility-a": {
+    "name": "Dual Bend",
+    "text": "You can maintain two lasting Bend effects at once.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bend"
+    ],
+    "tier": "outer-a",
+    "tags": [
+      "outer",
+      "light-utility",
+      "bending",
+      "light"
+    ]
+  },
+  "outer-light-utility-b": {
+    "name": "Tool Mastery",
+    "text": "Choose a skill or tool you are proficient with: your proficiency bonus is doubled for it.",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "outer-a",
+    "tags": [
+      "outer",
+      "light-utility",
+      "light"
+    ]
+  },
+  "outer-water-healing-a": {
+    "name": "Cleansing Bend",
+    "text": "Your Bend can end a nonmagical poison, disease or similar ailment on a creature you touch.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bend"
+    ],
+    "tier": "outer-a",
+    "tags": [
+      "outer",
+      "water-healing",
+      "bending",
+      "water"
+    ]
+  },
+  "outer-water-healing-b": {
+    "name": "Recuperation",
+    "text": "When you spend a Hit Die during a short rest, you regain additional hit points equal to your proficiency bonus.",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "outer-a",
+    "tags": [
+      "outer",
+      "water-healing",
+      "water"
+    ]
+  },
+  "outer-wood-support-a": {
+    "name": "Guiding Bolt",
+    "text": "The first bolt that hits on each of your turns gives one ally within 30 feet advantage on their next attack roll against that creature, and halves that creature's speed until the start of your next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "outer-a",
+    "tags": [
+      "outer",
+      "wood-support",
+      "bolt",
+      "wood"
+    ]
+  },
+  "outer-wood-support-b": {
+    "name": "Protector's Ward",
+    "text": "Elemental Ward can protect an ally you can see within 10 feet of you instead of 5 feet.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "outer-a",
+    "tags": [
+      "outer",
+      "wood-support",
+      "ward",
+      "wood"
+    ]
+  },
+  "outer-air-mobility-a": {
+    "name": "Light Landing",
+    "text": "You take no damage from falls of up to 10 feet per Elementium level.",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "outer-a",
+    "tags": [
+      "outer",
+      "air-mobility",
+      "air"
+    ]
+  },
+  "outer-air-mobility-b": {
+    "name": "Hit and Run",
+    "text": "When a bolt of yours hits, the creature's speed is reduced by 10 feet until the start of your next turn and it cannot make opportunity attacks against you (once per turn).",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "outer-a",
+    "tags": [
+      "outer",
+      "air-mobility",
+      "bolt",
+      "air"
+    ]
+  },
+  "outer-dark-summoning-a": {
+    "name": "Tough Servants",
+    "text": "Your Conjure and Legion servants have 10 additional hit points.",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "outer-a",
+    "tags": [
+      "outer",
+      "dark-summoning",
+      "dark"
+    ]
+  },
+  "outer-dark-summoning-b": {
+    "name": "Coordinated Strike",
+    "text": "When one of your servants hits a creature, the next bolt you hit it with before the end of your next turn deals an extra 1d6 damage.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "outer-a",
+    "tags": [
+      "outer",
+      "dark-summoning",
+      "bolt",
+      "dark"
+    ]
+  },
+  "outer-fire-damage-a": {
+    "name": "Lethal Edge",
+    "text": "Your bolt attack rolls score a critical hit on a roll of 19 or 20.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "outer-a",
+    "tags": [
+      "outer",
+      "fire-damage",
+      "bolt",
+      "fire"
+    ]
+  },
+  "outer-fire-damage-d": {
+    "name": "Greater Blast",
+    "text": "Your Blast deals 3d6 damage instead of 2d6.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "fire-damage",
+      "blast",
+      "fire"
+    ]
+  },
+  "outer-fire-damage-e": {
+    "name": "Pinning Bolt",
+    "text": "A creature hit by two of your bolts in the same turn cannot take the Dash or Disengage action until the start of your next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "fire-damage",
+      "bolt",
+      "fire"
+    ]
+  },
+  "outer-metal-control-c": {
+    "name": "Exposed Weakness",
+    "text": "A creature hit by one of your bolts has disadvantage on the next saving throw it makes against your Blast before the start of your next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "metal-control",
+      "blast",
+      "metal"
+    ]
+  },
+  "outer-metal-control-d": {
+    "name": "Disrupting Bolt",
+    "text": "Once per turn, when you hit a creature that is concentrating on an effect with a bolt, it has disadvantage on the saving throw it makes.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "metal-control",
+      "bolt",
+      "metal"
+    ]
+  },
+  "outer-earth-defense-c": {
+    "name": "Retaliating Ward",
+    "text": "When Elemental Ward reduces damage from a creature within 10 feet, that creature takes bludgeoning damage equal to your proficiency bonus.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "earth-defense",
+      "ward",
+      "earth"
+    ]
+  },
+  "outer-earth-defense-d": {
+    "name": "Ward Surge",
+    "text": "Once per short rest, Elemental Ward costs you no chi.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "earth-defense",
+      "ward",
+      "earth"
+    ]
+  },
+  "outer-earth-defense-e": {
+    "name": "Unyielding",
+    "text": "You have advantage on death saving throws, and when you are reduced to 0 hit points you can use your Reaction to drop to 1 hit point and be knocked prone instead (once per long rest).",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "earth-defense",
+      "earth"
+    ]
+  },
+  "outer-light-utility-c": {
+    "name": "Second Wind of Chi",
+    "text": "Once per long rest, as a Bonus Action, you regain 3 chi.",
+    "kind": "upgrade",
+    "upgrades": [
+      "chi"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "light-utility",
+      "chi",
+      "light"
+    ]
+  },
+  "outer-light-utility-d": {
+    "name": "Eye for Detail",
+    "text": "You have advantage on Investigation checks.",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "light-utility",
+      "light"
+    ]
+  },
+  "outer-water-healing-c": {
+    "name": "Mending Bolt",
+    "text": "Once per turn, when a bolt of yours hits, one ally you can see within 30 feet who is at or below half their hit point maximum regains hit points equal to your proficiency bonus.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "water-healing",
+      "bolt",
+      "water"
+    ]
+  },
+  "outer-water-healing-d": {
+    "name": "Cleansing Ward",
+    "text": "When you use Elemental Ward, you or one ally within 15 feet can end one condition: charmed, frightened or poisoned.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "water-healing",
+      "ward",
+      "water"
+    ]
+  },
+  "outer-water-healing-e": {
+    "name": "Revitalizing Rest",
+    "text": "When you finish a short rest, your chi rises to two thirds of your maximum (rounded up) instead of half.",
+    "kind": "upgrade",
+    "upgrades": [
+      "chi"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "water-healing",
+      "chi",
+      "water"
+    ]
+  },
+  "outer-wood-support-c": {
+    "name": "Selective Blast",
+    "text": "You choose which creatures in your Blast's area are affected, and a creature that fails the saving throw also has its speed reduced by 10 feet until the start of your next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "wood-support",
+      "blast",
+      "wood"
+    ]
+  },
+  "outer-wood-support-d": {
+    "name": "Bolstering Bend",
+    "text": "Your Bend can give one creature within reach advantage on its next ability check or saving throw.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bend"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "wood-support",
+      "bending",
+      "wood"
+    ]
+  },
+  "outer-air-mobility-c": {
+    "name": "Skirmisher",
+    "text": "Difficult terrain does not slow you.",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "air-mobility",
+      "air"
+    ]
+  },
+  "outer-air-mobility-d": {
+    "name": "Evasive Ward",
+    "text": "When you use Elemental Ward, the ally it protects (if any) can move up to 10 feet without provoking opportunity attacks.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "air-mobility",
+      "ward",
+      "air"
+    ]
+  },
+  "outer-air-mobility-e": {
+    "name": "Untouchable",
+    "text": "Opportunity attacks against you have disadvantage.",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "air-mobility",
+      "air"
+    ]
+  },
+  "outer-dark-summoning-c": {
+    "name": "Shadowed Blast",
+    "text": "Creatures that fail the saving throw against your Blast take extra necrotic damage equal to half your proficiency bonus (rounded up), and you gain the same number of temporary hit points (once per Blast).",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "dark-summoning",
+      "blast",
+      "dark"
+    ]
+  },
+  "outer-dark-summoning-d": {
+    "name": "Spectral Aid",
+    "text": "Your servants add your proficiency bonus to their damage rolls.",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "dark-summoning",
+      "dark"
+    ]
+  },
+  "outer-fire-damage-c": {
+    "name": "Volley Focus",
+    "text": "When you make three or more bolts with one use of Elemental Bending, you or one ally you can see within 30 feet gains temporary hit points equal to your proficiency bonus (they do not stack; keep the higher).",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "outer-b",
+    "tags": [
+      "outer",
+      "fire-damage",
+      "bolt",
+      "fire"
+    ]
+  },
+  "outer-fire-damage-g": {
+    "name": "Cataclysm",
+    "text": "Unleash a 15-foot cone or a 30-foot line (5 feet wide) of your element. Creatures in it make a Dexterity saving throw against your Blast save DC, taking 4d8 damage of a type from your element's options on a failure, or half as much on a success, plus the effect below on a failure.",
+    "kind": "ability",
+    "tier": "outer-exit",
+    "cost": 3,
+    "action": "Action",
+    "tags": [
+      "outer",
+      "fire-damage",
+      "ability",
+      "damage",
+      "blast",
+      "fire"
+    ],
+    "elementModifiers": {
+      "fire": "Inferno Cone: creatures catch fire and take 1d6 fire damage at the start of each of their turns until they use an action to douse the flames.",
+      "metal": "Shrapnel Cone: creatures' AC is reduced by 2 for 1 minute.",
+      "earth": "Quake Line: creatures are knocked prone.",
+      "light": "Radiant Beam: creatures are blinded until the end of your next turn.",
+      "water": "Frost Wave: creatures have disadvantage on attack rolls until the end of your next turn.",
+      "wood": "Briar Burst: creatures are restrained by thorns until they use an action to break free.",
+      "air": "Thunder Cone: creatures are deafened and cannot take reactions until the end of your next turn.",
+      "dark": "Void Cone: creatures are frightened of you until the end of your next turn."
+    }
+  },
+  "outer-fire-damage-h": {
+    "name": "Cauterize",
+    "text": "When a bolt of yours reduces a creature to 0 hit points, you regain hit points equal to your proficiency bonus plus your main ability modifier (once per turn).",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "outer-c",
+    "tags": [
+      "outer",
+      "fire-damage",
+      "bolt",
+      "fire"
+    ]
+  },
+  "outer-metal-control-e": {
+    "name": "Crippling Strike",
+    "text": "A creature hit by two of your bolts in the same turn has disadvantage on its next attack roll.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "outer-c",
+    "tags": [
+      "outer",
+      "metal-control",
+      "bolt",
+      "metal"
+    ]
+  },
+  "outer-metal-control-f": {
+    "name": "Constrict",
+    "text": "Choose a point within 60 feet. Creatures in a 10-foot-radius sphere around it make a saving throw against your Blast save DC or suffer a condition for 1 minute, repeating the save at the end of each of their turns.",
+    "kind": "ability",
+    "tier": "outer-exit",
+    "cost": 2,
+    "action": "Action",
+    "tags": [
+      "outer",
+      "metal-control",
+      "ability",
+      "control",
+      "blast",
+      "metal"
+    ],
+    "elementModifiers": {
+      "fire": "Searing Terror: Wisdom save; frightened of you.",
+      "metal": "Iron Bands: Strength save; speed halved by bands of metal.",
+      "earth": "Stone Binding: Strength save; their feet are held by stone: speed 0 and they cannot be moved against their will.",
+      "light": "Blinding Flash: Constitution save; blinded.",
+      "water": "Deep Freeze: Constitution save; disadvantage on attack rolls and Dexterity saving throws.",
+      "wood": "Grasping Thicket: Strength save; restrained by roots and vines.",
+      "air": "Cyclone: Strength save; knocked prone and attack rolls against them have advantage.",
+      "dark": "Smothering Gloom: Wisdom save; blinded and disadvantage on attack rolls."
+    }
+  },
+  "outer-metal-control-g": {
+    "name": "Shackled",
+    "text": "A creature that fails a saving throw against your Blast or one of your abilities takes a -2 penalty to its next saving throw before the end of your next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "outer-c",
+    "tags": [
+      "outer",
+      "metal-control",
+      "blast",
+      "metal"
+    ]
+  },
+  "outer-earth-defense-f": {
+    "name": "Resilient Frame",
+    "text": "While you are in Elemental Body, the temporary hit points you gain increase by an amount equal to your Elementium level.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "outer-c",
+    "tags": [
+      "outer",
+      "earth-defense",
+      "elemental body",
+      "earth"
+    ]
+  },
+  "outer-earth-defense-g": {
+    "name": "Bastion",
+    "text": "Raise a protective dome 15 feet in radius centered on you or on a point within 30 feet. It lasts 1 minute. You and allies inside gain the protection below while they remain in it.",
+    "kind": "ability",
+    "tier": "outer-exit",
+    "cost": 3,
+    "action": "Action",
+    "tags": [
+      "outer",
+      "earth-defense",
+      "ability",
+      "defense",
+      "ward",
+      "earth"
+    ],
+    "elementModifiers": {
+      "fire": "Hearthfire Dome: resistance to cold damage; creatures that hit an ally inside in melee take 1d6 fire damage.",
+      "metal": "Iron Dome: +2 AC against attacks from outside.",
+      "earth": "Stone Dome: 10 temporary hit points when it appears and +1 to saving throws.",
+      "light": "Dome of Dawn: advantage on saving throws against being frightened or charmed; bright light inside.",
+      "water": "Mist Dome: resistance to fire damage; ranged attacks from outside have disadvantage.",
+      "wood": "Grove Dome: regain 1d4 hit points at the start of each of your turns.",
+      "air": "Wind Dome: ranged attacks against those inside have disadvantage.",
+      "dark": "Dome of Dusk: those inside are heavily obscured to creatures outside."
+    }
+  },
+  "outer-earth-defense-h": {
+    "name": "Reflexive Ward",
+    "text": "You can use Elemental Ward twice per round.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "outer-c",
+    "tags": [
+      "outer",
+      "earth-defense",
+      "ward",
+      "earth"
+    ]
+  },
+  "outer-light-utility-e": {
+    "name": "Prolonged Body",
+    "text": "Elemental Body lasts up to 10 minutes, ending early only for the reasons it already lists.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "outer-c",
+    "tags": [
+      "outer",
+      "light-utility",
+      "elemental body",
+      "light"
+    ]
+  },
+  "outer-light-utility-f": {
+    "name": "Resonance",
+    "text": "Share your element's gift with up to 5 willing creatures within 30 feet for 1 hour: each gains the benefit below.",
+    "kind": "ability",
+    "tier": "outer-exit",
+    "cost": 2,
+    "action": "Action",
+    "tags": [
+      "outer",
+      "light-utility",
+      "ability",
+      "utility",
+      "light"
+    ],
+    "elementModifiers": {
+      "fire": "Hearth Resonance: no penalties from heat or cold and advantage on saving throws against exhaustion from the elements.",
+      "metal": "Craft Resonance: advantage on checks to find or disable traps and to work with tools.",
+      "earth": "Footing Resonance: rough or broken ground does not slow them and they have advantage on saves against being knocked prone.",
+      "light": "Clear Resonance: darkvision 60 feet and advantage on saves against being blinded.",
+      "water": "Tide Resonance: a swim speed equal to their speed and water breathing.",
+      "wood": "Trail Resonance: advantage on Survival checks and they leave no tracks.",
+      "air": "Breeze Resonance: speed +10 feet and no damage from falling up to 30 feet.",
+      "dark": "Veil Resonance: darkvision 60 feet and advantage on Stealth checks."
+    }
+  },
+  "outer-light-utility-g": {
+    "name": "Thrifty Bending",
+    "text": "The first time on each of your turns that you use Elemental Bending as a Bonus Action, it costs no chi.",
+    "kind": "upgrade",
+    "upgrades": [
+      "chi"
+    ],
+    "tier": "outer-c",
+    "tags": [
+      "outer",
+      "light-utility",
+      "chi",
+      "light"
+    ]
+  },
+  "outer-water-healing-f": {
+    "name": "Healing Blast",
+    "text": "When you use Blast, you can choose creatures in the area to be healed for 1d6 instead of harmed (2d6 at level 11).",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "outer-c",
+    "tags": [
+      "outer",
+      "water-healing",
+      "blast",
+      "water"
+    ]
+  },
+  "outer-water-healing-g": {
+    "name": "Restoration",
+    "text": "Up to two creatures you can see within 30 feet each regain 1d8 + your main ability modifier hit points (2d8 at level 11, 3d8 at level 15, 4d8 at level 19), and each can end one condition from the list below.",
+    "kind": "ability",
+    "tier": "outer-exit",
+    "cost": 2,
+    "action": "Action",
+    "tags": [
+      "outer",
+      "water-healing",
+      "ability",
+      "healing",
+      "water"
+    ],
+    "elementModifiers": {
+      "fire": "Purifying Flame: charmed or frightened.",
+      "metal": "Tempered Restoration: paralyzed or stunned (once per long rest per creature).",
+      "earth": "Grounded Restoration: prone effects, exhaustion level 1, or restrained.",
+      "light": "Healing Dawn: blinded or deafened.",
+      "water": "Cleansing Tide: grappled, restrained or held fast.",
+      "wood": "Renewing Bloom: poisoned, and each target also regains 1d4 hit points at the start of its next turn.",
+      "air": "Breath of Renewal: charmed or restrained.",
+      "dark": "Mercy of Night: frightened, and each target also gains temporary hit points equal to your proficiency bonus."
+    }
+  },
+  "outer-water-healing-h": {
+    "name": "Surging Recovery",
+    "text": "When you enter Elemental Body, you regain hit points equal to your Elementium level.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "outer-c",
+    "tags": [
+      "outer",
+      "water-healing",
+      "elemental body",
+      "water"
+    ]
+  },
+  "outer-wood-support-e": {
+    "name": "Empowered Allies",
+    "text": "While you are in Elemental Body, allies within 10 feet of you add your proficiency bonus to their saving throws.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "outer-c",
+    "tags": [
+      "outer",
+      "wood-support",
+      "elemental body",
+      "wood"
+    ]
+  },
+  "outer-wood-support-f": {
+    "name": "Banner",
+    "text": "Raise a banner of your element. For 1 minute, up to five allies within 30 feet of you gain the benefit below.",
+    "kind": "ability",
+    "tier": "outer-exit",
+    "cost": 2,
+    "action": "Action",
+    "tags": [
+      "outer",
+      "wood-support",
+      "ability",
+      "support",
+      "wood"
+    ],
+    "elementModifiers": {
+      "fire": "Banner of Embers: once per turn, one hit deals an extra 1d4 fire damage.",
+      "metal": "Banner of Iron: +1 AC.",
+      "earth": "Banner of Stone: temporary hit points equal to twice your proficiency bonus when it appears.",
+      "light": "Banner of Dawn: +1 to attack rolls.",
+      "water": "Banner of the Tide: +1 to saving throws.",
+      "wood": "Banner of Spring: regain 2 hit points at the start of each of their turns.",
+      "air": "Banner of Winds: speed +10 feet and a +1 bonus to Dexterity saving throws.",
+      "dark": "Banner of Dusk: advantage on Stealth checks and once per turn one hit deals an extra 1d4 necrotic damage."
+    }
+  },
+  "outer-wood-support-g": {
+    "name": "Inspiring Chi",
+    "text": "When an ally you can see within 30 feet drops to 0 hit points, you can use your Reaction and spend 1 chi to leave them at 1 hit point instead (once per long rest).",
+    "kind": "upgrade",
+    "upgrades": [
+      "chi"
+    ],
+    "tier": "outer-c",
+    "tags": [
+      "outer",
+      "wood-support",
+      "chi",
+      "wood"
+    ]
+  },
+  "outer-air-mobility-f": {
+    "name": "Swift Body",
+    "text": "While you are in Elemental Body, your speed increases by 10 feet.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "outer-c",
+    "tags": [
+      "outer",
+      "air-mobility",
+      "elemental body",
+      "air"
+    ]
+  },
+  "outer-air-mobility-g": {
+    "name": "Windrunner",
+    "text": "Surge forward until the end of your turn without provoking opportunity attacks; you can bring one willing creature within 5 feet along with you. The surge works as described below.",
+    "kind": "ability",
+    "tier": "outer-exit",
+    "cost": 2,
+    "action": "Bonus Action",
+    "tags": [
+      "outer",
+      "air-mobility",
+      "ability",
+      "mobility",
+      "air"
+    ],
+    "elementModifiers": {
+      "fire": "Rocket Run: you gain a fly speed of 20 feet.",
+      "metal": "Magnetic Sprint: your speed increases by 10 feet and you ignore difficult terrain.",
+      "earth": "Tunnel Run: you gain a burrow speed of 20 feet through earth and stone.",
+      "light": "Beam Leap: teleport up to 20 feet to a space you can see.",
+      "water": "Tide Run: your speed increases by 10 feet and you gain a swim speed equal to it.",
+      "wood": "Canopy Run: you gain a climb speed of 20 feet and your speed increases by 10 feet.",
+      "air": "Storm Run: you gain a fly speed of 20 feet.",
+      "dark": "Umbral Leap: teleport up to 20 feet to a space in dim light or darkness you can see."
+    }
+  },
+  "outer-air-mobility-h": {
+    "name": "Acrobat's Reach",
+    "text": "Your jumping distance is tripled and you climb at your full speed.",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "outer-c",
+    "tags": [
+      "outer",
+      "air-mobility",
+      "air"
+    ]
+  },
+  "outer-dark-summoning-e": {
+    "name": "Dark Body",
+    "text": "While you are in Elemental Body, your servants gain temporary hit points equal to your Elementium level.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "outer-c",
+    "tags": [
+      "outer",
+      "dark-summoning",
+      "elemental body",
+      "dark"
+    ]
+  },
+  "outer-dark-summoning-f": {
+    "name": "Legion",
+    "text": "Conjure two servants (or one larger one) of your element for 1 minute. Each servant has AC 13, hit points equal to 10 + three times your Elementium level, speed 30 feet, and attacks with your bolt attack bonus for 1d8 damage of your element's type. You command them as part of your Bonus Action. The variant adds the benefit below.",
+    "kind": "ability",
+    "tier": "outer-exit",
+    "cost": 3,
+    "action": "Action",
+    "tags": [
+      "outer",
+      "dark-summoning",
+      "ability",
+      "summoning",
+      "bolt",
+      "dark"
+    ],
+    "elementModifiers": {
+      "fire": "Ember Legion: their hits ignite the target for 1d6 fire damage at the start of its turn.",
+      "metal": "Iron Legion: AC 16 and they ignore the first hit against them each round.",
+      "earth": "Stone Legion: double hit points.",
+      "light": "Dawn Legion: they shed bright light in 20 feet and allies within 10 feet of them add 1d4 to attack rolls.",
+      "water": "Tide Legion: swim speed 40 feet; their hits give the target disadvantage on its next Dexterity saving throw.",
+      "wood": "Thornwood Legion: each servant regains 3 hit points at the start of each of your turns.",
+      "air": "Storm Legion: fly speed 40 feet; they can move 10 feet after attacking without provoking opportunity attacks.",
+      "dark": "Night Legion: they can move through other creatures' spaces and are heavily obscured beyond 10 feet."
+    }
+  },
+  "outer-dark-summoning-g": {
+    "name": "Death Rattle",
+    "text": "When one of your servants drops to 0 hit points, it bursts: creatures of your choice within 5 feet take necrotic damage equal to twice your proficiency bonus.",
+    "kind": "upgrade",
+    "upgrades": [
+      "general"
+    ],
+    "tier": "outer-c",
+    "tags": [
+      "outer",
+      "dark-summoning",
+      "dark"
+    ]
+  },
+  "outer-fire-damage-f": {
+    "name": "Piercing Force",
+    "text": "Your bolts and Blast ignore resistance to their damage type.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "outer-c",
+    "tags": [
+      "outer",
+      "fire-damage",
+      "bolt",
+      "fire"
+    ]
+  },
+  "element-ring-fire-3": {
+    "name": "Flame Jet",
+    "text": "Your fire Blast can instead be a 30-foot line (5 feet wide) or a 15-foot cone. Your fire Bend can shape and move flames within 60 feet.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast",
+      "bend"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "blast",
+      "bending",
+      "fire"
+    ]
+  },
+  "element-ring-fire-4": {
+    "name": "Far-Flung Flame",
+    "text": "While you are in Elemental Body, the range of your fire bolts is 60 feet.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "elemental body",
+      "fire"
+    ]
+  },
+  "element-ring-metal-1": {
+    "name": "Seeking Bolts",
+    "text": "Your metal bolts ignore half cover and three-quarters cover, and once per turn you can reroll a bolt attack roll that missed.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "bolt",
+      "metal"
+    ]
+  },
+  "element-ring-metal-2": {
+    "name": "Blade Ward",
+    "text": "When you use Elemental Ward, you gain +1 AC until the start of your next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "ward",
+      "metal"
+    ]
+  },
+  "element-ring-metal-3": {
+    "name": "Shrapnel",
+    "text": "Creatures that fail the saving throw against your metal Blast also take 1d6 slashing damage at the start of their next turn. Your metal Bend can shape objects up to 10 feet and open or close any lock or latch.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast",
+      "bend"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "blast",
+      "bending",
+      "metal"
+    ]
+  },
+  "element-ring-metal-4": {
+    "name": "Armored Body",
+    "text": "While you are in Elemental Body, you gain +2 AC.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "elemental body",
+      "metal"
+    ]
+  },
+  "element-ring-earth-1": {
+    "name": "Seismic Bolts",
+    "text": "Once per short rest, a creature hit by an earth bolt must succeed on a Strength saving throw against your Blast save DC or fall prone.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "bolt",
+      "earth"
+    ]
+  },
+  "element-ring-earth-2": {
+    "name": "Stone Ward",
+    "text": "After you use Elemental Ward, you cannot be moved against your will until the start of your next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "ward",
+      "earth"
+    ]
+  },
+  "element-ring-earth-3": {
+    "name": "Fissure",
+    "text": "Creatures that fail the saving throw against your earth Blast fall prone. Your earth Bend can open a 10-foot-deep pit or raise a 10-foot pillar.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast",
+      "bend"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "blast",
+      "bending",
+      "earth"
+    ]
+  },
+  "element-ring-earth-4": {
+    "name": "Colossal Body",
+    "text": "While you are in Elemental Body, you become Large (if there is room), your reach is 10 feet and you have advantage on Strength checks and saving throws.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "elemental body",
+      "earth"
+    ]
+  },
+  "element-ring-light-1": {
+    "name": "Searing Mark",
+    "text": "Once per turn, when a light bolt hits a creature, it takes extra radiant damage equal to half your proficiency bonus (rounded up).",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "bolt",
+      "light"
+    ]
+  },
+  "element-ring-light-2": {
+    "name": "Shield of Dawn",
+    "text": "When you use Elemental Ward against a creature within 30 feet, it must succeed on a Constitution saving throw against your Blast save DC or have disadvantage on its next attack roll.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "ward",
+      "light"
+    ]
+  },
+  "element-ring-light-3": {
+    "name": "Blinding Burst",
+    "text": "Creatures that fail the saving throw against your light Blast have disadvantage on their next attack roll. Your light Bend can create bright light in a 60-foot radius for 1 hour.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast",
+      "bend"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "blast",
+      "bending",
+      "light"
+    ]
+  },
+  "element-ring-light-4": {
+    "name": "Radiant Body",
+    "text": "While you are in Elemental Body, you can use a Bonus Action to teleport up to 15 feet to a space you can see.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "elemental body",
+      "light"
+    ]
+  },
+  "element-ring-water-1": {
+    "name": "Conductive Bolts",
+    "text": "Once per turn, a creature hit by a water bolt takes extra damage equal to half your proficiency bonus (rounded down) from the next cold or lightning damage it takes before your next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "bolt",
+      "water"
+    ]
+  },
+  "element-ring-water-2": {
+    "name": "Ice Ward",
+    "text": "When you use Elemental Ward against a creature within 30 feet, it takes cold damage equal to your proficiency bonus.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "ward",
+      "water"
+    ]
+  },
+  "element-ring-water-3": {
+    "name": "Tidal Wave",
+    "text": "Creatures that fail the saving throw against your water Blast are pushed 10 feet away from the center. Your water Bend can create or move up to 100 gallons of water.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast",
+      "bend"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "blast",
+      "bending",
+      "water"
+    ]
+  },
+  "element-ring-water-4": {
+    "name": "Fluid Body",
+    "text": "While you are in Elemental Body, you can move through spaces as narrow as 1 inch and you cannot be grappled or restrained.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "elemental body",
+      "water"
+    ]
+  },
+  "element-ring-wood-1": {
+    "name": "Thorn Bolts",
+    "text": "A creature hit by a wood bolt takes 1d4 poison damage at the start of each of its turns for 1 minute; it can end this by using an action to pull out the thorns.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "bolt",
+      "wood"
+    ]
+  },
+  "element-ring-wood-2": {
+    "name": "Thorn Ward",
+    "text": "When you use Elemental Ward against a creature within 10 feet, it takes poison damage equal to your proficiency bonus.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "ward",
+      "wood"
+    ]
+  },
+  "element-ring-wood-3": {
+    "name": "Spore Burst",
+    "text": "Creatures that fail the saving throw against your wood Blast have disadvantage on the next attack roll they make before the end of your next turn. Your wood Bend can grow a 20-foot-wide thicket that lasts 1 hour.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast",
+      "bend"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "blast",
+      "bending",
+      "wood"
+    ]
+  },
+  "element-ring-wood-4": {
+    "name": "Thornhide Body",
+    "text": "While you are in Elemental Body, a creature that hits you with a melee attack takes 1d8 piercing damage.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "elemental body",
+      "wood"
+    ]
+  },
+  "element-ring-air-1": {
+    "name": "Thunderous Bolts",
+    "text": "A creature hit by an air bolt is deafened and cannot take reactions until the start of its next turn (once per turn).",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "bolt",
+      "air"
+    ]
+  },
+  "element-ring-air-2": {
+    "name": "Gale Ward",
+    "text": "When you use Elemental Ward, you can move up to 5 feet without provoking opportunity attacks, and so can the ally it protects.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "ward",
+      "air"
+    ]
+  },
+  "element-ring-air-3": {
+    "name": "Tempest",
+    "text": "Creatures that fail the saving throw against your air Blast are deafened and cannot take reactions until the end of your next turn. Your air Bend can create a gust that lifts a Medium or smaller creature 10 feet.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast",
+      "bend"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "blast",
+      "bending",
+      "air"
+    ]
+  },
+  "element-ring-air-4": {
+    "name": "Far-Reaching Storm",
+    "text": "While you are in Elemental Body, the range of your air bolts is 120 feet.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "elemental body",
+      "air"
+    ]
+  },
+  "element-ring-dark-1": {
+    "name": "Gloom Bolts",
+    "text": "A creature hit by a dark bolt cannot take reactions until the start of your next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "bolt",
+      "dark"
+    ]
+  },
+  "element-ring-dark-2": {
+    "name": "Veil Ward",
+    "text": "When you use Elemental Ward, you are heavily obscured to the attacker until the start of your next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "ward",
+      "dark"
+    ]
+  },
+  "element-ring-dark-3": {
+    "name": "Nightfall",
+    "text": "Creatures that fail the saving throw against your dark Blast are frightened of you until the end of your next turn. Your dark Bend can fill a 60-foot radius with magical darkness for 1 hour.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast",
+      "bend"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "blast",
+      "bending",
+      "dark"
+    ]
+  },
+  "element-ring-dark-4": {
+    "name": "Umbral Body",
+    "text": "While you are in Elemental Body, you can move through other creatures' spaces and through objects up to 1 foot thick.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "elemental body",
+      "dark"
+    ]
+  },
+  "element-ring-fire-1": {
+    "name": "Cinder Bolts",
+    "text": "Once per turn, when a fire bolt hits, creatures of your choice within 5 feet of the target take fire damage equal to half your proficiency bonus (rounded up).",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "bolt",
+      "fire"
+    ]
+  },
+  "element-ring-fire-2": {
+    "name": "Heat Haze",
+    "text": "After you use Elemental Ward, attack rolls against you or against the ally the Ward protected have disadvantage until the start of your next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "boundary",
+    "tags": [
+      "boundary",
+      "ward",
+      "fire"
+    ]
+  },
+  "element-fire-flame-0": {
+    "name": "Inferno Bolts",
+    "text": "Once per short rest, when a fire bolt hits, the target and every creature within 10 feet of it make a Dexterity saving throw against your Blast save DC or catch fire: a burning creature takes 1d4 fire damage at the start of each of its turns for 1 minute (an action puts the fire out).",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "fire"
+    ]
+  },
+  "element-fire-flame-1": {
+    "name": "Chain of Fire",
+    "text": "When a fire bolt reduces a creature to 0 hit points or hits a burning creature, the flames leap to another creature of your choice within 15 feet, which takes the same damage (no roll). Once per turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "fire"
+    ]
+  },
+  "element-fire-flame-2": {
+    "name": "Overheat",
+    "text": "Once per long rest, when you use Elemental Bending as an Action, every bolt in it deals maximum damage on a hit.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "fire"
+    ]
+  },
+  "element-fire-flame-3": {
+    "name": "Meteor Strike",
+    "text": "Once per long rest, as an Action, spend 5 chi: a meteor lands on a point you can see within 120 feet. Creatures in a 20-foot-radius sphere make a Dexterity saving throw against your Blast save DC, taking 6d6 fire and 6d6 bludgeoning damage, or half as much on a success.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "blast",
+      "fire"
+    ]
+  },
+  "element-fire-flame-4": {
+    "name": "Searing Aftermath",
+    "text": "Creatures that fail the saving throw against your fire Blast burst into flame: they take fire damage equal to a sixth of your Elementium level (rounded up) at the start of each of their next two turns, and if any creature fails you restore 1 chi (once per Blast).",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "blast",
+      "fire"
+    ]
+  },
+  "element-fire-flame-5": {
+    "name": "Immolating Ward",
+    "text": "When you use Elemental Ward, creatures of your choice within 10 feet of you take fire damage equal to a quarter of the damage the Ward prevented.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "ward",
+      "fire"
+    ]
+  },
+  "element-fire-flame-6": {
+    "name": "Master of Flame",
+    "text": "You can bend any fire within 120 feet: shape it into any form up to 20 feet that lasts 1 hour, move it, or smother it. Fire you bend sheds no smoke and cannot be put out by nonmagical means.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bend"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bending",
+      "fire"
+    ]
+  },
+  "element-fire-flame-7": {
+    "name": "Burning Aura",
+    "text": "While you are in Elemental Body, you shed an aura of flame in a 15-foot radius: creatures of your choice that start their turn in it take 2d6 fire damage, and you shed bright light in 30 feet.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "elemental body",
+      "fire"
+    ]
+  },
+  "element-fire-flame-8": {
+    "name": "Phoenix Heart",
+    "text": "Once per long rest, when Elemental Body ends because its temporary hit points are gone, you regain hit points equal to three times your Elementium level and immediately enter Elemental Body again without spending chi.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "elemental body",
+      "fire"
+    ]
+  },
+  "element-metal-blade-0": {
+    "name": "Mag-Lock Bolts",
+    "text": "Once per turn, when a metal bolt hits a creature that wears metal armor, wields a metal weapon or is made of metal, it must succeed on a Strength saving throw against your Blast save DC or have its speed reduced to 0 until the end of your next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "metal"
+    ]
+  },
+  "element-metal-blade-1": {
+    "name": "Forged Volley",
+    "text": "When you use Elemental Bending as an Action, you can spend 2 chi to make one additional bolt or Bend as part of it.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "metal"
+    ]
+  },
+  "element-metal-blade-2": {
+    "name": "Anvil Strike",
+    "text": "Once per short rest, when a metal bolt hits, the target must succeed on a Constitution saving throw against your Blast save DC or be stunned until the end of your next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "metal"
+    ]
+  },
+  "element-metal-blade-3": {
+    "name": "Razorstorm",
+    "text": "Once per short rest, as an Action, spend 3 chi: a 30-foot cone of metal shards erupts from you. Creatures in it make a Dexterity saving throw against your Blast save DC, taking 6d8 slashing damage or half as much on a success; creatures that fail bleed for 2d4 damage at the start of each of their turns until a creature uses an action to staunch the wound.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "blast",
+      "metal"
+    ]
+  },
+  "element-metal-blade-4": {
+    "name": "Armor Breaker",
+    "text": "Creatures that fail the saving throw against your metal Blast have their AC reduced by 3 for 1 minute (this does not stack), and the next bolt that hits each affected creature deals double damage.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "blast",
+      "metal"
+    ]
+  },
+  "element-metal-blade-5": {
+    "name": "Iron Rebuke",
+    "text": "When Elemental Ward reduces damage from a creature within 30 feet, you can make a bolt attack against that creature as part of the same Reaction.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "ward",
+      "metal"
+    ]
+  },
+  "element-metal-blade-6": {
+    "name": "Master of Metal",
+    "text": "You can bend any metal within 120 feet: reshape objects up to 20 feet, tear weapons and armor from creatures (Strength saving throw against your Blast save DC), or forge a nonmagical weapon or tool in 1 minute.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bend"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bending",
+      "metal"
+    ]
+  },
+  "element-metal-blade-7": {
+    "name": "Living Metal",
+    "text": "While you are in Elemental Body, your AC cannot be lower than 18 and any critical hit against you becomes a normal hit.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "elemental body",
+      "metal"
+    ]
+  },
+  "element-metal-blade-8": {
+    "name": "Alloy Surge",
+    "text": "The temporary hit points you gain from Elemental Body are doubled.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "elemental body",
+      "metal"
+    ]
+  },
+  "element-earth-mountain-0": {
+    "name": "Quake Bolts",
+    "text": "Once per short rest, when an earth bolt hits, creatures of your choice within 10 feet of the target make a Strength saving throw against your Blast save DC or fall prone.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "earth"
+    ]
+  },
+  "element-earth-mountain-1": {
+    "name": "Mountain Hammer",
+    "text": "The first earth bolt that hits on each of your turns deals an extra 1d8 damage.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "earth"
+    ]
+  },
+  "element-earth-mountain-2": {
+    "name": "Petrifying Bolt",
+    "text": "Once per long rest, when an earth bolt hits, the target makes a Constitution saving throw against your Blast save DC. On a failure it begins to turn to stone and is restrained; it repeats the save at the end of each of its turns. After three failures it is petrified for 1 minute; after three successes the effect ends.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "earth"
+    ]
+  },
+  "element-earth-mountain-3": {
+    "name": "Avalanche",
+    "text": "Once per long rest, as an Action, spend 5 chi: a 30-foot cube of falling rock appears within 120 feet. Creatures in it make a Dexterity saving throw against your Blast save DC, taking 6d10 bludgeoning damage or half as much on a success.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "blast",
+      "earth"
+    ]
+  },
+  "element-earth-mountain-4": {
+    "name": "Sinkhole",
+    "text": "Creatures that fail the saving throw against your earth Blast are swallowed by the ground: they take 2d6 bludgeoning damage and have their speed reduced to 0 until the end of your next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "blast",
+      "earth"
+    ]
+  },
+  "element-earth-mountain-5": {
+    "name": "Granite Ward",
+    "text": "When you use Elemental Ward, you gain temporary hit points equal to twice your Elementium level, and the next damage you take before the start of your next turn is reduced by an additional amount equal to your Elementium level. Together, the Ward, the temporary hit points and the reduction can never prevent more than the damage of the attack you used the Ward against.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "ward",
+      "earth"
+    ]
+  },
+  "element-earth-mountain-6": {
+    "name": "Master of Earth",
+    "text": "You can bend any earth or stone within 120 feet: carve a tunnel 10 feet wide through 30 feet of rock in an hour, shape walls and bridges, or cause a localized tremor.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bend"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bending",
+      "earth"
+    ]
+  },
+  "element-earth-mountain-7": {
+    "name": "Tremor Body",
+    "text": "While you are in Elemental Body, you gain a burrow speed equal to your speed and tremorsense out to 30 feet.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "elemental body",
+      "earth"
+    ]
+  },
+  "element-earth-mountain-8": {
+    "name": "Bedrock",
+    "text": "While you are in Elemental Body, reduce the first hit that would deal damage to you each round by an amount equal to your Elementium level.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "elemental body",
+      "earth"
+    ]
+  },
+  "element-light-sun-0": {
+    "name": "Dazzling Volley",
+    "text": "When you use Elemental Bending as an Action and hit with three or more bolts, every creature you hit must succeed on a Constitution saving throw against your Blast save DC or have disadvantage on its next attack roll.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "light"
+    ]
+  },
+  "element-light-sun-1": {
+    "name": "Verdict",
+    "text": "Once per turn, when a light bolt hits a creature at or below half its hit point maximum, it takes an extra 2d6 radiant damage.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "light"
+    ]
+  },
+  "element-light-sun-2": {
+    "name": "Dawn's Wrath",
+    "text": "Once per long rest, when you use Elemental Bending as an Action, creatures of your choice within 30 feet of you each take radiant damage equal to three times your Elementium level (no roll).",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "light"
+    ]
+  },
+  "element-light-sun-3": {
+    "name": "Sunburst",
+    "text": "Once per long rest, as a Bonus Action, spend 5 chi: a burst of sunlight explodes in a 30-foot radius around you. Creatures of your choice in it make a Constitution saving throw against your Blast save DC, taking 8d6 radiant damage and being blinded for 1 minute (repeating the save each turn) on a failure, or half damage on a success.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "blast",
+      "light"
+    ]
+  },
+  "element-light-sun-4": {
+    "name": "Dawnfall",
+    "text": "The area of your light Blast fills with bright light for 1 minute; creatures in it cannot hide, and undead and fiends in it have disadvantage on saving throws against your abilities.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "blast",
+      "light"
+    ]
+  },
+  "element-light-sun-5": {
+    "name": "Dawn's Aegis",
+    "text": "When you use Elemental Ward, you gain temporary hit points equal to half your Elementium level (rounded up).",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "ward",
+      "light"
+    ]
+  },
+  "element-light-sun-6": {
+    "name": "Master of Light",
+    "text": "You can bend any light within 120 feet: bend, split or darken it, create a 30-foot luminous image of anything you can describe, or send a beam that reaches 300 feet.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bend"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bending",
+      "light"
+    ]
+  },
+  "element-light-sun-7": {
+    "name": "Radiant Aura",
+    "text": "While you are in Elemental Body, you shed bright light in 30 feet; allies of your choice in it add 1d6 to attack rolls and saving throws.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "elemental body",
+      "light"
+    ]
+  },
+  "element-light-sun-8": {
+    "name": "Resplendent",
+    "text": "While you are in Elemental Body, you cannot be blinded, charmed or frightened, and allies in your Radiant Aura have advantage on saving throws against those conditions.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "elemental body",
+      "light"
+    ]
+  },
+  "element-water-wave-0": {
+    "name": "Deep Freeze Bolts",
+    "text": "Once per short rest, when a creature is hit by two or more of your water bolts in the same turn, it must succeed on a Constitution saving throw against your Blast save DC or be restrained by ice until the end of its next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "water"
+    ]
+  },
+  "element-water-wave-1": {
+    "name": "Lifespring Bolts",
+    "text": "Once per turn, when a water bolt hits, one ally you can see within 30 feet regains hit points equal to half the damage dealt (rounded up).",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "water"
+    ]
+  },
+  "element-water-wave-2": {
+    "name": "Rising Tide",
+    "text": "Once per long rest, as a Bonus Action, spend 3 chi: for 1 minute your water bolts deal an extra 1d6 cold damage, and creatures within 10 feet of a target you hit take half that damage.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "water"
+    ]
+  },
+  "element-water-wave-3": {
+    "name": "Maelstrom",
+    "text": "Once per long rest, as an Action, spend 5 chi: a whirlpool 30 feet in radius forms at a point within 120 feet and lasts 1 minute. A creature that starts its turn there makes a Strength saving throw against your Blast save DC, taking 4d8 bludgeoning damage and becoming restrained until the start of its next turn on a failure, or half damage on a success.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "blast",
+      "water"
+    ]
+  },
+  "element-water-wave-4": {
+    "name": "Absolute Zero",
+    "text": "Creatures that fail the saving throw against your water Blast take an extra 1d6 cold damage, and that damage ignores any protection against cold damage the creatures have.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "blast",
+      "water"
+    ]
+  },
+  "element-water-wave-5": {
+    "name": "Mist Ward",
+    "text": "When you use Elemental Ward, you become heavily obscured to the attacker and gain resistance to fire damage until the start of your next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "ward",
+      "water"
+    ]
+  },
+  "element-water-wave-6": {
+    "name": "Master of Water",
+    "text": "You can bend any water within 120 feet: part a 30-foot channel, turn up to 1000 gallons to ice or steam, or breathe and move freely underwater.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bend"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bending",
+      "water"
+    ]
+  },
+  "element-water-wave-7": {
+    "name": "Riptide",
+    "text": "While you are in Elemental Body, you gain a swim speed equal to your speed and regain 5 temporary hit points at the start of each of your turns while you are in water.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "elemental body",
+      "water"
+    ]
+  },
+  "element-water-wave-8": {
+    "name": "Wellspring",
+    "text": "While you are in Elemental Body, allies within 30 feet of you regain hit points equal to your proficiency bonus at the start of each of your turns.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "elemental body",
+      "water"
+    ]
+  },
+  "element-wood-tree-0": {
+    "name": "Strangling Thorns",
+    "text": "A creature hit by two or more of your wood bolts in the same turn must succeed on a Strength saving throw against your Blast save DC or have its speed reduced to 0 by vines until the end of its next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "wood"
+    ]
+  },
+  "element-wood-tree-1": {
+    "name": "Spore Bolts",
+    "text": "When a wood bolt hits, the target makes a Constitution saving throw against your Blast save DC or is poisoned until the end of your next turn (once per short rest).",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "wood"
+    ]
+  },
+  "element-wood-tree-2": {
+    "name": "Seed of Ruin",
+    "text": "Once per long rest, when a wood bolt hits, you plant a seed in the target. At the start of its next turn it makes a Constitution saving throw against your Blast save DC, taking 6d6 poison damage and having its speed reduced to 0 until the end of its next turn on a failure, or half damage on a success.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "wood"
+    ]
+  },
+  "element-wood-tree-3": {
+    "name": "Overgrowth",
+    "text": "Once per long rest, as an Action, spend 5 chi: a thicket 40 feet in radius erupts at a point within 120 feet and lasts 1 minute. Creatures of your choice in it make a Strength saving throw against your Blast save DC or have their speed reduced to 0 until the end of their next turn; creatures in the thicket with speed 0 take 4d6 piercing damage at the start of their turns.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "blast",
+      "wood"
+    ]
+  },
+  "element-wood-tree-4": {
+    "name": "Life Bloom",
+    "text": "Allies of your choice in the area of your wood Blast regain 1d8 hit points.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "blast",
+      "wood"
+    ]
+  },
+  "element-wood-tree-5": {
+    "name": "Rooted Ward",
+    "text": "When you use Elemental Ward, you regain hit points equal to half the damage the Ward prevented.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "ward",
+      "wood"
+    ]
+  },
+  "element-wood-tree-6": {
+    "name": "Master of Wood",
+    "text": "You can bend any plant or wood within 120 feet: grow a grove in 1 minute, command roots and vines, or shape wooden objects up to 20 feet.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bend"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bending",
+      "wood"
+    ]
+  },
+  "element-wood-tree-7": {
+    "name": "Regeneration",
+    "text": "While you are in Elemental Body, you regain 10 hit points at the start of each of your turns.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "elemental body",
+      "wood"
+    ]
+  },
+  "element-wood-tree-8": {
+    "name": "Elder Grove",
+    "text": "While you are in Elemental Body, a 30-foot thicket surrounds you: it is difficult terrain for enemies, allies in it have half cover, and enemies that start their turn there take 1d8 piercing damage.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "elemental body",
+      "wood"
+    ]
+  },
+  "element-air-wind-0": {
+    "name": "Chain Lightning",
+    "text": "Once per turn, when an air bolt hits, lightning arcs to up to two other creatures of your choice within 30 feet of the target, dealing the same damage to each (no roll).",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "air"
+    ]
+  },
+  "element-air-wind-1": {
+    "name": "Stormstep",
+    "text": "When an air bolt hits, you can teleport up to 10 feet to a space you can see (once per short rest).",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "air"
+    ]
+  },
+  "element-air-wind-2": {
+    "name": "Lightning Strike",
+    "text": "Once per short rest, when an air bolt hits, it deals an extra 6d8 lightning damage.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "air"
+    ]
+  },
+  "element-air-wind-3": {
+    "name": "Tornado",
+    "text": "Once per long rest, as an Action, spend 5 chi: a tornado 30 feet in radius appears at a point within 120 feet. Creatures of your choice in it make a Strength saving throw against your Blast save DC, taking 5d6 lightning and 5d6 thunder damage and being lifted 20 feet and held until the end of your next turn on a failure (they then fall, taking falling damage), or half damage on a success.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "blast",
+      "air"
+    ]
+  },
+  "element-air-wind-4": {
+    "name": "Thunderclap",
+    "text": "Creatures that fail the saving throw against your air Blast take an extra 2d8 thunder damage and are knocked prone.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "blast",
+      "air"
+    ]
+  },
+  "element-air-wind-5": {
+    "name": "Windshear Ward",
+    "text": "When you use Elemental Ward, you can move up to half your speed without provoking opportunity attacks. Once per combat, if you end that move out of the attack's range or reach, the attack misses.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "ward",
+      "air"
+    ]
+  },
+  "element-air-wind-6": {
+    "name": "Master of Air",
+    "text": "You can bend any air within 120 feet: create a gale, calm winds, carry sound a mile, or let yourself and willing creatures fall slowly.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bend"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bending",
+      "air"
+    ]
+  },
+  "element-air-wind-7": {
+    "name": "Stormborne",
+    "text": "While you are in Elemental Body, you gain a fly speed of 20 feet and cannot be knocked prone.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "elemental body",
+      "air"
+    ]
+  },
+  "element-air-wind-8": {
+    "name": "Eye of the Storm",
+    "text": "While you are in Elemental Body, ranged attacks against you have disadvantage and you can use your Reaction to take no damage from the first lightning or thunder damage each round.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "elemental body",
+      "air"
+    ]
+  },
+  "element-dark-crescent-0": {
+    "name": "Soul Siphon",
+    "text": "Once per turn, when a dark bolt hits, it deals extra necrotic damage equal to half your proficiency bonus (rounded up), and you regain hit points equal to that extra damage.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "dark"
+    ]
+  },
+  "element-dark-crescent-1": {
+    "name": "Gloom Volley",
+    "text": "When you use Elemental Bending as an Action, each creature hit by your dark bolts has disadvantage on its next attack roll.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "dark"
+    ]
+  },
+  "element-dark-crescent-2": {
+    "name": "Necrotic Decay",
+    "text": "Once per short rest, when a dark bolt hits, the target takes extra necrotic damage equal to your Elementium level, and its hit point maximum is reduced by the damage dealt until the end of your next long rest.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bolt"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bolt",
+      "dark"
+    ]
+  },
+  "element-dark-crescent-3": {
+    "name": "Eclipse",
+    "text": "Once per short rest, as a Bonus Action, spend 5 chi: magical darkness fills a 60-foot radius around you for 1 minute. You and allies of your choice see normally in it; enemies in it make a Constitution saving throw against your Blast save DC or are blinded, and take 1d8 necrotic damage at the start of their turns while they remain.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "blast",
+      "dark"
+    ]
+  },
+  "element-dark-crescent-4": {
+    "name": "Soul Harvest",
+    "text": "Creatures that fail the saving throw against your dark Blast take extra necrotic damage equal to half your Elementium level (rounded up); for each creature your Blast reduces to 0 hit points, you regain 1 chi and gain temporary hit points equal to your proficiency bonus.",
+    "kind": "upgrade",
+    "upgrades": [
+      "blast"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "blast",
+      "dark"
+    ]
+  },
+  "element-dark-crescent-5": {
+    "name": "Shadow Ward",
+    "text": "When you use Elemental Ward while in dim light or darkness, you become invisible until the start of your next turn.",
+    "kind": "upgrade",
+    "upgrades": [
+      "ward"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "ward",
+      "dark"
+    ]
+  },
+  "element-dark-crescent-6": {
+    "name": "Master of Darkness",
+    "text": "You can bend any shadow or darkness within 120 feet: snuff all nonmagical light in a 100-foot radius, pull shadows into a creature to blind it, or step between shadows within sight.",
+    "kind": "upgrade",
+    "upgrades": [
+      "bend"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "bending",
+      "dark"
+    ]
+  },
+  "element-dark-crescent-7": {
+    "name": "Umbral Aura",
+    "text": "While you are in Elemental Body, magical darkness that only you can see through surrounds you in a 20-foot radius, and you have advantage on Stealth checks.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "elemental body",
+      "dark"
+    ]
+  },
+  "element-dark-crescent-8": {
+    "name": "Hollow Heart",
+    "text": "While you are in Elemental Body, when a creature within 30 feet of you dies, you regain hit points equal to your Elementium level and 1 chi.",
+    "kind": "upgrade",
+    "upgrades": [
+      "body"
+    ],
+    "tier": "mastery",
+    "tags": [
+      "mastery",
+      "elemental body",
+      "dark"
+    ]
+  }
+}

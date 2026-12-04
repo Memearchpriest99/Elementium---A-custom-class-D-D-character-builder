@@ -1,0 +1,71 @@
+{
+  "Heroes' Feast": {
+    "note": "a day-long pool: +2d10 (11) maximum hit points for the party (four creatures), once per long rest, spread over the day's rounds; the immunities are not valued. Cast with an hour, so the engine treats it as a free daily buff",
+    "lane": "action",
+    "daily": true,
+    "conc": false,
+    "support": "3 * 11 * 0.8 / (fightRounds * encounters)",
+    "survivability": "11 * 0.8 / (fightRounds * encounters)"
+  },
+  "Death Ward": {
+    "note": "the first time the ward would drop to 0 hit points it stays at 1 instead, once per long rest: worth about half the target's hit points once a day, spread over the day's rounds",
+    "lane": "action",
+    "daily": true,
+    "conc": false,
+    "support": "0.5 * allyHp * 0.8 / (fightRounds * encounters)",
+    "survivability": "0.5 * hp * 0.8 / (fightRounds * encounters)"
+  },
+  "Guardian of Faith": {
+    "note": "the data has no dice (flat 20 radiant, Dex save for half, vanishes after 60 damage): 20 per trigger, one trigger a round against the benchmark enemy, three rounds of a fight use the whole 60",
+    "damage": "20 * (pFail + 0.5 * (1 - pFail))",
+    "rounds": 3
+  },
+  "Armor of Agathys": {
+    "note": "the data has no dice: 5 temporary hit points and 5 cold damage to a melee attacker per slot level, until the temporary hit points are gone (about one enemy hit); the pool is spent once per casting, spread over the fight",
+    "survivability": "5 * slotLevel * 0.8 / fightRounds",
+    "damage": "5 * slotLevel * enemyHit / fightRounds",
+    "rounds": 3
+  },
+  "Elemental Weapon": {
+    "note": "+1/+2/+3 to attack rolls and +1d4/2d4/3d4 on every hit of one weapon (tiers at the 3rd, 5th and 7th slot), concentration: the data holds per-level sums that over-scale",
+    "damage": "max(1, attacks) * (1 + (slotLevel >= 5) + (slotLevel >= 7)) * (hit * 2.5 + 0.05 * strike)",
+    "rounds": 3
+  },
+  "Call Lightning": {
+    "note": "3d10 (+1d10 per slot above 3rd), Dex save for half, an action each turn for the whole fight; the extra 1d10 of the data only outdoors in a storm and is not counted",
+    "damage": "(16.5 + 5.5 * (slotLevel - 3)) * (pFail + 0.5 * (1 - pFail))",
+    "laneRounds": 3,
+    "rounds": 3
+  },
+  "Enervation": {
+    "note": "4d8 necrotic (+1d8 per slot above 5th), half on a save and then the spell ends; a failed save continues each turn with an action. The data adds the heal and the repeat as extra dice. Rounds weighted by the fail chance",
+    "damage": "(18 + 4.5 * (slotLevel - 5)) * (pFail + 0.5 * (1 - pFail)) * (1 + pFail + pFail ^ 2) / 3",
+    "laneRounds": 3,
+    "rounds": 3
+  },
+  "Gravity Fissure": {
+    "note": "8d8 force for a creature in the line or, alternatively, for one within 10 ft that is pulled: one 8d8 applies (the data adds both)",
+    "parts": "0.5"
+  },
+  "Evard's Black Tentacles": {
+    "note": "3d6 when a creature enters or starts its turn there, and 3d6 each turn it is restrained: one 3d6 a round (the data adds both)",
+    "parts": "0.5"
+  },
+  "Melf's Acid Arrow": {
+    "note": "4d4 on a hit and 2d4 at the end of its next turn, +1d4 to each per slot above 2nd; half the first part on a miss (the data adds the two parts and scales one die)",
+    "damage": "spHit * (15 + 5 * (slotLevel - 2)) + (1 - spHit) * (5 + 1.25 * (slotLevel - 2))"
+  },
+  "Enlarge/Reduce": {
+    "note": "Enlarge: +1d4 weapon damage and advantage on Strength checks for one ally (concentration); Reduce is the enemy alternative, not valued. The data's two 1d4 are not damage the caster deals",
+    "damage": "0",
+    "support": "allyAttacks * allyHit * 2.5"
+  },
+  "Booming Blade": {
+    "note": "a weapon attack as part of the cast (it replaces one attack of the Attack action): +1d8/2d8/3d8 thunder on a hit from the 5th/11th/17th level (the data holds only the movement dice, 1d8..4d8 on the first move), plus the movement damage a quarter of the time",
+    "damage": "action + hit * 4.5 * ((level >= 5) + (level >= 11) + (level >= 17)) + 0.25 * 4.5 * (1 + (level >= 5) + (level >= 11) + (level >= 17))"
+  },
+  "Green-Flame Blade": {
+    "note": "a weapon attack as part of the cast: +1d8/2d8/3d8 fire on a hit from the 5th/11th/17th level, and a second creature within 5 ft takes the casting modifier (+1d8.. from the 5th level) fire damage when there is one (the data's first dice are the template string {{spellcasting_mod}})",
+    "damage": "action + hit * 4.5 * ((level >= 5) + (level >= 11) + (level >= 17)) + (T >= 2) * (castMod + 4.5 * ((level >= 5) + (level >= 11) + (level >= 17)))"
+  }
+}

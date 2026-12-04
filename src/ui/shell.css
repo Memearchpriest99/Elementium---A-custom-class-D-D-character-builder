@@ -1,0 +1,275 @@
+/* App shell: main menu, burger menu, wizard progress bar, Next button, save-before-leaving dialog. */
+
+/* ---- layout: build steps other than Chakra use the full width, the builder centred ---- */
+.app.solo {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto !important;
+}
+.app.solo > .builder {
+  width: min(100%, 60rem);
+  justify-self: center;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+
+/* ---- burger menu: fixed top-left on the build and play screens ---- */
+.burger {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 40;
+}
+.burger-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 0.95rem var(--font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.burger-bars {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-right: 6px;
+  background: currentColor;
+  box-shadow:
+    0 -5px 0 currentColor,
+    0 5px 0 currentColor;
+}
+.burger-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 15rem;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.burger-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 1.05rem;
+}
+/* keep the title clear of the burger button (App's CSS loads before styles.css, so this needs the extra class) */
+.app .builder header {
+  padding-left: max(
+    7.5rem,
+    112px
+  ); /* the burger button is about 97 px wide even when rem shrinks */
+}
+.app.solo .builder header {
+  padding-left: 14px;
+}
+
+/* ---- wizard progress bar: finished steps can be revisited, future ones cannot ---- */
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.progress-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px 2px 4px;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.progress-step .num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  font-size: 0.85em;
+  border: 1px solid currentColor;
+}
+.progress-step.done {
+  color: var(--muted);
+}
+.progress-step.done .num {
+  background: var(--muted);
+  color: var(--panel);
+  border-color: var(--muted);
+}
+.progress-step.current {
+  color: var(--gold);
+  border-color: var(--gold);
+  font-weight: 600;
+}
+.progress-step.todo {
+  color: var(--text-secondary);
+  opacity: 0.55;
+}
+.progress-step i {
+  font-style: normal;
+  color: var(--bad);
+  font-size: 0.85em;
+}
+.progress-step:disabled {
+  cursor: default;
+}
+
+/* ---- Next / Finish at the bottom of each step ---- */
+.step-next {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--line);
+}
+.step-next button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.step-next .step-back {
+  min-width: 7rem;
+  padding: 0.5rem 1rem;
+  font-size: 1.05rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  background: rgba(0, 0, 0, 0.35);
+}
+.step-next .step-back:disabled {
+  opacity: 0.4;
+}
+.step-next .primary {
+  min-width: 10rem;
+  padding: 0.5rem 1rem;
+  font-size: 1.05rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* a brief glow on the step body when Next locks the step in */
+.builder .body.lock-in {
+  animation: lock-in 0.5s ease-out;
+}
+@keyframes lock-in {
+  0% {
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+  35% {
+    box-shadow: inset 0 0 0 2px var(--gold);
+  }
+  100% {
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .builder .body.lock-in {
+    animation: none;
+  }
+}
+
+/* ---- main menu: the opening screen over the starfield ---- */
+.main-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 16px;
+  text-align: center;
+}
+.main-menu-title {
+  margin: 0;
+  font: 600 clamp(2.5rem, 7vw, 4.5rem) var(--font-display);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.main-menu-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+.main-menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(90vw, 22rem);
+  margin-top: 1rem;
+}
+.menu-big {
+  padding: 16px 24px;
+  font: 600 1.4rem var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(11, 16, 32, 0.85);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+/* glow is opt-in: MainMenu puts .glow on the hovered button, else on the default one */
+.menu-big.glow {
+  border-color: var(--gold);
+  box-shadow:
+    0 0 12px rgba(230, 195, 110, 0.55),
+    inset 0 0 10px rgba(230, 195, 110, 0.18);
+}
+.menu-small {
+  align-self: center;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+}
+.main-menu-msg {
+  max-width: 36rem;
+  color: var(--bad);
+  cursor: pointer;
+}
+/* ---- in-app dialog (save before leaving) ---- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.6);
+}
+.modal {
+  width: 100%;
+  max-width: 28rem;
+  padding: 20px 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.modal h2 {
+  margin: 0 0 8px;
+  font: 600 1.3rem var(--font-display);
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}

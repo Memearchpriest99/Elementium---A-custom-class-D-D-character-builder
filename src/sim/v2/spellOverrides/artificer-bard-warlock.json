@@ -1,0 +1,9 @@
+{
+  "Hex": {
+    "note": "+1d6 necrotic on every hit: Eldritch Blast beams (1 to 4) or weapon attacks, whichever the caster uses. Warlock fix of the shared entry, which counted one hit. The only Hex entry (the shared file no longer has one)",
+    "damage": "max(max(1, attacks), 1 + (level >= 5) + (level >= 11) + (level >= 17)) * max(hit, spHit) * 3.5",
+    "lane": "bonus",
+    "conc": true,
+    "rounds": 3
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "Barkskin": {
+    "note": "touch: the target's AC cannot be lower than 16, 1 hour concentration. Worth the AC it gains: a druid at AC 16 gains nothing, a beast form (AC 11-15) gains up to 5; an ally is counted as one point of AC",
+    "support": "acValue",
+    "cut": "acCut * max(0, 16 - selfAc)"
+  },
+  "Conjure Animals": {
+    "note": "eight wolves (bite +4, 2d4 + 2, pack tactics advantage) around one target; half of that damage is lost to beasts that die, positioning and the DM choosing other beasts. The 5th and 7th level slots add creatures but one target has only eight open sides, so the slot level adds nothing",
+    "damage": "0.5 * 8 * 7 * (1 - (1 - clamp((25 - tgtAc) / 20, 0.05, 0.95)) * (1 - clamp((25 - tgtAc) / 20, 0.05, 0.95)))"
+  },
+  "Conjure Woodland Beings": {
+    "note": "fey of CR 2 or lower (pixies, dryads, sprites): a little weaker than conjure animals in damage, better control (spell data), about 0.6 of a Fighter ally",
+    "damage": "0.6 * allyDpr"
+  },
+  "Summon Beast": {
+    "note": "one bestial spirit: floor(slot / 2) attacks with the caster's spell attack, 1d8 + 2 + slot each (TCE)",
+    "damage": "floor(slotLevel / 2) * spHit * (6.5 + slotLevel)"
+  },
+  "Summon Fey": {
+    "note": "one fey spirit: floor(slot / 2) attacks, 1d6 + 3 + slot piercing plus 1d6 psychic (TCE)",
+    "damage": "floor(slotLevel / 2) * spHit * (10 + slotLevel)"
+  },
+  "Summon Elemental": {
+    "note": "one elemental spirit: floor(slot / 2) slams of 1d10 + 4 + slot (TCE)",
+    "damage": "floor(slotLevel / 2) * spHit * (9.5 + slotLevel)"
+  },
+  "Summon Construct": {
+    "note": "one construct spirit: floor(slot / 2) slams of 1d8 + 4 + slot (TCE)",
+    "damage": "floor(slotLevel / 2) * spHit * (8.5 + slotLevel)"
+  },
+  "Summon Aberration": {
+    "note": "one aberrant spirit: floor(slot / 2) attacks of 1d10 + 3 + slot (TCE)",
+    "damage": "floor(slotLevel / 2) * spHit * (8.5 + slotLevel)"
+  },
+  "Summon Draconic Spirit": {
+    "note": "one draconic spirit: floor(slot / 2) rends of 1d6 + 4 + slot, plus a breath weapon about a third of the rounds (TCE)",
+    "damage": "floor(slotLevel / 2) * spHit * (7.5 + slotLevel) + 0.33 * reach * (7 + slotLevel) * pFail"
+  },
+  "Healing Spirit": {
+    "note": "the spirit heals 1d6 (+1d6 per slot level above 2nd) up to Wisdom-modifier times before it disappears, one minute of concentration: the data found no healing text",
+    "support": "max(castMod, 1) * 3.5 * (slotLevel - 1) * 0.8 / fightRounds",
+    "survivability": "max(castMod, 1) * 3.5 * (slotLevel - 1) * 0.8 * 0.25 / fightRounds",
+    "rounds": 3
+  },
+  "Contagion": {
+    "note": "touch attack, then three failed saves at the end of the target's turns before the disease takes hold: almost nothing in a three-round fight, so a small value instead of the generic stunned",
+    "control": "0.3 * spHit * pFail * (enemyDpr + allies * allyDpr * (advGain + 0.15))",
+    "rounds": 2
+  },
+  "Fire Shield": {
+    "note": "10 minutes: 2d8 fire or cold to melee attackers (half of the hits taken are melee) and resistance to the other energy (a tenth of incoming)",
+    "damage": "9 * min(1, hitsTaken * 0.6)",
+    "rounds": 3,
+    "cut": "0.1"
+  },
+  "Protection from Evil and Good": {
+    "note": "disadvantage on attacks by aberrations, celestials, elementals, fey, fiends and undead only (about a third of the enemies): about 1.5 AC for the target, concentration",
+    "support": "1.5 * acValue",
+    "cut": "1.5 * acCut"
+  },
+  "Alter Self": {
+    "note": "natural weapons (1d6 + modifier) never beat the caster own spells and the aquatic and change appearance options are utility: no damage value",
+    "damage": "0"
+  },
+  "Thorn Whip": {
+    "note": "judging fix: the automatic forced-movement credit (0.08 of the enemy damage every round of an at-will cantrip) is far too much for pulling one creature 10 ft closer; a pull helps only a group, so a sliver when the attack hits",
+    "control": "0.02 * enemyDpr * spHit"
+  }
+}

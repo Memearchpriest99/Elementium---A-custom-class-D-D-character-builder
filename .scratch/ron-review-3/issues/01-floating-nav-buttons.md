@@ -1,0 +1,14 @@
+# 01: Back, Next and Finish character float over the page
+
+**Spec:** ../spec.md (binding; the owner decided every line must be satisfied)
+
+**What to build:** The builder's Back and Next buttons float in front of the page in the bottom corners (Back left, Next right) with no bar or background strip behind them, always visible without scrolling, on every step. On the last step (Sheet) the Finish character button floats in Next's place. Content gets enough bottom padding that nothing stays hidden behind them; they never cover a dropdown list.
+
+**Blocked by:** None (can start immediately)
+
+**Status:** ready-for-agent
+
+- [ ] Back and Next visible at the page bottom at any scroll position on every step, no bar
+- [ ] Finish character floats on the Sheet step
+- [ ] Nothing stays hidden behind the buttons at 1000x650 and 1440x900 (screenshots viewed)
+- [ ] Tests

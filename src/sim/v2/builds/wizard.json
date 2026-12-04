@@ -1,0 +1,2212 @@
+[
+  {
+    "id": "wizard-abjuration",
+    "class": "Wizard",
+    "subclass": "School of Abjuration",
+    "source": "PHB",
+    "note": "Skipped: Abjuration Savant (copy cost halved, no axis), Improved Abjuration (10: proficiency on Counterspell and Dispel checks; the model has no check rolls). Arcane Ward is valued as extra hit points per fight that Projected Ward then splits with allies.",
+    "chassis": {
+      "hitDie": 6,
+      "mainAbility": "int",
+      "ac": 12,
+      "saves": ["int", "wis"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Wizard",
+        "progression": "full",
+        "ability": "int",
+        "recovery": "ceil(level / 2)"
+      },
+      "pools": []
+    },
+    "spells": {
+      "0": ["Fire Bolt", "Mage Hand", "Prestidigitation", "Minor Illusion", "Light"],
+      "1": ["Shield", "Magic Missile", "Mage Armor", "Absorb Elements"],
+      "2": [
+        {
+          "name": "Misty Step",
+          "from": 3
+        },
+        {
+          "name": "Hold Person",
+          "from": 3
+        },
+        {
+          "name": "Scorching Ray",
+          "from": 7
+        }
+      ],
+      "3": [
+        {
+          "name": "Fireball",
+          "from": 5
+        },
+        {
+          "name": "Hypnotic Pattern",
+          "from": 5
+        },
+        {
+          "name": "Counterspell",
+          "from": 5
+        },
+        {
+          "name": "Haste",
+          "from": 6
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 8
+        }
+      ],
+      "4": [
+        {
+          "name": "Banishment",
+          "from": 8
+        },
+        {
+          "name": "Ice Storm",
+          "from": 9
+        },
+        {
+          "name": "Stoneskin",
+          "from": 11
+        }
+      ],
+      "5": [
+        {
+          "name": "Wall of Force",
+          "from": 10
+        },
+        {
+          "name": "Cone of Cold",
+          "from": 12
+        }
+      ],
+      "6": [
+        {
+          "name": "Chain Lightning",
+          "from": 13
+        },
+        {
+          "name": "Globe of Invulnerability",
+          "from": 14
+        }
+      ],
+      "7": [
+        {
+          "name": "Finger of Death",
+          "from": 15
+        }
+      ],
+      "8": [
+        {
+          "name": "Sunburst",
+          "from": 16
+        }
+      ],
+      "9": [
+        {
+          "name": "Meteor Swarm",
+          "from": 17
+        },
+        {
+          "name": "Prismatic Wall",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Wizard skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Wizard 1: two class skills (background excluded); Ritual Casting from the spellbook counts once (ritual rubric), so no ritual spell is listed below"
+      },
+      {
+        "name": "Arcane Ward",
+        "from": 2,
+        "per": {
+          "survivability": "(2 * level + mod + 4) / fightRounds * if(level >= 6, 0.6, 1)",
+          "support": "if(level >= 6, (2 * level + mod + 4) / fightRounds * 0.4, 0)"
+        },
+        "source": "Abjuration 2: ward of 2 x wizard level + Int mod hit points, regains 2 x spell level per abjuration spell (about 4 a fight); Projected Ward (6): the same pool absorbs damage to a creature within 30 ft, so 40% goes to allies"
+      },
+      {
+        "name": "Spell Resistance",
+        "from": 14,
+        "per": {},
+        "source": "Abjuration 14: advantage on saves against spells and resistance to spell damage; spells are about a quarter of incoming damage, resistance halves it and advantage cuts the save-based part",
+        "cut": "0.17"
+      }
+    ],
+    "riders": []
+  },
+  {
+    "id": "wizard-conjuration",
+    "class": "Wizard",
+    "subclass": "School of Conjuration",
+    "source": "PHB",
+    "note": "Skipped: Conjuration Savant (copy cost), Focused Conjuration (10: concentration cannot be broken by damage; the model never breaks concentration for any build). Minor Conjuration is a small craft utility.",
+    "chassis": {
+      "hitDie": 6,
+      "mainAbility": "int",
+      "ac": 12,
+      "saves": ["int", "wis"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Wizard",
+        "progression": "full",
+        "ability": "int",
+        "recovery": "ceil(level / 2)"
+      },
+      "pools": []
+    },
+    "spells": {
+      "0": ["Fire Bolt", "Mage Hand", "Prestidigitation", "Minor Illusion", "Light"],
+      "1": ["Shield", "Magic Missile", "Mage Armor"],
+      "2": [
+        {
+          "name": "Misty Step",
+          "from": 3
+        },
+        {
+          "name": "Web",
+          "from": 3
+        },
+        {
+          "name": "Scorching Ray",
+          "from": 6
+        }
+      ],
+      "3": [
+        {
+          "name": "Fireball",
+          "from": 5
+        },
+        {
+          "name": "Hypnotic Pattern",
+          "from": 5
+        },
+        {
+          "name": "Counterspell",
+          "from": 5
+        },
+        {
+          "name": "Haste",
+          "from": 5
+        }
+      ],
+      "4": [
+        {
+          "name": "Banishment",
+          "from": 7
+        },
+        {
+          "name": "Evard's Black Tentacles",
+          "from": 8
+        },
+        {
+          "name": "Summon Construct",
+          "from": 8
+        }
+      ],
+      "5": [
+        {
+          "name": "Cone of Cold",
+          "from": 9
+        },
+        {
+          "name": "Cloudkill",
+          "from": 10
+        }
+      ],
+      "6": [
+        {
+          "name": "Chain Lightning",
+          "from": 11
+        },
+        {
+          "name": "Arcane Gate",
+          "from": 12
+        }
+      ],
+      "7": [
+        {
+          "name": "Finger of Death",
+          "from": 13
+        },
+        {
+          "name": "Teleport",
+          "from": 14
+        }
+      ],
+      "8": [
+        {
+          "name": "Sunburst",
+          "from": 15
+        },
+        {
+          "name": "Dominate Monster",
+          "from": 16
+        }
+      ],
+      "9": [
+        {
+          "name": "Meteor Swarm",
+          "from": 17
+        },
+        {
+          "name": "Prismatic Wall",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Wizard skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Wizard 1: two class skills (background excluded); Ritual Casting from the spellbook counts once (ritual rubric), so no ritual spell is listed below"
+      },
+      {
+        "name": "Minor Conjuration",
+        "from": 2,
+        "per": {
+          "utility": "0.5 * craft"
+        },
+        "source": "Conjuration 2: conjure an inanimate object up to 3 ft and 10 lb for an hour (crafting rubric, half of the minimum)"
+      },
+      {
+        "name": "Benign Transposition",
+        "from": 6,
+        "per": {
+          "mobility": "teleport30"
+        },
+        "source": "Conjuration 6: action, teleport 30 ft or swap with a willing creature; recharges on a long rest or any conjuration spell of level 1+, so once per fight (teleport30 = 30 ft x 1 use / 10); the swap is not counted extra"
+      },
+      {
+        "name": "Durable Summons",
+        "from": 14,
+        "per": {
+          "support": "30 / fightRounds * 0.5"
+        },
+        "source": "Conjuration 14: each summoned creature has 30 temporary hit points; half counted, summons are attacked only part of the time"
+      }
+    ],
+    "riders": []
+  },
+  {
+    "id": "wizard-divination",
+    "class": "Wizard",
+    "subclass": "School of Divination",
+    "source": "PHB",
+    "note": "Skipped: Divination Savant (copy cost). Portent is valued as control only (a forced failed save: each use turns a passed save of the benchmark enemy into a lock of about 1.2 rounds); using it on ally attacks or checks is the same size and not added. Expert Divination (6) is Arcane Recovery +4 spell levels in the casting recovery.",
+    "chassis": {
+      "hitDie": 6,
+      "mainAbility": "int",
+      "ac": 12,
+      "saves": ["int", "wis"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Wizard",
+        "progression": "full",
+        "ability": "int",
+        "recovery": "ceil(level / 2) + if(level >= 6, 4, 0)"
+      },
+      "pools": [
+        {
+          "id": "portent",
+          "per": "long",
+          "n": "if(level >= 14, 3, 2)",
+          "from": 2
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Fire Bolt", "Mage Hand", "Prestidigitation", "Minor Illusion", "Light"],
+      "1": ["Shield", "Magic Missile", "Mage Armor"],
+      "2": [
+        {
+          "name": "Misty Step",
+          "from": 3
+        },
+        {
+          "name": "Hold Person",
+          "from": 3
+        },
+        {
+          "name": "Scorching Ray",
+          "from": 6
+        },
+        {
+          "name": "Detect Thoughts",
+          "from": 8
+        }
+      ],
+      "3": [
+        {
+          "name": "Fireball",
+          "from": 5
+        },
+        {
+          "name": "Hypnotic Pattern",
+          "from": 5
+        },
+        {
+          "name": "Counterspell",
+          "from": 5
+        },
+        {
+          "name": "Haste",
+          "from": 5
+        }
+      ],
+      "4": [
+        {
+          "name": "Banishment",
+          "from": 7
+        },
+        {
+          "name": "Ice Storm",
+          "from": 8
+        },
+        {
+          "name": "Arcane Eye",
+          "from": 10
+        }
+      ],
+      "5": [
+        {
+          "name": "Wall of Force",
+          "from": 9
+        },
+        {
+          "name": "Cone of Cold",
+          "from": 11
+        },
+        {
+          "name": "Legend Lore",
+          "from": 12
+        }
+      ],
+      "6": [
+        {
+          "name": "Chain Lightning",
+          "from": 13
+        }
+      ],
+      "7": [
+        {
+          "name": "Finger of Death",
+          "from": 14
+        }
+      ],
+      "8": [
+        {
+          "name": "Sunburst",
+          "from": 15
+        },
+        {
+          "name": "Dominate Monster",
+          "from": 16
+        }
+      ],
+      "9": [
+        {
+          "name": "Meteor Swarm",
+          "from": 17
+        },
+        {
+          "name": "Foresight",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Wizard skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Wizard 1: two class skills (background excluded); Ritual Casting from the spellbook counts once (ritual rubric), so no ritual spell is listed below"
+      },
+      {
+        "name": "Portent",
+        "from": 2,
+        "pool": "portent",
+        "per": {
+          "control": "enemyDpr * 1.2 * (1 - pFail)"
+        },
+        "source": "Divination 2: two d20 rolled each long rest replace any attack, save or check (three at 14, Greater Portent), one per turn"
+      },
+      {
+        "name": "The Third Eye",
+        "from": 10,
+        "per": {
+          "utility": "1.5 * explore"
+        },
+        "source": "Divination 10: darkvision 60 ft, ethereal sight, read any language or see invisibility 10 ft, one choice per rest"
+      }
+    ],
+    "riders": []
+  },
+  {
+    "id": "wizard-enchantment",
+    "class": "Wizard",
+    "subclass": "School of Enchantment",
+    "source": "PHB",
+    "note": "Skipped: Enchantment Savant (copy cost). Split Enchantment is a partial credit (a second creature exists only in some fights, the benchmark has one target). The prepared list favours the school (Hideous Laughter and Suggestion before Scorching Ray and Haste).",
+    "chassis": {
+      "hitDie": 6,
+      "mainAbility": "int",
+      "ac": 12,
+      "saves": ["int", "wis"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Wizard",
+        "progression": "full",
+        "ability": "int",
+        "recovery": "ceil(level / 2)"
+      },
+      "pools": []
+    },
+    "spells": {
+      "0": ["Fire Bolt", "Mage Hand", "Prestidigitation", "Minor Illusion", "Light"],
+      "1": ["Shield", "Magic Missile", "Mage Armor", "Tasha's Hideous Laughter"],
+      "2": [
+        {
+          "name": "Misty Step",
+          "from": 3
+        },
+        {
+          "name": "Suggestion",
+          "from": 3
+        },
+        {
+          "name": "Hold Person",
+          "from": 6
+        },
+        {
+          "name": "Scorching Ray",
+          "from": 8
+        }
+      ],
+      "3": [
+        {
+          "name": "Fireball",
+          "from": 5
+        },
+        {
+          "name": "Hypnotic Pattern",
+          "from": 5
+        },
+        {
+          "name": "Counterspell",
+          "from": 5
+        },
+        {
+          "name": "Haste",
+          "from": 7
+        }
+      ],
+      "4": [
+        {
+          "name": "Banishment",
+          "from": 8
+        },
+        {
+          "name": "Ice Storm",
+          "from": 9
+        }
+      ],
+      "5": [
+        {
+          "name": "Cone of Cold",
+          "from": 10
+        },
+        {
+          "name": "Hold Monster",
+          "from": 11
+        },
+        {
+          "name": "Dominate Person",
+          "from": 12
+        }
+      ],
+      "6": [
+        {
+          "name": "Chain Lightning",
+          "from": 13
+        },
+        {
+          "name": "Mass Suggestion",
+          "from": 14
+        }
+      ],
+      "7": [
+        {
+          "name": "Finger of Death",
+          "from": 15
+        }
+      ],
+      "8": [
+        {
+          "name": "Sunburst",
+          "from": 16
+        },
+        {
+          "name": "Dominate Monster",
+          "from": 17
+        }
+      ],
+      "9": [
+        {
+          "name": "Meteor Swarm",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Wizard skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Wizard 1: two class skills (background excluded); Ritual Casting from the spellbook counts once (ritual rubric), so no ritual spell is listed below"
+      },
+      {
+        "name": "Hypnotic Gaze",
+        "from": 2,
+        "lane": "action",
+        "rounds": 3,
+        "laneRounds": 3,
+        "per": {
+          "control": "0.3 * pFail * enemyDpr"
+        },
+        "source": "Enchantment 2: action, Wis save or one creature within 5 ft is charmed, incapacitated, speed 0, maintained by the action each turn, ends on damage; about a third of a lock because allies must not hit it and it needs melee reach (5 ft)"
+      },
+      {
+        "name": "Instinctive Charm",
+        "from": 6,
+        "lane": "reaction",
+        "per": {},
+        "source": "Enchantment 6: reaction, an attacker within 30 ft makes a Wis save or must attack the nearest other creature; one attack diverted",
+        "cut": "pFail / enemyAttacks"
+      },
+      {
+        "name": "Split Enchantment",
+        "from": 10,
+        "rounds": 2,
+        "maxPerFight": 1,
+        "per": {
+          "control": "0.3 * pFail * enemyDpr"
+        },
+        "source": "Enchantment 10: a single-target enchantment spell of 1st level or higher targets a second creature; counted as 0.3 of a lock at the benchmark"
+      },
+      {
+        "name": "Alter Memories",
+        "from": 14,
+        "per": {
+          "utility": "2 * social"
+        },
+        "source": "Enchantment 14: charmed creature unaware of the charm, can be made to forget time spent charmed (social 1-3 rubric: 2)"
+      }
+    ],
+    "riders": []
+  },
+  {
+    "id": "wizard-evocation",
+    "class": "Wizard",
+    "subclass": "School of Evocation",
+    "source": "PHB",
+    "note": "Anchor build: Intelligence 16, 18 at 4, 20 at 8. Damage spells match the legacy casters.ts list; Empowered Evocation (10) adds Int to one damage roll, Overchannel (14) maximises one 5th-level-or-lower spell a day, Arcane Recovery once a day, Mage Armor cast every morning. Skipped: Evocation Savant, Sculpt Spells (2) and Potent Cantrip (6): the model has no friendly fire to sculpt away and the listed cantrips are attack rolls with no save to halve.",
+    "chassis": {
+      "hitDie": 6,
+      "mainAbility": "int",
+      "ac": 12,
+      "saves": ["int", "wis"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Wizard",
+        "progression": "full",
+        "ability": "int",
+        "recovery": "ceil(level / 2)",
+        "maximize": {
+          "from": 14,
+          "maxSlot": 5
+        }
+      },
+      "pools": []
+    },
+    "spells": {
+      "0": ["Fire Bolt", "Mage Hand", "Prestidigitation", "Minor Illusion", "Light"],
+      "1": ["Shield", "Magic Missile", "Mage Armor", "Burning Hands"],
+      "2": [
+        {
+          "name": "Scorching Ray",
+          "from": 3
+        },
+        {
+          "name": "Misty Step",
+          "from": 3
+        },
+        {
+          "name": "Hold Person",
+          "from": 4
+        }
+      ],
+      "3": [
+        {
+          "name": "Fireball",
+          "from": 5
+        },
+        {
+          "name": "Haste",
+          "from": 5
+        },
+        {
+          "name": "Hypnotic Pattern",
+          "from": 6
+        },
+        {
+          "name": "Counterspell",
+          "from": 7
+        }
+      ],
+      "4": [
+        {
+          "name": "Banishment",
+          "from": 8
+        },
+        {
+          "name": "Ice Storm",
+          "from": 8
+        },
+        {
+          "name": "Dimension Door",
+          "from": 11
+        }
+      ],
+      "5": [
+        {
+          "name": "Wall of Force",
+          "from": 9
+        },
+        {
+          "name": "Cone of Cold",
+          "from": 10
+        }
+      ],
+      "6": [
+        {
+          "name": "Chain Lightning",
+          "from": 12
+        }
+      ],
+      "7": [
+        {
+          "name": "Finger of Death",
+          "from": 13
+        },
+        {
+          "name": "Teleport",
+          "from": 14
+        }
+      ],
+      "8": [
+        {
+          "name": "Sunburst",
+          "from": 15
+        },
+        {
+          "name": "Dominate Monster",
+          "from": 16
+        }
+      ],
+      "9": [
+        {
+          "name": "Meteor Swarm",
+          "from": 17
+        },
+        {
+          "name": "Prismatic Wall",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Wizard skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Wizard 1: two class skills (background excluded); Ritual Casting from the spellbook counts once (ritual rubric), so no ritual spell is listed below"
+      }
+    ],
+    "riders": [
+      {
+        "name": "Empowered Evocation",
+        "from": 10,
+        "to": "damage",
+        "school": "Evocation",
+        "add": "castMod",
+        "source": "Evocation 10: add Intelligence modifier to one damage roll of any wizard evocation spell"
+      }
+    ]
+  },
+  {
+    "id": "wizard-illusion",
+    "class": "Wizard",
+    "subclass": "School of Illusion",
+    "source": "PHB",
+    "note": "Skipped: Illusion Savant (copy cost). Minor Illusion is the free extra cantrip, so it is not in the five-cantrip list (the cantrip count stays the class table).",
+    "chassis": {
+      "hitDie": 6,
+      "mainAbility": "int",
+      "ac": 12,
+      "saves": ["int", "wis"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Wizard",
+        "progression": "full",
+        "ability": "int",
+        "recovery": "ceil(level / 2)"
+      },
+      "pools": [
+        {
+          "id": "illusory-self",
+          "per": "short",
+          "n": "1",
+          "from": 10
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Fire Bolt", "Mage Hand", "Prestidigitation", "Light", "Message"],
+      "1": [
+        "Shield",
+        "Magic Missile",
+        "Mage Armor",
+        {
+          "name": "Color Spray",
+          "from": 8
+        }
+      ],
+      "2": [
+        {
+          "name": "Mirror Image",
+          "from": 3
+        },
+        {
+          "name": "Misty Step",
+          "from": 3
+        },
+        {
+          "name": "Scorching Ray",
+          "from": 6
+        },
+        {
+          "name": "Invisibility",
+          "from": 7
+        }
+      ],
+      "3": [
+        {
+          "name": "Fireball",
+          "from": 5
+        },
+        {
+          "name": "Hypnotic Pattern",
+          "from": 5
+        },
+        {
+          "name": "Counterspell",
+          "from": 5
+        },
+        {
+          "name": "Haste",
+          "from": 5
+        }
+      ],
+      "4": [
+        {
+          "name": "Greater Invisibility",
+          "from": 8
+        },
+        {
+          "name": "Phantasmal Killer",
+          "from": 9
+        },
+        {
+          "name": "Ice Storm",
+          "from": 10
+        }
+      ],
+      "5": [
+        {
+          "name": "Cone of Cold",
+          "from": 11
+        },
+        {
+          "name": "Seeming",
+          "from": 12
+        }
+      ],
+      "6": [
+        {
+          "name": "Chain Lightning",
+          "from": 13
+        }
+      ],
+      "7": [
+        {
+          "name": "Finger of Death",
+          "from": 14
+        },
+        {
+          "name": "Simulacrum",
+          "from": 15
+        }
+      ],
+      "8": [
+        {
+          "name": "Sunburst",
+          "from": 16
+        }
+      ],
+      "9": [
+        {
+          "name": "Meteor Swarm",
+          "from": 17
+        },
+        {
+          "name": "Weird",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Wizard skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Wizard 1: two class skills (background excluded); Ritual Casting from the spellbook counts once (ritual rubric), so no ritual spell is listed below"
+      },
+      {
+        "name": "Improved Minor Illusion",
+        "from": 2,
+        "per": {
+          "utility": "utilCantrip"
+        },
+        "source": "Illusion 2: Minor Illusion known free of the cantrip count, sound and image in one casting"
+      },
+      {
+        "name": "Malleable Illusions",
+        "from": 6,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Illusion 6: action to change an illusion of 1 minute or longer"
+      },
+      {
+        "name": "Illusory Self",
+        "from": 10,
+        "lane": "reaction",
+        "pool": "illusory-self",
+        "per": {},
+        "source": "Illusion 10: reaction, one attack against you automatically misses; once per short or long rest (3 a day)",
+        "cut": "1 / enemyAttacks"
+      },
+      {
+        "name": "Illusory Reality",
+        "from": 14,
+        "per": {
+          "utility": "1.5"
+        },
+        "source": "Illusion 14: bonus action, one inanimate nonmagical object of an illusion becomes real for 1 minute (bridge, door, wall; cannot harm)"
+      }
+    ],
+    "riders": []
+  },
+  {
+    "id": "wizard-necromancy",
+    "class": "Wizard",
+    "subclass": "School of Necromancy",
+    "source": "PHB",
+    "note": "Animate Dead is not listed (it takes one of the prepared spells from level 6, a reserved slot): the feature below values the army directly. Skipped: Necromancy Savant, Command Undead (14: undead enemies are rare in the benchmark, worth about nothing on any axis). The undead are assumed to last about three fights (9 rounds) of a day before they fall and need a new slot.",
+    "chassis": {
+      "hitDie": 6,
+      "mainAbility": "int",
+      "ac": 12,
+      "saves": ["int", "wis"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Wizard",
+        "progression": "full",
+        "ability": "int",
+        "recovery": "ceil(level / 2)"
+      },
+      "pools": [
+        {
+          "id": "thralls",
+          "per": "long",
+          "n": "9",
+          "from": 6
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Fire Bolt", "Mage Hand", "Prestidigitation", "Chill Touch", "Light"],
+      "1": ["Shield", "Magic Missile", "Mage Armor"],
+      "2": [
+        {
+          "name": "Misty Step",
+          "from": 3
+        },
+        {
+          "name": "Hold Person",
+          "from": 3
+        },
+        {
+          "name": "Scorching Ray",
+          "from": 8
+        },
+        {
+          "name": "Ray of Enfeeblement",
+          "from": 9
+        }
+      ],
+      "3": [
+        {
+          "name": "Fireball",
+          "from": 5
+        },
+        {
+          "name": "Hypnotic Pattern",
+          "from": 5
+        },
+        {
+          "name": "Counterspell",
+          "from": 5
+        },
+        {
+          "name": "Vampiric Touch",
+          "from": 5
+        },
+        {
+          "name": "Haste",
+          "from": 7
+        }
+      ],
+      "4": [
+        {
+          "name": "Banishment",
+          "from": 8
+        },
+        {
+          "name": "Blight",
+          "from": 10
+        }
+      ],
+      "5": [
+        {
+          "name": "Wall of Force",
+          "from": 11
+        },
+        {
+          "name": "Cone of Cold",
+          "from": 12
+        }
+      ],
+      "6": [
+        {
+          "name": "Chain Lightning",
+          "from": 13
+        },
+        {
+          "name": "Eyebite",
+          "from": 14
+        }
+      ],
+      "7": [
+        {
+          "name": "Finger of Death",
+          "from": 15
+        }
+      ],
+      "8": [
+        {
+          "name": "Abi-Dalzim's Horrid Wilting",
+          "from": 16
+        },
+        {
+          "name": "Dominate Monster",
+          "from": 17
+        }
+      ],
+      "9": [
+        {
+          "name": "Meteor Swarm",
+          "from": 18
+        },
+        {
+          "name": "Prismatic Wall",
+          "from": 19
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Wizard skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Wizard 1: two class skills (background excluded); Ritual Casting from the spellbook counts once (ritual rubric), so no ritual spell is listed below"
+      },
+      {
+        "name": "Grim Harvest",
+        "from": 2,
+        "per": {
+          "survivability": "0.8 * 0.5 * 3 * maxSlot / fightRounds"
+        },
+        "source": "Necromancy 2: once per turn on killing a creature with a spell of 1st level or higher regain 2 x spell level hit points, 3 x for necromancy spells; about one kill in two fights, a spell around the top slot level"
+      },
+      {
+        "name": "Undead Thralls",
+        "from": 6,
+        "pool": "thralls",
+        "per": {
+          "damage": "(2 + (maxSlot >= 4) * 2) * clamp(0.05 * (25 - tgtAc), 0.05, 0.95) * (3.5 + 2 + prof)",
+          "support": "(2 + (maxSlot >= 4) * 2) * (13 + level) / fightRounds * 0.3"
+        },
+        "source": "Necromancy 6: Animate Dead raises one extra undead (2 with a 3rd-level slot, 4 with a 4th), each with +wizard level hit points and +proficiency on weapon damage; skeleton +4 to hit, 1d6+2 damage, 13 + level hit points; 30% of the hit points count as protection of allies"
+      },
+      {
+        "name": "Inured to Undeath",
+        "from": 10,
+        "per": {},
+        "source": "Necromancy 10: resistance to necrotic damage (one named type: a tenth of incoming); the hit point maximum clause is worth nothing here",
+        "cut": "1 / 10"
+      }
+    ],
+    "riders": []
+  },
+  {
+    "id": "wizard-transmutation",
+    "class": "Wizard",
+    "subclass": "School of Transmutation",
+    "source": "PHB",
+    "note": "Skipped: Transmutation Savant (copy cost). Transmuter's Stone is taken as damage resistance on yourself (a tenth of incoming) plus half a point of utility for the darkvision option; Master Transmuter is one use a day so Panacea and Restore Life are both half credit.",
+    "chassis": {
+      "hitDie": 6,
+      "mainAbility": "int",
+      "ac": 12,
+      "saves": ["int", "wis"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Wizard",
+        "progression": "full",
+        "ability": "int",
+        "recovery": "ceil(level / 2)"
+      },
+      "pools": [
+        {
+          "id": "shapechanger",
+          "per": "short",
+          "n": "1",
+          "from": 10
+        },
+        {
+          "id": "panacea",
+          "per": "long",
+          "n": "1",
+          "from": 14
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Fire Bolt", "Mage Hand", "Prestidigitation", "Minor Illusion", "Light"],
+      "1": ["Shield", "Magic Missile", "Mage Armor"],
+      "2": [
+        {
+          "name": "Misty Step",
+          "from": 3
+        },
+        {
+          "name": "Hold Person",
+          "from": 3
+        },
+        {
+          "name": "Scorching Ray",
+          "from": 3
+        },
+        {
+          "name": "Enlarge/Reduce",
+          "from": 8
+        }
+      ],
+      "3": [
+        {
+          "name": "Fireball",
+          "from": 5
+        },
+        {
+          "name": "Counterspell",
+          "from": 5
+        },
+        {
+          "name": "Haste",
+          "from": 5
+        },
+        {
+          "name": "Slow",
+          "from": 6
+        },
+        {
+          "name": "Fly",
+          "from": 7
+        }
+      ],
+      "4": [
+        {
+          "name": "Polymorph",
+          "from": 8
+        },
+        {
+          "name": "Ice Storm",
+          "from": 9
+        }
+      ],
+      "5": [
+        {
+          "name": "Cone of Cold",
+          "from": 10
+        },
+        {
+          "name": "Telekinesis",
+          "from": 11
+        }
+      ],
+      "6": [
+        {
+          "name": "Disintegrate",
+          "from": 12
+        },
+        {
+          "name": "Flesh to Stone",
+          "from": 13
+        }
+      ],
+      "7": [
+        {
+          "name": "Finger of Death",
+          "from": 14
+        }
+      ],
+      "8": [
+        {
+          "name": "Sunburst",
+          "from": 15
+        },
+        {
+          "name": "Dominate Monster",
+          "from": 16
+        }
+      ],
+      "9": [
+        {
+          "name": "Meteor Swarm",
+          "from": 17
+        },
+        {
+          "name": "Prismatic Wall",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Wizard skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Wizard 1: two class skills (background excluded); Ritual Casting from the spellbook counts once (ritual rubric), so no ritual spell is listed below"
+      },
+      {
+        "name": "Minor Alchemy",
+        "from": 2,
+        "per": {
+          "utility": "0.5 * craft"
+        },
+        "source": "Transmutation 2: change one object between wood, stone, iron, copper, silver for an hour"
+      },
+      {
+        "name": "Transmuter's Stone",
+        "from": 6,
+        "per": {
+          "utility": "0.5 * explore"
+        },
+        "source": "Transmutation 6: stone gives darkvision 60, +10 ft speed, Con save proficiency or resistance to one energy type; resistance taken, darkvision is the swap option",
+        "cut": "1 / 10"
+      },
+      {
+        "name": "Shapechanger",
+        "from": 10,
+        "lane": "action",
+        "pool": "shapechanger",
+        "rounds": 3,
+        "per": {
+          "survivability": "34 / fightRounds"
+        },
+        "source": "Transmutation 10: Polymorph on yourself without a slot, CR 1 beast (brown bear 34 hit points as a temporary pool), once per short or long rest"
+      },
+      {
+        "name": "Master Transmuter",
+        "from": 14,
+        "lane": "action",
+        "pool": "panacea",
+        "per": {
+          "support": "0.8 * hp * 0.5",
+          "utility": "0.5 * 3"
+        },
+        "source": "Transmutation 14: action, consume the stone: Panacea heals a creature fully, Restore Life casts raise dead, Major Transformation, Restore Youth; one a day, so half credit each"
+      }
+    ],
+    "riders": []
+  },
+  {
+    "id": "wizard-war-magic",
+    "class": "Wizard",
+    "subclass": "War Magic",
+    "source": "XGE",
+    "note": "Nothing skipped; Tactical Wit and Arcane Deflection are small. Power Surge is about three uses a day (one after a long rest, one per short rest ended with none).",
+    "chassis": {
+      "hitDie": 6,
+      "mainAbility": "int",
+      "ac": 12,
+      "saves": ["int", "wis"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Wizard",
+        "progression": "full",
+        "ability": "int",
+        "recovery": "ceil(level / 2)"
+      },
+      "pools": [
+        {
+          "id": "power-surge",
+          "per": "long",
+          "n": "3",
+          "from": 6
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Fire Bolt", "Mage Hand", "Prestidigitation", "Minor Illusion", "Light"],
+      "1": ["Shield", "Magic Missile", "Mage Armor", "Absorb Elements"],
+      "2": [
+        {
+          "name": "Misty Step",
+          "from": 3
+        },
+        {
+          "name": "Hold Person",
+          "from": 3
+        },
+        {
+          "name": "Scorching Ray",
+          "from": 7
+        }
+      ],
+      "3": [
+        {
+          "name": "Fireball",
+          "from": 5
+        },
+        {
+          "name": "Hypnotic Pattern",
+          "from": 5
+        },
+        {
+          "name": "Counterspell",
+          "from": 5
+        },
+        {
+          "name": "Haste",
+          "from": 6
+        }
+      ],
+      "4": [
+        {
+          "name": "Banishment",
+          "from": 8
+        },
+        {
+          "name": "Ice Storm",
+          "from": 8
+        },
+        {
+          "name": "Dimension Door",
+          "from": 11
+        }
+      ],
+      "5": [
+        {
+          "name": "Wall of Force",
+          "from": 9
+        },
+        {
+          "name": "Cone of Cold",
+          "from": 10
+        }
+      ],
+      "6": [
+        {
+          "name": "Chain Lightning",
+          "from": 12
+        },
+        {
+          "name": "Globe of Invulnerability",
+          "from": 13
+        }
+      ],
+      "7": [
+        {
+          "name": "Finger of Death",
+          "from": 14
+        }
+      ],
+      "8": [
+        {
+          "name": "Sunburst",
+          "from": 15
+        },
+        {
+          "name": "Dominate Monster",
+          "from": 16
+        }
+      ],
+      "9": [
+        {
+          "name": "Meteor Swarm",
+          "from": 17
+        },
+        {
+          "name": "Prismatic Wall",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Wizard skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Wizard 1: two class skills (background excluded); Ritual Casting from the spellbook counts once (ritual rubric), so no ritual spell is listed below"
+      },
+      {
+        "name": "Arcane Deflection",
+        "from": 2,
+        "lane": "reaction",
+        "maxPerFight": 1,
+        "per": {},
+        "source": "War Magic 2: reaction, +2 AC against one attack or +4 on one save, then only cantrips until the end of your next turn; once a fight",
+        "cut": "0.12"
+      },
+      {
+        "name": "Tactical Wit",
+        "from": 2,
+        "per": {},
+        "source": "War Magic 2: Int mod added to initiative (acting first more often)",
+        "cut": "0.04"
+      },
+      {
+        "name": "Power Surge",
+        "from": 6,
+        "pool": "power-surge",
+        "per": {
+          "damage": "0.85 * level / 2"
+        },
+        "source": "War Magic 6: once per turn spend a surge for extra force damage equal to half the wizard level; about 3 surges a day"
+      },
+      {
+        "name": "Durable Magic",
+        "from": 10,
+        "per": {
+          "survivability": "0.7 * (2 * acValue + 0.025 * incoming)"
+        },
+        "source": "War Magic 10: +2 AC and +2 on all saves while concentrating (about 70% of rounds)"
+      },
+      {
+        "name": "Deflecting Shroud",
+        "from": 14,
+        "lane": "reaction",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "level / 2 * T"
+        },
+        "source": "War Magic 14: Arcane Deflection also deals force damage of half the wizard level to up to three creatures within 60 ft"
+      }
+    ],
+    "riders": []
+  },
+  {
+    "id": "wizard-chronurgy",
+    "class": "Wizard",
+    "subclass": "Chronurgy Magic",
+    "source": "EGW",
+    "note": "Nothing skipped. Chronal Shift and Convergent Future are valued as control (a rerolled passed save, a forced fail); Temporal Awareness as a small survivability share. Arcane Abeyance is one extra Fireball-class action per short rest.",
+    "chassis": {
+      "hitDie": 6,
+      "mainAbility": "int",
+      "ac": 12,
+      "saves": ["int", "wis"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Wizard",
+        "progression": "full",
+        "ability": "int",
+        "recovery": "ceil(level / 2)"
+      },
+      "pools": [
+        {
+          "id": "chronal-shift",
+          "per": "long",
+          "n": "2",
+          "from": 2
+        },
+        {
+          "id": "stasis",
+          "per": "long",
+          "n": "max(1, mod)",
+          "from": 6
+        },
+        {
+          "id": "abeyance",
+          "per": "short",
+          "n": "1",
+          "from": 10
+        },
+        {
+          "id": "convergent",
+          "per": "long",
+          "n": "2",
+          "from": 14
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Fire Bolt", "Mage Hand", "Prestidigitation", "Minor Illusion", "Light"],
+      "1": ["Shield", "Magic Missile", "Mage Armor"],
+      "2": [
+        {
+          "name": "Misty Step",
+          "from": 3
+        },
+        {
+          "name": "Hold Person",
+          "from": 3
+        },
+        {
+          "name": "Scorching Ray",
+          "from": 6
+        }
+      ],
+      "3": [
+        {
+          "name": "Fireball",
+          "from": 5
+        },
+        {
+          "name": "Hypnotic Pattern",
+          "from": 5
+        },
+        {
+          "name": "Counterspell",
+          "from": 5
+        },
+        {
+          "name": "Haste",
+          "from": 5
+        }
+      ],
+      "4": [
+        {
+          "name": "Banishment",
+          "from": 7
+        },
+        {
+          "name": "Ice Storm",
+          "from": 8
+        },
+        {
+          "name": "Dimension Door",
+          "from": 11
+        }
+      ],
+      "5": [
+        {
+          "name": "Wall of Force",
+          "from": 9
+        },
+        {
+          "name": "Cone of Cold",
+          "from": 9
+        },
+        {
+          "name": "Temporal Shunt",
+          "from": 10
+        }
+      ],
+      "6": [
+        {
+          "name": "Chain Lightning",
+          "from": 12
+        }
+      ],
+      "7": [
+        {
+          "name": "Finger of Death",
+          "from": 13
+        },
+        {
+          "name": "Teleport",
+          "from": 14
+        }
+      ],
+      "8": [
+        {
+          "name": "Sunburst",
+          "from": 15
+        },
+        {
+          "name": "Dominate Monster",
+          "from": 16
+        }
+      ],
+      "9": [
+        {
+          "name": "Meteor Swarm",
+          "from": 17
+        },
+        {
+          "name": "Time Ravage",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Wizard skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Wizard 1: two class skills (background excluded); Ritual Casting from the spellbook counts once (ritual rubric), so no ritual spell is listed below"
+      },
+      {
+        "name": "Chronal Shift",
+        "from": 2,
+        "lane": "reaction",
+        "pool": "chronal-shift",
+        "per": {
+          "control": "(1 - pFail) * pFail * enemyDpr * 1.2"
+        },
+        "source": "Chronurgy 2: reaction, force a reroll of an attack, save or check after seeing it, twice per long rest; a passed enemy save (1 - pFail) turns into a fail on the reroll (pFail), about 1.2 rounds of denial (judging fix: it was pFail x 0.8, a forced fail)"
+      },
+      {
+        "name": "Temporal Awareness",
+        "from": 2,
+        "per": {},
+        "source": "Chronurgy 2: Int mod added to initiative",
+        "cut": "0.04"
+      },
+      {
+        "name": "Momentary Stasis",
+        "from": 6,
+        "lane": "action",
+        "pool": "stasis",
+        "per": {
+          "control": "0.3 * pFail * enemyDpr"
+        },
+        "source": "Chronurgy 6: action, Con save or a Large or smaller creature is incapacitated with speed 0 until the end of your next turn or until it takes damage (the party ends it); Int mod uses per long rest; 0.3 of a round like Hypnotic Gaze, which also ends on damage (judging fix: it was 0.6)"
+      },
+      {
+        "name": "Arcane Abeyance",
+        "from": 10,
+        "lane": "extra",
+        "slot": 3,
+        "pool": "abeyance",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "max(0, (5 + slotLevel) * 3.5 * (pFail + (1 - pFail) * 0.5) * T - 0.6 * allyDpr)"
+        },
+        "source": "Chronurgy 10: store a spell cast with a 4th-level or lower slot in a bead; a creature holding it spends its ACTION to release it, so the Fireball-class spell is not a free action: worth the spell minus most of an ally action (0.6 allyDpr), once per short rest (judging fix: it was a whole extra action)"
+      },
+      {
+        "name": "Convergent Future",
+        "from": 14,
+        "lane": "reaction",
+        "pool": "convergent",
+        "per": {
+          "control": "enemyDpr * 1.0 * (1 - pFail)"
+        },
+        "source": "Chronurgy 14: reaction, ignore a roll within 60 ft and set it to the needed number or one less; exhaustion per use limits it to about two a day"
+      }
+    ],
+    "riders": []
+  },
+  {
+    "id": "wizard-graviturgy",
+    "class": "Wizard",
+    "subclass": "Graviturgy Magic",
+    "source": "EGW",
+    "note": "Nothing skipped. Adjust Density is static mobility and utility (its concentration is not modelled). Event Horizon is once per long rest or a 3rd-level slot: two uses a day.",
+    "chassis": {
+      "hitDie": 6,
+      "mainAbility": "int",
+      "ac": 12,
+      "saves": ["int", "wis"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Wizard",
+        "progression": "full",
+        "ability": "int",
+        "recovery": "ceil(level / 2)"
+      },
+      "pools": [
+        {
+          "id": "violent-attraction",
+          "per": "long",
+          "n": "max(1, mod)",
+          "from": 10
+        },
+        {
+          "id": "event-horizon",
+          "per": "long",
+          "n": "2",
+          "from": 14
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Fire Bolt", "Mage Hand", "Prestidigitation", "Minor Illusion", "Light"],
+      "1": ["Shield", "Magic Missile", "Mage Armor", "Magnify Gravity"],
+      "2": [
+        {
+          "name": "Misty Step",
+          "from": 3
+        },
+        {
+          "name": "Scorching Ray",
+          "from": 6
+        }
+      ],
+      "3": [
+        {
+          "name": "Fireball",
+          "from": 5
+        },
+        {
+          "name": "Hypnotic Pattern",
+          "from": 5
+        },
+        {
+          "name": "Counterspell",
+          "from": 5
+        },
+        {
+          "name": "Haste",
+          "from": 5
+        }
+      ],
+      "4": [
+        {
+          "name": "Banishment",
+          "from": 7
+        },
+        {
+          "name": "Ice Storm",
+          "from": 8
+        },
+        {
+          "name": "Gravity Sinkhole",
+          "from": 8
+        }
+      ],
+      "5": [
+        {
+          "name": "Wall of Force",
+          "from": 9
+        },
+        {
+          "name": "Cone of Cold",
+          "from": 10
+        }
+      ],
+      "6": [
+        {
+          "name": "Chain Lightning",
+          "from": 11
+        },
+        {
+          "name": "Gravity Fissure",
+          "from": 12
+        }
+      ],
+      "7": [
+        {
+          "name": "Finger of Death",
+          "from": 13
+        },
+        {
+          "name": "Reverse Gravity",
+          "from": 14
+        }
+      ],
+      "8": [
+        {
+          "name": "Sunburst",
+          "from": 15
+        },
+        {
+          "name": "Dominate Monster",
+          "from": 16
+        }
+      ],
+      "9": [
+        {
+          "name": "Meteor Swarm",
+          "from": 17
+        },
+        {
+          "name": "Ravenous Void",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Wizard skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Wizard 1: two class skills (background excluded); Ritual Casting from the spellbook counts once (ritual rubric), so no ritual spell is listed below"
+      },
+      {
+        "name": "Adjust Density",
+        "from": 2,
+        "per": {
+          "mobility": "0.5",
+          "utility": "0.5"
+        },
+        "source": "Graviturgy 2: action, halve (ally +10 ft speed, half credit as moving an ally) or double an object or creature weight for a minute"
+      },
+      {
+        "name": "Gravity Well",
+        "from": 6,
+        "per": {
+          "control": "0.06 * enemyDpr"
+        },
+        "source": "Graviturgy 6: whenever a spell hits or a save fails, move the target 5 ft (forced movement)"
+      },
+      {
+        "name": "Violent Attraction",
+        "from": 10,
+        "lane": "reaction",
+        "pool": "violent-attraction",
+        "per": {
+          "support": "5.5"
+        },
+        "source": "Graviturgy 10: reaction, an ally weapon hit within 60 ft deals an extra 1d10 (or 2d10 to a fall); Int mod uses per long rest"
+      },
+      {
+        "name": "Event Horizon",
+        "from": 14,
+        "lane": "action",
+        "conc": true,
+        "rounds": 3,
+        "pool": "event-horizon",
+        "per": {
+          "damage": "11 * (pFail + (1 - pFail) * 0.5) * T",
+          "control": "0.3 * pFail * enemyDpr * T"
+        },
+        "source": "Graviturgy 14: action, concentration, 30 ft aura for a minute: 2d10 force on a failed Str save and speed 0, half and double movement cost on a save; one long-rest use plus one more from a 3rd-level slot"
+      }
+    ],
+    "riders": []
+  },
+  {
+    "id": "wizard-bladesinging",
+    "class": "Wizard",
+    "subclass": "Bladesinging",
+    "source": "TCE",
+    "note": "Dex 14 (+2) weapon: a one-handed finesse sword (d8), no fighting style. Mage Armor (13 + Dex) in the spell list is the base AC, Bladesong adds Int mod. Bladesong has prof uses a day, so the AC share is min(1, prof / 6 fights). The concentration bonus is worth nothing here (concentration never breaks in the model).",
+    "chassis": {
+      "hitDie": 6,
+      "mainAbility": "int",
+      "ac": 12,
+      "saves": ["int", "wis"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Wizard",
+        "progression": "full",
+        "ability": "int",
+        "recovery": "ceil(level / 2)"
+      },
+      "pools": [
+        {
+          "id": "bladesong",
+          "per": "long",
+          "n": "prof",
+          "from": 2
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Fire Bolt", "Mage Hand", "Prestidigitation", "Minor Illusion", "Light"],
+      "1": ["Shield", "Magic Missile", "Mage Armor", "Absorb Elements"],
+      "2": [
+        {
+          "name": "Misty Step",
+          "from": 3
+        },
+        {
+          "name": "Hold Person",
+          "from": 3
+        },
+        {
+          "name": "Scorching Ray",
+          "from": 6
+        }
+      ],
+      "3": [
+        {
+          "name": "Fireball",
+          "from": 5
+        },
+        {
+          "name": "Counterspell",
+          "from": 5
+        },
+        {
+          "name": "Haste",
+          "from": 5
+        },
+        {
+          "name": "Fly",
+          "from": 7
+        }
+      ],
+      "4": [
+        {
+          "name": "Banishment",
+          "from": 8
+        },
+        {
+          "name": "Ice Storm",
+          "from": 8
+        },
+        {
+          "name": "Dimension Door",
+          "from": 11
+        }
+      ],
+      "5": [
+        {
+          "name": "Wall of Force",
+          "from": 9
+        },
+        {
+          "name": "Cone of Cold",
+          "from": 10
+        }
+      ],
+      "6": [
+        {
+          "name": "Chain Lightning",
+          "from": 12
+        },
+        {
+          "name": "Globe of Invulnerability",
+          "from": 13
+        }
+      ],
+      "7": [
+        {
+          "name": "Finger of Death",
+          "from": 14
+        }
+      ],
+      "8": [
+        {
+          "name": "Sunburst",
+          "from": 15
+        },
+        {
+          "name": "Dominate Monster",
+          "from": 16
+        }
+      ],
+      "9": [
+        {
+          "name": "Meteor Swarm",
+          "from": 17
+        },
+        {
+          "name": "Prismatic Wall",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Wizard skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Wizard 1: two class skills (background excluded); Ritual Casting from the spellbook counts once (ritual rubric), so no ritual spell is listed below"
+      },
+      {
+        "name": "Training in War and Song",
+        "from": 2,
+        "per": {
+          "utility": "skill"
+        },
+        "source": "Bladesinging 2: Performance skill proficiency (light armor and one weapon add nothing to the six axes)"
+      },
+      {
+        "name": "Bladesong",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "bladesong",
+        "rounds": 3,
+        "per": {},
+        "source": "Bladesinging 2: bonus action, 1 minute, +Int mod AC (minimum 1), prof uses per long rest",
+        "cut": "mod * acCut"
+      },
+      {
+        "name": "Bladesong speed",
+        "from": 2,
+        "per": {
+          "mobility": "min(1, prof / encounters)"
+        },
+        "source": "Bladesinging 2: +10 ft walking speed while Bladesong runs (1 point, in the fights where it runs)"
+      },
+      {
+        "name": "Extra Attack",
+        "from": 6,
+        "lane": "extra",
+        "per": {
+          "damage": "clamp(spHit - 0.05 * (castMod - 2), 0.05, 0.95) * (4.5 + 2) * clamp(0.58 - 0.034 * (level - 6), 0.15, 0.6)"
+        },
+        "source": "Bladesinging 6: attack twice, one attack may be a cantrip: cantrip plus a d8 + Dex weapon attack on the rounds the Action is the Attack action, not a leveled spell (MELEE_ROUNDS: judging fix, it was counted every round)"
+      },
+      {
+        "name": "Song of Defense",
+        "from": 10,
+        "lane": "reaction",
+        "slot": 1,
+        "per": {
+          "survivability": "min(5 * slotLevel, incoming / hitsTaken) * min(1, prof / encounters)"
+        },
+        "source": "Bladesinging 10: reaction, spend a slot to reduce damage by 5 x slot level while Bladesong runs"
+      },
+      {
+        "name": "Song of Victory",
+        "from": 14,
+        "per": {
+          "damage": "castMod * clamp(spHit - 0.05 * (castMod - 2), 0.05, 0.95) * min(1, prof / encounters) * clamp(0.58 - 0.034 * (level - 6), 0.15, 0.6)"
+        },
+        "source": "Bladesinging 14: Int mod to melee weapon damage while Bladesong runs (one weapon attack a round, on the rounds the Action is the Attack action: MELEE_ROUNDS)"
+      }
+    ],
+    "riders": []
+  },
+  {
+    "id": "wizard-scribes",
+    "class": "Wizard",
+    "subclass": "Order of Scribes",
+    "source": "TCE",
+    "note": "Skipped: Awakened Spellbook damage-type swap (the benchmark has no resistances), One with the Word Arcana advantage. Master Scrivener is the daily L1-2 scroll, valued as +2 recovered spell levels.",
+    "chassis": {
+      "hitDie": 6,
+      "mainAbility": "int",
+      "ac": 12,
+      "saves": ["int", "wis"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Wizard",
+        "progression": "full",
+        "ability": "int",
+        "recovery": "ceil(level / 2) + if(level >= 10, 2, 0)"
+      },
+      "pools": [
+        {
+          "id": "one-with-the-word",
+          "per": "long",
+          "n": "1",
+          "from": 14
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Fire Bolt", "Mage Hand", "Prestidigitation", "Minor Illusion", "Light"],
+      "1": [
+        "Shield",
+        "Magic Missile",
+        "Mage Armor",
+        {
+          "name": "Burning Hands",
+          "from": 1,
+          "until": 2
+        }
+      ],
+      "2": [
+        {
+          "name": "Misty Step",
+          "from": 3
+        },
+        {
+          "name": "Hold Person",
+          "from": 3
+        },
+        {
+          "name": "Scorching Ray",
+          "from": 6
+        }
+      ],
+      "3": [
+        {
+          "name": "Fireball",
+          "from": 5
+        },
+        {
+          "name": "Hypnotic Pattern",
+          "from": 5
+        },
+        {
+          "name": "Counterspell",
+          "from": 5
+        },
+        {
+          "name": "Haste",
+          "from": 5
+        }
+      ],
+      "4": [
+        {
+          "name": "Banishment",
+          "from": 7
+        },
+        {
+          "name": "Ice Storm",
+          "from": 8
+        },
+        {
+          "name": "Dimension Door",
+          "from": 10
+        }
+      ],
+      "5": [
+        {
+          "name": "Wall of Force",
+          "from": 9
+        },
+        {
+          "name": "Cone of Cold",
+          "from": 9
+        }
+      ],
+      "6": [
+        {
+          "name": "Chain Lightning",
+          "from": 11
+        }
+      ],
+      "7": [
+        {
+          "name": "Finger of Death",
+          "from": 13
+        },
+        {
+          "name": "Teleport",
+          "from": 13
+        }
+      ],
+      "8": [
+        {
+          "name": "Sunburst",
+          "from": 15
+        },
+        {
+          "name": "Dominate Monster",
+          "from": 15
+        }
+      ],
+      "9": [
+        {
+          "name": "Meteor Swarm",
+          "from": 17
+        },
+        {
+          "name": "Prismatic Wall",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Wizard skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Wizard 1: two class skills (background excluded); Ritual Casting from the spellbook counts once (ritual rubric), so no ritual spell is listed below"
+      },
+      {
+        "name": "Wizardly Quill and Awakened Spellbook",
+        "from": 2,
+        "per": {
+          "utility": "0.5 * craft + 0.5"
+        },
+        "source": "Order of Scribes 2: inkless quill (copy a spell in 2 minutes a level, erase text), book as focus, one ritual at the normal casting time per long rest"
+      },
+      {
+        "name": "Manifest Mind",
+        "from": 6,
+        "per": {
+          "utility": "1.5 * explore"
+        },
+        "source": "Order of Scribes 6: bonus action, a spectral mind 60 ft away that sees, hears and has darkvision, spells can be cast from its space (range and cover), prof uses a day",
+        "cut": "0.05"
+      },
+      {
+        "name": "One with the Word",
+        "from": 14,
+        "lane": "reaction",
+        "pool": "one-with-the-word",
+        "per": {
+          "survivability": "2 * incoming / hitsTaken"
+        },
+        "source": "Order of Scribes 14: reaction, prevent all damage from one hit while the mind is manifested, at the cost of spellbook spells for 1d6 days; once per long rest, kept for a big hit"
+      }
+    ],
+    "riders": []
+  }
+]

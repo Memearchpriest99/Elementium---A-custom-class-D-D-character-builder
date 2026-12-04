@@ -1,0 +1,376 @@
+/* The Calling step: sub-pages, the Calling tiles, glossary tooltips and element-coloured pickers. */
+
+.calling-step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calling-pager {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-sans);
+}
+
+.calling-pager-count {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.calling-pager-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calling-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* the author's display: flex above would otherwise keep a hidden page on screen */
+.calling-page[hidden] {
+  display: none;
+}
+
+.calling-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.calling-tile {
+  --tile-color: var(--accent);
+  flex: 1 1 120px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--tile-color);
+  background: color-mix(in srgb, var(--tile-color) 8%, var(--panel));
+  border: 2px solid color-mix(in srgb, var(--tile-color) 45%, var(--line));
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    box-shadow 0.2s,
+    background 0.2s,
+    border-color 0.2s,
+    filter 0.2s;
+}
+
+/* hover and focus only brighten, in the Calling's own colour; the text below changes on click */
+.calling-tile:hover,
+.calling-tile:focus-visible {
+  background: color-mix(in srgb, var(--tile-color) 22%, var(--panel));
+  border-color: var(--tile-color);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--tile-color) 70%, transparent);
+  filter: brightness(1.25);
+}
+
+.calling-tile[data-calling='spirit'] {
+  --tile-color: var(--spirit-dark);
+}
+
+.calling-tile.picked {
+  border-color: var(--tile-color);
+  font-size: 1.25em;
+  font-weight: 600;
+}
+
+.calling-blurb {
+  max-width: 60ch;
+  font-family: var(--font-serif);
+}
+
+/* glossary terms */
+.term {
+  position: relative;
+  display: inline-block;
+}
+
+.term-btn {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 1px dotted var(--accent);
+  cursor: help;
+}
+
+.term-mark {
+  margin-left: 2px;
+  font-size: 0.7em;
+  vertical-align: super;
+  color: var(--muted);
+}
+
+.term-tip {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: 0;
+  width: min(280px, 70vw);
+  margin-top: 4px;
+  padding: 8px 10px;
+  font-family: var(--font-serif);
+  font-size: 0.9em;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.term:hover .term-tip,
+.term:focus-within .term-tip {
+  display: block;
+}
+
+/* element pickers: one icon button per element, framed in the element's colour when chosen */
+.el-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.el-choice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.el-choice-btn small {
+  color: var(--muted);
+}
+
+.el-choice-btn:hover:not(:disabled),
+.el-choice-btn:focus-visible {
+  border-color: var(--el, var(--accent));
+}
+
+.el-choice-btn[aria-checked='true'] {
+  border-color: var(--el, var(--accent));
+  box-shadow: 0 0 0.5rem -0.1rem var(--el, var(--accent));
+}
+
+.el-choice-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Calling background art (ticket 20): fills the body frame (step bar above, issue list or footer below) */
+.body-frame > .calling-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* the centre of the 600x300 art, the pivot of the Weaver lens animations */
+.calling-art {
+  --ca-pivot: 300px 150px;
+}
+
+/* the stage holds the blurb, which fades out towards the art so the text stays readable */
+.calling-stage {
+  min-height: 300px;
+}
+
+.calling-stage .calling-blurb {
+  position: relative;
+  max-width: 46ch;
+  margin: 0;
+  padding: 14px 16px;
+  background: linear-gradient(90deg, rgb(8 8 20 / 0.82) 70%, rgb(8 8 20 / 0));
+  text-shadow: 0 1px 3px #000;
+}
+
+.ca-rays,
+.ca-ring,
+.ca-flame,
+.ca-node,
+.ca-drift,
+.ca-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ca-rays {
+  animation: ca-spin 120s linear infinite;
+}
+.ca-ring {
+  animation: ca-pulse 7s ease-in-out infinite;
+}
+.ca-ring-b {
+  animation-delay: -3.5s;
+}
+.ca-flame {
+  animation: ca-flicker 3s ease-in-out infinite;
+}
+.ca-node {
+  animation: ca-twinkle 4s ease-in-out infinite;
+}
+
+/* Spirit: light and dark motes drift slowly and breathe; two halos pulse out of step. Calm, no flashing. */
+.ca-drift {
+  animation:
+    ca-drift 18s ease-in-out infinite alternate,
+    ca-breathe 6s ease-in-out infinite;
+}
+.ca-drift-dark {
+  animation-direction: alternate-reverse, normal;
+}
+.ca-halo {
+  opacity: 0.35;
+  animation: ca-halo 9s ease-in-out infinite;
+}
+.ca-halo-b {
+  animation-delay: -4.5s;
+}
+@keyframes ca-drift {
+  to {
+    transform: translate(26px, -34px);
+  }
+}
+@keyframes ca-breathe {
+  50% {
+    opacity: 0.4;
+  }
+}
+@keyframes ca-halo {
+  50% {
+    opacity: 0.08;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes ca-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ca-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes ca-flicker {
+  50% {
+    transform: scaleY(1.15);
+  }
+}
+@keyframes ca-twinkle {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Weaver (ticket 15): vibrant two-element weave */
+.ca-w-ring,
+.ca-w-orbit,
+.ca-w-lens,
+.ca-w-breathe {
+  transform-box: view-box;
+}
+.ca-w-node {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ca-w-ring {
+  animation: ca-spin 24s linear infinite;
+}
+.ca-w-ring-rev {
+  animation-direction: reverse;
+}
+.ca-w-orbit {
+  animation: ca-spin 9s linear infinite;
+}
+.ca-w-orbit-rev {
+  animation-direction: reverse;
+  animation-duration: 13s;
+}
+.ca-w-flow {
+  animation: ca-w-flow 2.4s linear infinite;
+}
+.ca-w-flow-rev {
+  animation-direction: reverse;
+}
+.ca-w-sway {
+  animation: ca-w-sway 6s ease-in-out infinite;
+}
+.ca-w-sway-b {
+  animation-duration: 8s;
+  animation-delay: -3s;
+}
+.ca-w-web {
+  animation: ca-w-web 5s ease-in-out infinite;
+}
+.ca-w-node {
+  animation: ca-w-node 2.8s ease-in-out infinite;
+}
+.ca-w-lens {
+  transform-origin: var(--ca-pivot);
+  animation: ca-w-lens 3.5s ease-in-out infinite;
+}
+.ca-w-breathe {
+  transform-origin: var(--ca-pivot);
+  animation: ca-w-lens 6s ease-in-out infinite;
+}
+
+@keyframes ca-w-flow {
+  to {
+    stroke-dashoffset: -88;
+  }
+}
+@keyframes ca-w-sway {
+  50% {
+    transform: translateY(14px);
+  }
+}
+@keyframes ca-w-web {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes ca-w-node {
+  50% {
+    opacity: 0.3;
+    transform: scale(1.8);
+  }
+}
+@keyframes ca-w-lens {
+  50% {
+    transform: scale(1.12);
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ca-rays,
+  .ca-ring,
+  .ca-flame,
+  .ca-node,
+  .ca-drift,
+  .ca-halo,
+  .ca-w-ring,
+  .ca-w-orbit,
+  .ca-w-flow,
+  .ca-w-sway,
+  .ca-w-web,
+  .ca-w-node,
+  .ca-w-lens,
+  .ca-w-breathe {
+    animation: none;
+  }
+}

@@ -1,0 +1,2304 @@
+[
+  {
+    "id": "paladin-devotion",
+    "class": "Paladin",
+    "subclass": "Oath of Devotion",
+    "source": "PHB",
+    "note": "Dueling longsword and shield. Skipped as worth nothing on the six axes: Holy Nimbus (level 20, out of scored range). Purity of Spirit is a permanent protection from evil and good (disadvantage from six creature types, about a third of enemies).",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "str",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["wis", "cha"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "flat": 2,
+        "atk": 0
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Paladin",
+        "progression": "half",
+        "ability": "cha"
+      },
+      "pools": [
+        {
+          "id": "lay-on-hands",
+          "per": "long",
+          "n": "6",
+          "from": 1
+        },
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1",
+          "from": 3
+        }
+      ]
+    },
+    "spells": {
+      "1": [
+        {
+          "name": "Bless",
+          "from": 2
+        },
+        {
+          "name": "Command",
+          "from": 2
+        },
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        },
+        {
+          "name": "Shield of Faith",
+          "from": 8
+        },
+        {
+          "name": "Protection from Evil and Good",
+          "from": 3
+        },
+        {
+          "name": "Sanctuary",
+          "from": 3
+        }
+      ],
+      "2": [
+        {
+          "name": "Aid",
+          "from": 5
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 5
+        },
+        {
+          "name": "Zone of Truth",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Revivify",
+          "from": 11
+        },
+        {
+          "name": "Beacon of Hope",
+          "from": 9
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Banishment",
+          "from": 15
+        },
+        {
+          "name": "Death Ward",
+          "from": 15
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 13
+        },
+        {
+          "name": "Guardian of Faith",
+          "from": 13
+        }
+      ],
+      "5": [
+        {
+          "name": "Circle of Power",
+          "from": 18
+        },
+        {
+          "name": "Destructive Wave",
+          "from": 18
+        },
+        {
+          "name": "Commune",
+          "from": 17
+        },
+        {
+          "name": "Flame Strike",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Paladin skills",
+        "from": 1,
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Paladin 1: two skills from the class list (tools and armor are not scored)"
+      },
+      {
+        "name": "Divine Sense",
+        "from": 1,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Paladin 1: detect celestials, fiends and undead within 60 ft, 1 + Cha mod uses (detection feature = 1)"
+      },
+      {
+        "name": "Lay on Hands",
+        "from": 1,
+        "lane": "action",
+        "pool": "lay-on-hands",
+        "per": {
+          "support": "5 * level / 6 * 0.8 * 0.75",
+          "survivability": "5 * level / 6 * 0.8 * 0.25"
+        },
+        "source": "Paladin 1: pool of 5 x level hit points; six equal uses over the day; three quarters to allies, a quarter to itself"
+      },
+      {
+        "name": "Divine Smite",
+        "from": 2,
+        "slot": 1,
+        "per": {
+          "damage": "(1 + min(slotLevel, 4)) * 4.5 * (if(attacks >= 2, 1 - (1 - hit) * (1 - hit), hit) + if(attacks >= 2, 1 - (1 - crit) * (1 - crit), crit))"
+        },
+        "source": "Paladin 2: expend a slot after a weapon hit, 2d8 radiant at 1st level + 1d8 per slot level above 1st (max 5d8), dice doubled on a crit; once a round"
+      },
+      {
+        "name": "Aura of Protection",
+        "from": 6,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.25 * castMod * 0.05 * 2"
+        },
+        "source": "Paladin 6: +Cha mod (2 at Cha 14) to saves for self and friends within 10 ft (30 ft at 18); a quarter of damage is saves, each +1 is 5%, doubled for the conditions a save avoids",
+        "cut": "0.25 * castMod * 0.05 * 2"
+      },
+      {
+        "name": "Aura of Courage",
+        "from": 10,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.03"
+        },
+        "source": "Paladin 10: you and friends within 10 ft (30 ft at 18) cannot be frightened; fear is rare, so a small share of enemy damage",
+        "cut": "0.03"
+      },
+      {
+        "name": "Improved Divine Smite",
+        "from": 11,
+        "per": {
+          "damage": "attacks * (hit + crit) * 4.5"
+        },
+        "source": "Paladin 11: every melee weapon hit deals +1d8 radiant (dice doubled on a crit)",
+        "needs": "attack"
+      },
+      {
+        "name": "Sacred Weapon",
+        "from": 3,
+        "lane": "action",
+        "pool": "channel",
+        "rounds": 3,
+        "per": {
+          "damage": "action * castMod * 0.05 / max(hit, 0.05)"
+        },
+        "source": "Devotion 3 (Channel Divinity): +Cha mod to attack rolls with the weapon for 1 minute; each +1 is 5% more hits"
+      },
+      {
+        "name": "Turn the Unholy",
+        "from": 3,
+        "lane": "action",
+        "pool": "channel",
+        "rounds": 3,
+        "per": {
+          "control": "T * enemyDpr * pFail * 0.3 * 0.3"
+        },
+        "source": "Devotion 3 (Channel Divinity): fiends and undead within 30 ft, Wis save, turned 1 minute; about 30% of enemies are those types",
+        "cut": "0.05 * 0.3"
+      },
+      {
+        "name": "Aura of Devotion",
+        "from": 7,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.03"
+        },
+        "source": "Devotion 7: you and friends within 10 ft (30 ft at 18) cannot be charmed",
+        "cut": "0.03"
+      },
+      {
+        "name": "Purity of Spirit",
+        "from": 15,
+        "per": {},
+        "source": "Devotion 15: always under protection from evil and good: disadvantage on attacks from aberrations, celestials, elementals, fey, fiends and undead (about 30% of enemies, disadvantage worth about a quarter of their damage)",
+        "cut": "0.3 * 0.25"
+      }
+    ]
+  },
+  {
+    "id": "paladin-ancients",
+    "class": "Paladin",
+    "subclass": "Oath of the Ancients",
+    "source": "PHB",
+    "note": "Dueling longsword and shield. Skipped as worth nothing: Elder Champion (level 20). Undying Sentinel also ends aging, which is worth nothing here.",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "str",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["wis", "cha"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "flat": 2,
+        "atk": 0
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Paladin",
+        "progression": "half",
+        "ability": "cha"
+      },
+      "pools": [
+        {
+          "id": "lay-on-hands",
+          "per": "long",
+          "n": "6",
+          "from": 1
+        },
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1",
+          "from": 3
+        }
+      ]
+    },
+    "spells": {
+      "1": [
+        {
+          "name": "Bless",
+          "from": 2
+        },
+        {
+          "name": "Command",
+          "from": 2
+        },
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        },
+        {
+          "name": "Shield of Faith",
+          "from": 8
+        },
+        {
+          "name": "Ensnaring Strike",
+          "from": 3
+        },
+        {
+          "name": "Speak with Animals",
+          "from": 3
+        }
+      ],
+      "2": [
+        {
+          "name": "Aid",
+          "from": 5
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 8,
+          "until": 10
+        },
+        {
+          "name": "Moonbeam",
+          "from": 5
+        },
+        {
+          "name": "Misty Step",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Revivify",
+          "from": 11
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 11
+        },
+        {
+          "name": "Plant Growth",
+          "from": 9
+        },
+        {
+          "name": "Protection from Energy",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Banishment",
+          "from": 15
+        },
+        {
+          "name": "Death Ward",
+          "from": 18
+        },
+        {
+          "name": "Ice Storm",
+          "from": 13
+        },
+        {
+          "name": "Stoneskin",
+          "from": 13
+        }
+      ],
+      "5": [
+        {
+          "name": "Circle of Power",
+          "from": 18
+        },
+        {
+          "name": "Commune with Nature",
+          "from": 17
+        },
+        {
+          "name": "Tree Stride",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Paladin skills",
+        "from": 1,
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Paladin 1: two skills from the class list (tools and armor are not scored)"
+      },
+      {
+        "name": "Divine Sense",
+        "from": 1,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Paladin 1: detect celestials, fiends and undead within 60 ft, 1 + Cha mod uses (detection feature = 1)"
+      },
+      {
+        "name": "Lay on Hands",
+        "from": 1,
+        "lane": "action",
+        "pool": "lay-on-hands",
+        "per": {
+          "support": "5 * level / 6 * 0.8 * 0.75",
+          "survivability": "5 * level / 6 * 0.8 * 0.25"
+        },
+        "source": "Paladin 1: pool of 5 x level hit points; six equal uses over the day; three quarters to allies, a quarter to itself"
+      },
+      {
+        "name": "Divine Smite",
+        "from": 2,
+        "slot": 1,
+        "per": {
+          "damage": "(1 + min(slotLevel, 4)) * 4.5 * (if(attacks >= 2, 1 - (1 - hit) * (1 - hit), hit) + if(attacks >= 2, 1 - (1 - crit) * (1 - crit), crit))"
+        },
+        "source": "Paladin 2: expend a slot after a weapon hit, 2d8 radiant at 1st level + 1d8 per slot level above 1st (max 5d8), dice doubled on a crit; once a round"
+      },
+      {
+        "name": "Aura of Protection",
+        "from": 6,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.25 * castMod * 0.05 * 2"
+        },
+        "source": "Paladin 6: +Cha mod (2 at Cha 14) to saves for self and friends within 10 ft (30 ft at 18); a quarter of damage is saves, each +1 is 5%, doubled for the conditions a save avoids",
+        "cut": "0.25 * castMod * 0.05 * 2"
+      },
+      {
+        "name": "Aura of Courage",
+        "from": 10,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.03"
+        },
+        "source": "Paladin 10: you and friends within 10 ft (30 ft at 18) cannot be frightened; fear is rare, so a small share of enemy damage",
+        "cut": "0.03"
+      },
+      {
+        "name": "Improved Divine Smite",
+        "from": 11,
+        "per": {
+          "damage": "attacks * (hit + crit) * 4.5"
+        },
+        "source": "Paladin 11: every melee weapon hit deals +1d8 radiant (dice doubled on a crit)",
+        "needs": "attack"
+      },
+      {
+        "name": "Nature's Wrath",
+        "from": 3,
+        "lane": "action",
+        "pool": "channel",
+        "rounds": 2,
+        "per": {
+          "control": "enemyDpr * pFail * 0.8 * 0.6"
+        },
+        "source": "Ancients 3 (Channel Divinity): one creature within 10 ft, Str or Dex save (its choice, so the better save is used: 0.8 of the fail chance), restrained with repeat saves"
+      },
+      {
+        "name": "Turn the Faithless",
+        "from": 3,
+        "lane": "action",
+        "pool": "channel",
+        "rounds": 3,
+        "per": {
+          "control": "T * enemyDpr * pFail * 0.3 * 0.15"
+        },
+        "source": "Ancients 3 (Channel Divinity): fey and fiends within 30 ft, Wis save, turned; only about 15% of enemies are those types",
+        "cut": "0.05 * 0.15"
+      },
+      {
+        "name": "Aura of Warding",
+        "from": 7,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.2 * 0.5"
+        },
+        "source": "Ancients 7: you and friends within 10 ft (30 ft at 18) have resistance to spell damage; spell damage is part of the 25% that comes from saving-throw effects (saveShare), so it is about 20% of enemy damage (was 30%, above the whole save share); resistance halves it",
+        "cut": "0.2 * 0.5"
+      },
+      {
+        "name": "Undying Sentinel",
+        "from": 15,
+        "per": {
+          "survivability": "hp * 0.3 / dayRounds"
+        },
+        "source": "Ancients 15: once per long rest drop to 1 hit point instead of 0; worth about a third of the hit point pool spread over the day"
+      }
+    ]
+  },
+  {
+    "id": "paladin-vengeance",
+    "class": "Paladin",
+    "subclass": "Oath of Vengeance",
+    "source": "PHB",
+    "note": "Dueling longsword and shield; Vow of Enmity is the Channel Divinity used every fight. Skipped as worth nothing: Avenging Angel (level 20).",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "str",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["wis", "cha"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "flat": 2,
+        "atk": 0
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Paladin",
+        "progression": "half",
+        "ability": "cha"
+      },
+      "pools": [
+        {
+          "id": "lay-on-hands",
+          "per": "long",
+          "n": "6",
+          "from": 1
+        },
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1",
+          "from": 3
+        }
+      ]
+    },
+    "spells": {
+      "1": [
+        {
+          "name": "Bless",
+          "from": 2
+        },
+        {
+          "name": "Command",
+          "from": 2
+        },
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        },
+        {
+          "name": "Shield of Faith",
+          "from": 8
+        },
+        {
+          "name": "Bane",
+          "from": 3
+        },
+        {
+          "name": "Hunter's Mark",
+          "from": 3
+        }
+      ],
+      "2": [
+        {
+          "name": "Aid",
+          "from": 5
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 8,
+          "until": 10
+        },
+        {
+          "name": "Hold Person",
+          "from": 5
+        },
+        {
+          "name": "Misty Step",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Revivify",
+          "from": 11
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 11
+        },
+        {
+          "name": "Haste",
+          "from": 9
+        },
+        {
+          "name": "Protection from Energy",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Death Ward",
+          "from": 15
+        },
+        {
+          "name": "Banishment",
+          "from": 13
+        },
+        {
+          "name": "Dimension Door",
+          "from": 13
+        }
+      ],
+      "5": [
+        {
+          "name": "Circle of Power",
+          "from": 18
+        },
+        {
+          "name": "Destructive Wave",
+          "from": 18
+        },
+        {
+          "name": "Hold Monster",
+          "from": 17
+        },
+        {
+          "name": "Scrying",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Paladin skills",
+        "from": 1,
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Paladin 1: two skills from the class list (tools and armor are not scored)"
+      },
+      {
+        "name": "Divine Sense",
+        "from": 1,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Paladin 1: detect celestials, fiends and undead within 60 ft, 1 + Cha mod uses (detection feature = 1)"
+      },
+      {
+        "name": "Lay on Hands",
+        "from": 1,
+        "lane": "action",
+        "pool": "lay-on-hands",
+        "per": {
+          "support": "5 * level / 6 * 0.8 * 0.75",
+          "survivability": "5 * level / 6 * 0.8 * 0.25"
+        },
+        "source": "Paladin 1: pool of 5 x level hit points; six equal uses over the day; three quarters to allies, a quarter to itself"
+      },
+      {
+        "name": "Divine Smite",
+        "from": 2,
+        "slot": 1,
+        "per": {
+          "damage": "(1 + min(slotLevel, 4)) * 4.5 * (if(attacks >= 2, 1 - (1 - hit) * (1 - hit), hit) + if(attacks >= 2, 1 - (1 - crit) * (1 - crit), crit))"
+        },
+        "source": "Paladin 2: expend a slot after a weapon hit, 2d8 radiant at 1st level + 1d8 per slot level above 1st (max 5d8), dice doubled on a crit; once a round"
+      },
+      {
+        "name": "Aura of Protection",
+        "from": 6,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.25 * castMod * 0.05 * 2"
+        },
+        "source": "Paladin 6: +Cha mod (2 at Cha 14) to saves for self and friends within 10 ft (30 ft at 18); a quarter of damage is saves, each +1 is 5%, doubled for the conditions a save avoids",
+        "cut": "0.25 * castMod * 0.05 * 2"
+      },
+      {
+        "name": "Aura of Courage",
+        "from": 10,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.03"
+        },
+        "source": "Paladin 10: you and friends within 10 ft (30 ft at 18) cannot be frightened; fear is rare, so a small share of enemy damage",
+        "cut": "0.03"
+      },
+      {
+        "name": "Improved Divine Smite",
+        "from": 11,
+        "per": {
+          "damage": "attacks * (hit + crit) * 4.5"
+        },
+        "source": "Paladin 11: every melee weapon hit deals +1d8 radiant (dice doubled on a crit)",
+        "needs": "attack"
+      },
+      {
+        "name": "Abjure Enemy",
+        "from": 3,
+        "lane": "action",
+        "pool": "channel",
+        "rounds": 2,
+        "per": {
+          "control": "enemyDpr * pFail * 0.5"
+        },
+        "source": "Vengeance 3 (Channel Divinity): one creature within 60 ft, Wis save (disadvantage for fiends and undead), frightened with speed 0 for 1 minute or until damaged; half a round of its damage denied while it is held"
+      },
+      {
+        "name": "Vow of Enmity",
+        "from": 3,
+        "lane": "bonus",
+        "pool": "channel",
+        "rounds": 3,
+        "per": {
+          "damage": "attacks * (strikeAdv - strike)"
+        },
+        "source": "Vengeance 3 (Channel Divinity, bonus action): advantage on attack rolls against one creature for 1 minute"
+      },
+      {
+        "name": "Relentless Avenger",
+        "from": 7,
+        "per": {
+          "mobility": "speed / 2 / 10 * 0.5"
+        },
+        "source": "Vengeance 7: after an opportunity attack hit, move up to half speed without provoking; one use a fight at best (half)"
+      },
+      {
+        "name": "Soul of Vengeance",
+        "from": 15,
+        "lane": "reaction",
+        "rounds": 1,
+        "per": {
+          "damage": "strikeAdv * 0.5"
+        },
+        "source": "Vengeance 15: reaction melee attack when the creature under your Vow of Enmity attacks (advantage from the Vow); about half the rounds it is in reach"
+      }
+    ]
+  },
+  {
+    "id": "paladin-oathbreaker",
+    "class": "Paladin",
+    "subclass": "Oathbreaker",
+    "source": "DMG",
+    "note": "Dueling longsword and shield, Dreadful Aspect as the Channel Divinity. Skipped as worth nothing: Control Undead (target CR must be below the paladin level and undead are rare minions), Dread Lord (level 20).",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "str",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["wis", "cha"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "flat": 2,
+        "atk": 0
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Paladin",
+        "progression": "half",
+        "ability": "cha"
+      },
+      "pools": [
+        {
+          "id": "lay-on-hands",
+          "per": "long",
+          "n": "6",
+          "from": 1
+        },
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1",
+          "from": 3
+        }
+      ]
+    },
+    "spells": {
+      "1": [
+        {
+          "name": "Bless",
+          "from": 2
+        },
+        {
+          "name": "Command",
+          "from": 2
+        },
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        },
+        {
+          "name": "Shield of Faith",
+          "from": 8
+        },
+        {
+          "name": "Hellish Rebuke",
+          "from": 3
+        },
+        {
+          "name": "Inflict Wounds",
+          "from": 3
+        }
+      ],
+      "2": [
+        {
+          "name": "Aid",
+          "from": 5
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 8,
+          "until": 10
+        },
+        {
+          "name": "Crown of Madness",
+          "from": 5
+        },
+        {
+          "name": "Darkness",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Revivify",
+          "from": 11
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 11
+        },
+        {
+          "name": "Animate Dead",
+          "from": 9
+        },
+        {
+          "name": "Bestow Curse",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Banishment",
+          "from": 15
+        },
+        {
+          "name": "Death Ward",
+          "from": 18
+        },
+        {
+          "name": "Blight",
+          "from": 13
+        },
+        {
+          "name": "Confusion",
+          "from": 13
+        }
+      ],
+      "5": [
+        {
+          "name": "Circle of Power",
+          "from": 18
+        },
+        {
+          "name": "Contagion",
+          "from": 17
+        },
+        {
+          "name": "Dominate Person",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Paladin skills",
+        "from": 1,
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Paladin 1: two skills from the class list (tools and armor are not scored)"
+      },
+      {
+        "name": "Divine Sense",
+        "from": 1,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Paladin 1: detect celestials, fiends and undead within 60 ft, 1 + Cha mod uses (detection feature = 1)"
+      },
+      {
+        "name": "Lay on Hands",
+        "from": 1,
+        "lane": "action",
+        "pool": "lay-on-hands",
+        "per": {
+          "support": "5 * level / 6 * 0.8 * 0.75",
+          "survivability": "5 * level / 6 * 0.8 * 0.25"
+        },
+        "source": "Paladin 1: pool of 5 x level hit points; six equal uses over the day; three quarters to allies, a quarter to itself"
+      },
+      {
+        "name": "Divine Smite",
+        "from": 2,
+        "slot": 1,
+        "per": {
+          "damage": "(1 + min(slotLevel, 4)) * 4.5 * (if(attacks >= 2, 1 - (1 - hit) * (1 - hit), hit) + if(attacks >= 2, 1 - (1 - crit) * (1 - crit), crit))"
+        },
+        "source": "Paladin 2: expend a slot after a weapon hit, 2d8 radiant at 1st level + 1d8 per slot level above 1st (max 5d8), dice doubled on a crit; once a round"
+      },
+      {
+        "name": "Aura of Protection",
+        "from": 6,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.25 * castMod * 0.05 * 2"
+        },
+        "source": "Paladin 6: +Cha mod (2 at Cha 14) to saves for self and friends within 10 ft (30 ft at 18); a quarter of damage is saves, each +1 is 5%, doubled for the conditions a save avoids",
+        "cut": "0.25 * castMod * 0.05 * 2"
+      },
+      {
+        "name": "Aura of Courage",
+        "from": 10,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.03"
+        },
+        "source": "Paladin 10: you and friends within 10 ft (30 ft at 18) cannot be frightened; fear is rare, so a small share of enemy damage",
+        "cut": "0.03"
+      },
+      {
+        "name": "Improved Divine Smite",
+        "from": 11,
+        "per": {
+          "damage": "attacks * (hit + crit) * 4.5"
+        },
+        "source": "Paladin 11: every melee weapon hit deals +1d8 radiant (dice doubled on a crit)",
+        "needs": "attack"
+      },
+      {
+        "name": "Dreadful Aspect",
+        "from": 3,
+        "lane": "action",
+        "pool": "channel",
+        "rounds": 3,
+        "per": {
+          "control": "enemyTotal * pFail * 0.4"
+        },
+        "source": "Oathbreaker 3 (Channel Divinity): all creatures of your choice within 30 ft, Wis save, frightened for 1 minute (disadvantage on attacks while it sees you); 0.4 of their damage denied"
+      },
+      {
+        "name": "Aura of Hate",
+        "from": 7,
+        "per": {
+          "damage": "attacks * hit * max(castMod, 1)"
+        },
+        "source": "Oathbreaker 7: melee weapon damage + Cha mod (min 1) for you (and fiends and undead within 10 ft, ignored); 30 ft at 18"
+      },
+      {
+        "name": "Supernatural Resistance",
+        "from": 15,
+        "per": {},
+        "source": "Oathbreaker 15: resistance to bludgeoning, piercing and slashing from nonmagical weapons; rubric: weapon damage is a third of incoming, 0.75 because some enemy attacks are magical",
+        "cut": "1 / 3 * 0.75"
+      }
+    ]
+  },
+  {
+    "id": "paladin-crown",
+    "class": "Paladin",
+    "subclass": "Oath of the Crown",
+    "source": "SCAG",
+    "note": "Dueling longsword and shield, the Crown as a protector: Turn the Tide healing and Divine Allegiance. Skipped as worth nothing: Exalted Champion (level 20).",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "str",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["wis", "cha"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "flat": 2,
+        "atk": 0
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Paladin",
+        "progression": "half",
+        "ability": "cha"
+      },
+      "pools": [
+        {
+          "id": "lay-on-hands",
+          "per": "long",
+          "n": "6",
+          "from": 1
+        },
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1",
+          "from": 3
+        }
+      ]
+    },
+    "spells": {
+      "1": [
+        {
+          "name": "Bless",
+          "from": 2
+        },
+        {
+          "name": "Command",
+          "from": 2,
+          "until": 4
+        },
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        },
+        {
+          "name": "Shield of Faith",
+          "from": 5
+        },
+        {
+          "name": "Compelled Duel",
+          "from": 3
+        }
+      ],
+      "2": [
+        {
+          "name": "Aid",
+          "from": 5
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 8
+        },
+        {
+          "name": "Warding Bond",
+          "from": 5
+        },
+        {
+          "name": "Zone of Truth",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Revivify",
+          "from": 11
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 11
+        },
+        {
+          "name": "Aura of Vitality",
+          "from": 9
+        },
+        {
+          "name": "Spirit Guardians",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Death Ward",
+          "from": 15
+        },
+        {
+          "name": "Banishment",
+          "from": 13
+        },
+        {
+          "name": "Guardian of Faith",
+          "from": 13
+        }
+      ],
+      "5": [
+        {
+          "name": "Destructive Wave",
+          "from": 18
+        },
+        {
+          "name": "Circle of Power",
+          "from": 17
+        },
+        {
+          "name": "Geas",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Paladin skills",
+        "from": 1,
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Paladin 1: two skills from the class list (tools and armor are not scored)"
+      },
+      {
+        "name": "Divine Sense",
+        "from": 1,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Paladin 1: detect celestials, fiends and undead within 60 ft, 1 + Cha mod uses (detection feature = 1)"
+      },
+      {
+        "name": "Lay on Hands",
+        "from": 1,
+        "lane": "action",
+        "pool": "lay-on-hands",
+        "per": {
+          "support": "5 * level / 6 * 0.8 * 0.75",
+          "survivability": "5 * level / 6 * 0.8 * 0.25"
+        },
+        "source": "Paladin 1: pool of 5 x level hit points; six equal uses over the day; three quarters to allies, a quarter to itself"
+      },
+      {
+        "name": "Divine Smite",
+        "from": 2,
+        "slot": 1,
+        "per": {
+          "damage": "(1 + min(slotLevel, 4)) * 4.5 * (if(attacks >= 2, 1 - (1 - hit) * (1 - hit), hit) + if(attacks >= 2, 1 - (1 - crit) * (1 - crit), crit))"
+        },
+        "source": "Paladin 2: expend a slot after a weapon hit, 2d8 radiant at 1st level + 1d8 per slot level above 1st (max 5d8), dice doubled on a crit; once a round"
+      },
+      {
+        "name": "Aura of Protection",
+        "from": 6,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.25 * castMod * 0.05 * 2"
+        },
+        "source": "Paladin 6: +Cha mod (2 at Cha 14) to saves for self and friends within 10 ft (30 ft at 18); a quarter of damage is saves, each +1 is 5%, doubled for the conditions a save avoids",
+        "cut": "0.25 * castMod * 0.05 * 2"
+      },
+      {
+        "name": "Aura of Courage",
+        "from": 10,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.03"
+        },
+        "source": "Paladin 10: you and friends within 10 ft (30 ft at 18) cannot be frightened; fear is rare, so a small share of enemy damage",
+        "cut": "0.03"
+      },
+      {
+        "name": "Improved Divine Smite",
+        "from": 11,
+        "per": {
+          "damage": "attacks * (hit + crit) * 4.5"
+        },
+        "source": "Paladin 11: every melee weapon hit deals +1d8 radiant (dice doubled on a crit)",
+        "needs": "attack"
+      },
+      {
+        "name": "Champion Challenge",
+        "from": 3,
+        "lane": "bonus",
+        "pool": "channel",
+        "rounds": 3,
+        "per": {
+          "control": "enemyTotal * pFail * 0.1"
+        },
+        "source": "Crown 3 (Channel Divinity, bonus action): creatures within 30 ft, Wis save, cannot willingly move more than 30 ft away; keeps enemies engaged, a tenth of their damage denied"
+      },
+      {
+        "name": "Turn the Tide",
+        "from": 3,
+        "lane": "bonus",
+        "pool": "channel",
+        "per": {
+          "support": "(3.5 + castMod) * 0.8 * allies * 0.5 * 0.75",
+          "survivability": "(3.5 + castMod) * 0.8 * 0.5"
+        },
+        "source": "Crown 3 (Channel Divinity, bonus action): creatures within 30 ft with half hit points or fewer regain 1d6 + Cha mod; half of the creatures qualify"
+      },
+      {
+        "name": "Divine Allegiance",
+        "from": 7,
+        "lane": "reaction",
+        "per": {
+          "support": "enemyDpr / enemyAttacks * 0.2"
+        },
+        "source": "Crown 7: reaction, take the damage of a creature within 5 ft instead; the paladin has the largest pool and healing, so net value is 0.2 of one enemy attack (half the rounds an adjacent ally is hit, 0.65 hit chance, the rest because the paladin pays)"
+      },
+      {
+        "name": "Unyielding Spirit",
+        "from": 15,
+        "per": {},
+        "source": "Crown 15: advantage on saving throws against paralyzed and stunned (rare but deadly)",
+        "cut": "0.05"
+      }
+    ]
+  },
+  {
+    "id": "paladin-conquest",
+    "class": "Paladin",
+    "subclass": "Oath of Conquest",
+    "source": "XGE",
+    "note": "Dueling longsword and shield, fear-control paladin. Skipped as worth nothing: Invincible Conqueror (level 20).",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "str",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["wis", "cha"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "flat": 2,
+        "atk": 0
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Paladin",
+        "progression": "half",
+        "ability": "cha"
+      },
+      "pools": [
+        {
+          "id": "lay-on-hands",
+          "per": "long",
+          "n": "6",
+          "from": 1
+        },
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1",
+          "from": 3
+        }
+      ]
+    },
+    "spells": {
+      "1": [
+        {
+          "name": "Bless",
+          "from": 2
+        },
+        {
+          "name": "Command",
+          "from": 2,
+          "until": 4
+        },
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        },
+        {
+          "name": "Shield of Faith",
+          "from": 5
+        },
+        {
+          "name": "Armor of Agathys",
+          "from": 3
+        }
+      ],
+      "2": [
+        {
+          "name": "Aid",
+          "from": 5
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 8
+        },
+        {
+          "name": "Hold Person",
+          "from": 5
+        },
+        {
+          "name": "Spiritual Weapon",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Revivify",
+          "from": 11
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 11
+        },
+        {
+          "name": "Bestow Curse",
+          "from": 9
+        },
+        {
+          "name": "Fear",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Banishment",
+          "from": 15
+        },
+        {
+          "name": "Death Ward",
+          "from": 15
+        },
+        {
+          "name": "Dominate Beast",
+          "from": 13
+        },
+        {
+          "name": "Stoneskin",
+          "from": 13
+        }
+      ],
+      "5": [
+        {
+          "name": "Circle of Power",
+          "from": 18
+        },
+        {
+          "name": "Destructive Wave",
+          "from": 18
+        },
+        {
+          "name": "Cloudkill",
+          "from": 17
+        },
+        {
+          "name": "Dominate Person",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Paladin skills",
+        "from": 1,
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Paladin 1: two skills from the class list (tools and armor are not scored)"
+      },
+      {
+        "name": "Divine Sense",
+        "from": 1,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Paladin 1: detect celestials, fiends and undead within 60 ft, 1 + Cha mod uses (detection feature = 1)"
+      },
+      {
+        "name": "Lay on Hands",
+        "from": 1,
+        "lane": "action",
+        "pool": "lay-on-hands",
+        "per": {
+          "support": "5 * level / 6 * 0.8 * 0.75",
+          "survivability": "5 * level / 6 * 0.8 * 0.25"
+        },
+        "source": "Paladin 1: pool of 5 x level hit points; six equal uses over the day; three quarters to allies, a quarter to itself"
+      },
+      {
+        "name": "Divine Smite",
+        "from": 2,
+        "slot": 1,
+        "per": {
+          "damage": "(1 + min(slotLevel, 4)) * 4.5 * (if(attacks >= 2, 1 - (1 - hit) * (1 - hit), hit) + if(attacks >= 2, 1 - (1 - crit) * (1 - crit), crit))"
+        },
+        "source": "Paladin 2: expend a slot after a weapon hit, 2d8 radiant at 1st level + 1d8 per slot level above 1st (max 5d8), dice doubled on a crit; once a round"
+      },
+      {
+        "name": "Aura of Protection",
+        "from": 6,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.25 * castMod * 0.05 * 2"
+        },
+        "source": "Paladin 6: +Cha mod (2 at Cha 14) to saves for self and friends within 10 ft (30 ft at 18); a quarter of damage is saves, each +1 is 5%, doubled for the conditions a save avoids",
+        "cut": "0.25 * castMod * 0.05 * 2"
+      },
+      {
+        "name": "Aura of Courage",
+        "from": 10,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.03"
+        },
+        "source": "Paladin 10: you and friends within 10 ft (30 ft at 18) cannot be frightened; fear is rare, so a small share of enemy damage",
+        "cut": "0.03"
+      },
+      {
+        "name": "Improved Divine Smite",
+        "from": 11,
+        "per": {
+          "damage": "attacks * (hit + crit) * 4.5"
+        },
+        "source": "Paladin 11: every melee weapon hit deals +1d8 radiant (dice doubled on a crit)",
+        "needs": "attack"
+      },
+      {
+        "name": "Conquering Presence",
+        "from": 3,
+        "lane": "action",
+        "pool": "channel",
+        "rounds": 3,
+        "per": {
+          "control": "enemyTotal * pFail * 0.4"
+        },
+        "source": "Conquest 3 (Channel Divinity): creatures of your choice within 30 ft, Wis save, frightened for 1 minute (repeat saves): 0.4 of their damage denied"
+      },
+      {
+        "name": "Guided Strike",
+        "from": 3,
+        "pool": "channel",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "strike * (1 - hit) / max(hit, 0.05)"
+        },
+        "source": "Conquest 3 (Channel Divinity): +10 to one attack roll after seeing it, turning a miss into a hit; one use a fight"
+      },
+      {
+        "name": "Aura of Conquest",
+        "from": 7,
+        "per": {
+          "damage": "floor(level / 2) * 0.4",
+          "control": "enemyDpr * 0.15"
+        },
+        "source": "Conquest 7: frightened creatures within 10 ft (30 ft at 18) have speed 0 and take psychic damage equal to half the paladin level each turn; applies when Conquering Presence or Fear is active, about 40% of the rounds"
+      },
+      {
+        "name": "Scornful Rebuke",
+        "from": 15,
+        "per": {
+          "damage": "max(castMod, 1) * hitsTaken"
+        },
+        "source": "Conquest 15: a creature that hits you takes psychic damage equal to your Cha mod (min 1)"
+      }
+    ]
+  },
+  {
+    "id": "paladin-redemption",
+    "class": "Paladin",
+    "subclass": "Oath of Redemption",
+    "source": "XGE",
+    "note": "Dueling longsword and shield, the healer-protector paladin. Skipped as worth nothing: Emissary of Redemption (level 20).",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "str",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["wis", "cha"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "flat": 2,
+        "atk": 0
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Paladin",
+        "progression": "half",
+        "ability": "cha"
+      },
+      "pools": [
+        {
+          "id": "lay-on-hands",
+          "per": "long",
+          "n": "6",
+          "from": 1
+        },
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1",
+          "from": 3
+        }
+      ]
+    },
+    "spells": {
+      "1": [
+        {
+          "name": "Bless",
+          "from": 2
+        },
+        {
+          "name": "Command",
+          "from": 2
+        },
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        },
+        {
+          "name": "Shield of Faith",
+          "from": 8
+        },
+        {
+          "name": "Sanctuary",
+          "from": 3
+        },
+        {
+          "name": "Sleep",
+          "from": 3
+        }
+      ],
+      "2": [
+        {
+          "name": "Aid",
+          "from": 5
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 8,
+          "until": 10
+        },
+        {
+          "name": "Calm Emotions",
+          "from": 5
+        },
+        {
+          "name": "Hold Person",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Revivify",
+          "from": 11
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 11
+        },
+        {
+          "name": "Counterspell",
+          "from": 9
+        },
+        {
+          "name": "Hypnotic Pattern",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Banishment",
+          "from": 15
+        },
+        {
+          "name": "Death Ward",
+          "from": 18
+        },
+        {
+          "name": "Otiluke's Resilient Sphere",
+          "from": 13
+        },
+        {
+          "name": "Stoneskin",
+          "from": 13
+        }
+      ],
+      "5": [
+        {
+          "name": "Circle of Power",
+          "from": 18
+        },
+        {
+          "name": "Hold Monster",
+          "from": 17
+        },
+        {
+          "name": "Wall of Force",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Paladin skills",
+        "from": 1,
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Paladin 1: two skills from the class list (tools and armor are not scored)"
+      },
+      {
+        "name": "Divine Sense",
+        "from": 1,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Paladin 1: detect celestials, fiends and undead within 60 ft, 1 + Cha mod uses (detection feature = 1)"
+      },
+      {
+        "name": "Lay on Hands",
+        "from": 1,
+        "lane": "action",
+        "pool": "lay-on-hands",
+        "per": {
+          "support": "5 * level / 6 * 0.8 * 0.75",
+          "survivability": "5 * level / 6 * 0.8 * 0.25"
+        },
+        "source": "Paladin 1: pool of 5 x level hit points; six equal uses over the day; three quarters to allies, a quarter to itself"
+      },
+      {
+        "name": "Divine Smite",
+        "from": 2,
+        "slot": 1,
+        "per": {
+          "damage": "(1 + min(slotLevel, 4)) * 4.5 * (if(attacks >= 2, 1 - (1 - hit) * (1 - hit), hit) + if(attacks >= 2, 1 - (1 - crit) * (1 - crit), crit))"
+        },
+        "source": "Paladin 2: expend a slot after a weapon hit, 2d8 radiant at 1st level + 1d8 per slot level above 1st (max 5d8), dice doubled on a crit; once a round"
+      },
+      {
+        "name": "Aura of Protection",
+        "from": 6,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.25 * castMod * 0.05 * 2"
+        },
+        "source": "Paladin 6: +Cha mod (2 at Cha 14) to saves for self and friends within 10 ft (30 ft at 18); a quarter of damage is saves, each +1 is 5%, doubled for the conditions a save avoids",
+        "cut": "0.25 * castMod * 0.05 * 2"
+      },
+      {
+        "name": "Aura of Courage",
+        "from": 10,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.03"
+        },
+        "source": "Paladin 10: you and friends within 10 ft (30 ft at 18) cannot be frightened; fear is rare, so a small share of enemy damage",
+        "cut": "0.03"
+      },
+      {
+        "name": "Improved Divine Smite",
+        "from": 11,
+        "per": {
+          "damage": "attacks * (hit + crit) * 4.5"
+        },
+        "source": "Paladin 11: every melee weapon hit deals +1d8 radiant (dice doubled on a crit)",
+        "needs": "attack"
+      },
+      {
+        "name": "Emissary of Peace",
+        "from": 3,
+        "per": {
+          "utility": "social"
+        },
+        "source": "Redemption 3 (Channel Divinity): +5 to Persuasion checks for 10 minutes (social feature = 1)"
+      },
+      {
+        "name": "Rebuke the Violent",
+        "from": 3,
+        "lane": "reaction",
+        "pool": "channel",
+        "per": {
+          "damage": "enemyDpr / enemyAttacks * (0.5 + 0.5 * pFail) * 0.5"
+        },
+        "source": "Redemption 3 (Channel Divinity, reaction): an attacker within 30 ft that damaged another creature takes the same radiant damage (half on a save); half the attacks are aimed at allies"
+      },
+      {
+        "name": "Aura of the Guardian",
+        "from": 7,
+        "lane": "reaction",
+        "per": {
+          "support": "enemyDpr / enemyAttacks * 0.2"
+        },
+        "source": "Redemption 7: reaction, take the damage of a creature within 10 ft (30 ft at 18) instead; net 0.2 of one enemy attack, as Divine Allegiance"
+      },
+      {
+        "name": "Protective Spirit",
+        "from": 15,
+        "per": {
+          "survivability": "(3.5 + level / 2) * 0.8 * 0.5"
+        },
+        "source": "Redemption 15: regain 1d6 + half the paladin level at the end of your turn when below half hit points; about half the rounds"
+      }
+    ]
+  },
+  {
+    "id": "paladin-glory",
+    "class": "Paladin",
+    "subclass": "Oath of Glory",
+    "source": "TCE",
+    "note": "Dueling longsword and shield, the athletic leader. Skipped as worth nothing: Living Legend (level 20).",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "str",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["wis", "cha"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "flat": 2,
+        "atk": 0
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Paladin",
+        "progression": "half",
+        "ability": "cha"
+      },
+      "pools": [
+        {
+          "id": "lay-on-hands",
+          "per": "long",
+          "n": "6",
+          "from": 1
+        },
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1",
+          "from": 3
+        }
+      ]
+    },
+    "spells": {
+      "1": [
+        {
+          "name": "Bless",
+          "from": 2
+        },
+        {
+          "name": "Command",
+          "from": 2
+        },
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        },
+        {
+          "name": "Shield of Faith",
+          "from": 8
+        },
+        {
+          "name": "Guiding Bolt",
+          "from": 3
+        },
+        {
+          "name": "Heroism",
+          "from": 3
+        }
+      ],
+      "2": [
+        {
+          "name": "Aid",
+          "from": 5
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 8,
+          "until": 10
+        },
+        {
+          "name": "Enhance Ability",
+          "from": 5
+        },
+        {
+          "name": "Magic Weapon",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Revivify",
+          "from": 11
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 11
+        },
+        {
+          "name": "Haste",
+          "from": 9
+        },
+        {
+          "name": "Protection from Energy",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Banishment",
+          "from": 15
+        },
+        {
+          "name": "Death Ward",
+          "from": 18
+        },
+        {
+          "name": "Compulsion",
+          "from": 13
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 13
+        }
+      ],
+      "5": [
+        {
+          "name": "Circle of Power",
+          "from": 18
+        },
+        {
+          "name": "Commune",
+          "from": 17
+        },
+        {
+          "name": "Flame Strike",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Paladin skills",
+        "from": 1,
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Paladin 1: two skills from the class list (tools and armor are not scored)"
+      },
+      {
+        "name": "Divine Sense",
+        "from": 1,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Paladin 1: detect celestials, fiends and undead within 60 ft, 1 + Cha mod uses (detection feature = 1)"
+      },
+      {
+        "name": "Lay on Hands",
+        "from": 1,
+        "lane": "action",
+        "pool": "lay-on-hands",
+        "per": {
+          "support": "5 * level / 6 * 0.8 * 0.75",
+          "survivability": "5 * level / 6 * 0.8 * 0.25"
+        },
+        "source": "Paladin 1: pool of 5 x level hit points; six equal uses over the day; three quarters to allies, a quarter to itself"
+      },
+      {
+        "name": "Divine Smite",
+        "from": 2,
+        "slot": 1,
+        "per": {
+          "damage": "(1 + min(slotLevel, 4)) * 4.5 * (if(attacks >= 2, 1 - (1 - hit) * (1 - hit), hit) + if(attacks >= 2, 1 - (1 - crit) * (1 - crit), crit))"
+        },
+        "source": "Paladin 2: expend a slot after a weapon hit, 2d8 radiant at 1st level + 1d8 per slot level above 1st (max 5d8), dice doubled on a crit; once a round"
+      },
+      {
+        "name": "Aura of Protection",
+        "from": 6,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.25 * castMod * 0.05 * 2"
+        },
+        "source": "Paladin 6: +Cha mod (2 at Cha 14) to saves for self and friends within 10 ft (30 ft at 18); a quarter of damage is saves, each +1 is 5%, doubled for the conditions a save avoids",
+        "cut": "0.25 * castMod * 0.05 * 2"
+      },
+      {
+        "name": "Aura of Courage",
+        "from": 10,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.03"
+        },
+        "source": "Paladin 10: you and friends within 10 ft (30 ft at 18) cannot be frightened; fear is rare, so a small share of enemy damage",
+        "cut": "0.03"
+      },
+      {
+        "name": "Improved Divine Smite",
+        "from": 11,
+        "per": {
+          "damage": "attacks * (hit + crit) * 4.5"
+        },
+        "source": "Paladin 11: every melee weapon hit deals +1d8 radiant (dice doubled on a crit)",
+        "needs": "attack"
+      },
+      {
+        "name": "Peerless Athlete",
+        "from": 3,
+        "per": {
+          "mobility": "0.5",
+          "utility": "0.5"
+        },
+        "source": "Glory 3 (Channel Divinity, bonus action): 10 minutes of advantage on Athletics and Acrobatics, double lifting, +10 ft jumps (half a point of mobility and of utility)"
+      },
+      {
+        "name": "Inspiring Smite",
+        "from": 3,
+        "lane": "bonus",
+        "pool": "channel",
+        "per": {
+          "support": "(9 + level) * 0.8 * 0.75",
+          "survivability": "(9 + level) * 0.8 * 0.25"
+        },
+        "source": "Glory 3 (Channel Divinity, bonus action after a Divine Smite): 2d8 + paladin level temporary hit points divided among creatures within 30 ft; three quarters to allies"
+      },
+      {
+        "name": "Aura of Alacrity",
+        "from": 7,
+        "per": {
+          "mobility": "1 + 0.5 * if(level >= 18, 3, 2)"
+        },
+        "source": "Glory 7: walking speed +10 ft (1 point); allies that start within 5 ft (30 ft at 18) gain +10 ft, counted half for two allies (three at 18)"
+      },
+      {
+        "name": "Glorious Defense",
+        "from": 15,
+        "lane": "reaction",
+        "per": {
+          "survivability": "castMod * 0.05 * enemyDpr / enemyAttacks * 0.5",
+          "damage": "strike * 0.4 * 0.5"
+        },
+        "source": "Glory 15: reaction, +Cha mod to the AC of you or an ally within 10 ft against one hit, and a weapon attack at the attacker if it misses; Cha mod uses a long rest"
+      }
+    ]
+  },
+  {
+    "id": "paladin-watchers",
+    "class": "Paladin",
+    "subclass": "Oath of the Watchers",
+    "source": "TCE",
+    "note": "Dueling longsword and shield, the extraplanar hunter. Skipped as worth nothing: Mortal Bulwark (level 20). Watchers oath spells include rituals (Alarm, Detect Magic) that a paladin must cast with a slot.",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "str",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["wis", "cha"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "flat": 2,
+        "atk": 0
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Paladin",
+        "progression": "half",
+        "ability": "cha"
+      },
+      "pools": [
+        {
+          "id": "lay-on-hands",
+          "per": "long",
+          "n": "6",
+          "from": 1
+        },
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1",
+          "from": 3
+        }
+      ]
+    },
+    "spells": {
+      "1": [
+        {
+          "name": "Bless",
+          "from": 2
+        },
+        {
+          "name": "Command",
+          "from": 2
+        },
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        },
+        {
+          "name": "Shield of Faith",
+          "from": 8
+        },
+        {
+          "name": "Alarm",
+          "from": 3
+        },
+        {
+          "name": "Detect Magic",
+          "from": 3
+        }
+      ],
+      "2": [
+        {
+          "name": "Aid",
+          "from": 5
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 8,
+          "until": 10
+        },
+        {
+          "name": "Moonbeam",
+          "from": 5
+        },
+        {
+          "name": "See Invisibility",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Revivify",
+          "from": 11
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 11
+        },
+        {
+          "name": "Counterspell",
+          "from": 9
+        },
+        {
+          "name": "Nondetection",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Death Ward",
+          "from": 15
+        },
+        {
+          "name": "Aura of Purity",
+          "from": 13
+        },
+        {
+          "name": "Banishment",
+          "from": 13
+        }
+      ],
+      "5": [
+        {
+          "name": "Circle of Power",
+          "from": 18
+        },
+        {
+          "name": "Destructive Wave",
+          "from": 18
+        },
+        {
+          "name": "Hold Monster",
+          "from": 17
+        },
+        {
+          "name": "Scrying",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Paladin skills",
+        "from": 1,
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Paladin 1: two skills from the class list (tools and armor are not scored)"
+      },
+      {
+        "name": "Divine Sense",
+        "from": 1,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Paladin 1: detect celestials, fiends and undead within 60 ft, 1 + Cha mod uses (detection feature = 1)"
+      },
+      {
+        "name": "Lay on Hands",
+        "from": 1,
+        "lane": "action",
+        "pool": "lay-on-hands",
+        "per": {
+          "support": "5 * level / 6 * 0.8 * 0.75",
+          "survivability": "5 * level / 6 * 0.8 * 0.25"
+        },
+        "source": "Paladin 1: pool of 5 x level hit points; six equal uses over the day; three quarters to allies, a quarter to itself"
+      },
+      {
+        "name": "Divine Smite",
+        "from": 2,
+        "slot": 1,
+        "per": {
+          "damage": "(1 + min(slotLevel, 4)) * 4.5 * (if(attacks >= 2, 1 - (1 - hit) * (1 - hit), hit) + if(attacks >= 2, 1 - (1 - crit) * (1 - crit), crit))"
+        },
+        "source": "Paladin 2: expend a slot after a weapon hit, 2d8 radiant at 1st level + 1d8 per slot level above 1st (max 5d8), dice doubled on a crit; once a round"
+      },
+      {
+        "name": "Aura of Protection",
+        "from": 6,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.25 * castMod * 0.05 * 2"
+        },
+        "source": "Paladin 6: +Cha mod (2 at Cha 14) to saves for self and friends within 10 ft (30 ft at 18); a quarter of damage is saves, each +1 is 5%, doubled for the conditions a save avoids",
+        "cut": "0.25 * castMod * 0.05 * 2"
+      },
+      {
+        "name": "Aura of Courage",
+        "from": 10,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.03"
+        },
+        "source": "Paladin 10: you and friends within 10 ft (30 ft at 18) cannot be frightened; fear is rare, so a small share of enemy damage",
+        "cut": "0.03"
+      },
+      {
+        "name": "Improved Divine Smite",
+        "from": 11,
+        "per": {
+          "damage": "attacks * (hit + crit) * 4.5"
+        },
+        "source": "Paladin 11: every melee weapon hit deals +1d8 radiant (dice doubled on a crit)",
+        "needs": "attack"
+      },
+      {
+        "name": "Watcher's Will",
+        "from": 3,
+        "lane": "action",
+        "pool": "channel",
+        "rounds": 3,
+        "per": {
+          "support": "allies * enemyTotal / 4 * 0.1 * max(0, min(castMod, allies) - 1)"
+        },
+        "source": "Watchers 3 (Channel Divinity): up to Cha mod creatures (2) have advantage on Int, Wis and Cha saves for 1 minute; mental saves are a small share of damage but carry the worst conditions",
+        "cut": "0.1"
+      },
+      {
+        "name": "Abjure the Extraplanar",
+        "from": 3,
+        "lane": "action",
+        "pool": "channel",
+        "rounds": 3,
+        "per": {
+          "control": "T * enemyDpr * pFail * 0.3 * 0.3"
+        },
+        "source": "Watchers 3 (Channel Divinity): aberrations, celestials, elementals, fey and fiends within 30 ft, Wis save, turned; about 30% of enemies",
+        "cut": "0.05 * 0.3"
+      },
+      {
+        "name": "Aura of the Sentinel",
+        "from": 7,
+        "per": {
+          "support": "allies * allyDpr * prof / 20 * 0.5 / fightRounds"
+        },
+        "source": "Watchers 7: you and chosen creatures within 10 ft (30 ft at 18) add the proficiency bonus to initiative; acting first is worth half a round of ally damage a fight at prof/20"
+      },
+      {
+        "name": "Vigilant Rebuke",
+        "from": 15,
+        "lane": "reaction",
+        "per": {
+          "damage": "(9 + castMod) * 0.3"
+        },
+        "source": "Watchers 15: reaction when you or a creature within 30 ft succeeds on an Int, Wis or Cha save, 2d8 + Cha mod force to the cause; prof times a long rest, about a third of fights have such a save"
+      }
+    ]
+  }
+]

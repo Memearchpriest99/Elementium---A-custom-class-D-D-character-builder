@@ -1,0 +1,331 @@
+{
+  "levels": {
+    "aspect": 3,
+    "deepening": 7,
+    "turning": 10,
+    "body": 14,
+    "apex": 15
+  },
+  "aspect": {
+    "name": "Aspect",
+    "text": "Once on each of your turns, with no action, choose Dawn or Dusk. It lasts until your next turn. Dawn: the first bolt that hits each turn also restores hit points to one creature of your choice within 30 feet (you included), equal to your Rank. Dusk: the first bolt that hits each turn deals extra necrotic damage equal to your Rank, and the creature makes a Constitution saving throw against your Blast save DC or the next attack roll made against it has advantage. Whichever you chose, the creature hit also has disadvantage on its next attack roll. From level 10 the Dusk save is gone. Your Rank in an Aspect is the number of features you picked from that side (0 to 3) plus 1 if your Turning is on that side (Twilight gives +1 to both)."
+  },
+  "picks": [
+    {
+      "level": 3,
+      "title": "Signature and Twist",
+      "light": {
+        "name": "Benediction",
+        "cost": "Bonus Action, 1 chi",
+        "text": "You or an ally within 60 feet regains 1d8 hit points and ends one condition of frightened, charmed or blinded that you choose.",
+        "twist": {
+          "name": "Grace",
+          "text": "When you use Bolt, Blast or Elemental Ward you can spend 1 more chi. Bolt: one ally within 30 feet gains temporary hit points equal to your Wisdom modifier. Blast: allies in the area are cleansed of one condition. Ward: you also reduce the damage to an ally within 30 feet by your proficiency bonus."
+        }
+      },
+      "dark": {
+        "name": "Withering Gaze",
+        "cost": "Bonus Action, 1 chi, first use each combat free",
+        "text": "A creature you can see within 60 feet makes a Constitution saving throw against your Blast save DC or takes necrotic damage equal to half the sum of your Wisdom modifier and your proficiency bonus (rounded down).",
+        "twist": {
+          "name": "Hollow",
+          "text": "When you use Bolt, Blast or Elemental Ward you can spend 1 more chi. Bolt: the target cannot regain hit points until the end of your next turn. Blast: creatures that fail the save are frightened of you until the end of your next turn. Ward: the attacker takes necrotic damage equal to your Wisdom modifier."
+        }
+      }
+    },
+    {
+      "level": 7,
+      "title": "Deepening",
+      "light": {
+        "name": "Clear Sight",
+        "text": "You gain proficiency in Insight (expertise if you already have it). Benediction can reach 120 feet and can also end one poison or disease effect."
+      },
+      "dark": {
+        "name": "Long Shadow",
+        "text": "You gain proficiency in Stealth (expertise if you already have it). Withering Gaze reaches 120 feet and the creature has disadvantage on concentration saves for the turn. Your Dusk rider can hit a second creature near the first for half as much."
+      }
+    },
+    {
+      "level": 14,
+      "title": "Body",
+      "light": {
+        "name": "Dawnlight Mantle",
+        "text": "While in Elemental Body, Benediction costs no chi, and at the start of each of your turns up to two allies of your choice within 10 feet regain hit points equal to your Rank."
+      },
+      "dark": {
+        "name": "Duskveil Mantle",
+        "text": "While in Elemental Body, Withering Gaze costs no chi, and up to two creatures of your choice that start their turn within 10 feet of you take necrotic damage equal to your Rank."
+      }
+    }
+  ],
+  "dip": [
+    {
+      "id": "creation",
+      "side": "light",
+      "element": "earth",
+      "name": "Creation",
+      "vessel": "side",
+      "kind": "feature",
+      "text": "Conjure a 10-foot wall segment of radiant crystal within 30 ft for 1 minute (AC 15, hit points 5 x your level); allies adjacent to it gain +1 AC. L10: 20 feet, and it sheds dim light. L15: allies within 10 ft of it regain Rank hit points at the start of their turns."
+    },
+    {
+      "id": "prism",
+      "side": "light",
+      "element": "earth",
+      "name": "Prism",
+      "vessel": "element",
+      "kind": "rider on Elemental Ward",
+      "text": "The creature whose damage you reduce takes radiant damage equal to Rank x 1d4. L10: it also cannot benefit from being hidden or invisible until the start of your next turn. L15: the first Ward each combat that triggers one of your mixes costs no chi."
+    },
+    {
+      "id": "holy-nova",
+      "side": "light",
+      "element": "fire",
+      "name": "Holy Nova",
+      "vessel": "side",
+      "kind": "feature",
+      "text": "A pulse in a 10-foot radius around you: one ally of your choice in it regains 1d6 hit points, and enemies in it (Constitution save, your Blast DC) take 1d6 + Rank radiant damage, half on a save. L10: 15 ft and 2d6 for both. L15: 20 ft."
+    },
+    {
+      "id": "radiance",
+      "side": "light",
+      "element": "fire",
+      "name": "Radiance",
+      "vessel": "element",
+      "kind": "rider",
+      "text": "When your Dawn rider heals a creature, it burns with warm light until your next turn: creatures that hit it with melee attacks take fire damage equal to twice your Rank. L10: it also applies to a creature healed by Benediction, and the damage also adds your proficiency bonus. L15: no further growth (the Apex and Equilibrium carry that level)."
+    },
+    {
+      "id": "sacred-blade",
+      "side": "light",
+      "element": "metal",
+      "name": "Sacred Blade",
+      "vessel": "side",
+      "kind": "feature",
+      "text": "Wreathe a willing creature's weapon in light for 1 minute: it deals extra radiant damage equal to Wis on its first weapon hit each turn. L10: two creatures. L15: the damage is Wis + PB."
+    },
+    {
+      "id": "mirror",
+      "side": "light",
+      "element": "metal",
+      "name": "Mirror",
+      "vessel": "element",
+      "kind": "rider on Elemental Ward",
+      "text": "If the damage came from a ranged attack, that creature has disadvantage on its attack rolls against you until the start of your next turn. L10: no further growth. L15: it works against melee attacks too, and the first Ward each combat that triggers one of your mixes costs no chi."
+    },
+    {
+      "id": "holy-water",
+      "side": "light",
+      "element": "water",
+      "name": "Holy Water",
+      "vessel": "side",
+      "kind": "feature",
+      "text": "A creature within 30 ft gains temporary hit points equal to 2 x Rank + Wis and sheds one poison or disease effect; undead and fiends within 10 ft of it take radiant damage equal to Rank. L10: a second creature within 30 ft gains half as many. L15: the temporary hit points last for an hour."
+    },
+    {
+      "id": "cleansing",
+      "side": "light",
+      "element": "water",
+      "name": "Cleansing",
+      "vessel": "element",
+      "kind": "feature",
+      "text": "A cleansing rain in a 20-foot radius within 60 ft: allies in it end one condition (charmed, frightened, poisoned or blinded), and up to two of them (your choice) regain Rank x 1d4 hit points. L10: 30-foot radius. L15: they also gain resistance to poison and necrotic damage until the end of your next turn."
+    },
+    {
+      "id": "divination",
+      "side": "light",
+      "element": "wood",
+      "name": "Divination",
+      "vessel": "side",
+      "kind": "rider on Elemental Ward",
+      "text": "You glimpse what comes next, and the next attack roll made against an ally within 30 feet before the start of your next turn has disadvantage. L10: range 60 ft. L15: the first Ward each combat that triggers one of your mixes costs no chi."
+    },
+    {
+      "id": "lotus",
+      "side": "light",
+      "element": "wood",
+      "name": "Lotus",
+      "vessel": "element",
+      "kind": "feature",
+      "text": "A floating radiant blossom follows you for 1 minute; at the start of each of your turns it heals the lowest-health ally within 30 ft for hit points equal to Rank. L10: it also ends one condition of frightened, charmed or poisoned on the ally it heals. L15: the blossom lasts 10 minutes."
+    },
+    {
+      "id": "lightning",
+      "side": "light",
+      "element": "air",
+      "name": "Lightning",
+      "vessel": "side",
+      "kind": "rider",
+      "text": "The first bolt that hits each turn deals extra lightning damage equal to Rank, and the creature cannot take reactions until your next turn. L10: its speed is also halved until the start of your next turn. L15: no further growth (the Apex and Equilibrium carry that level)."
+    },
+    {
+      "id": "aurora",
+      "side": "light",
+      "element": "air",
+      "name": "Aurora",
+      "vessel": "element",
+      "kind": "feature",
+      "text": "A shimmering aurora in a 30-foot radius within 60 ft for 1 minute: allies in it have +10 feet of speed and do not provoke opportunity attacks, and enemies in it cannot see farther than 30 feet. L10: allies also have advantage on saving throws against being frightened. L15: 60-foot radius."
+    },
+    {
+      "id": "undeath",
+      "side": "dark",
+      "element": "earth",
+      "name": "Undeath",
+      "vessel": "side",
+      "kind": "feature",
+      "text": "Raise a Medium skeleton or zombie servant in an unoccupied space within 30 ft for 1 minute (one at a time; AC 12 + PB, hit points 4 x your level; as your bonus action it makes one melee attack for 1d8 + Wis necrotic damage). L10: the attack deals 2d8 + Wis. L15: it rises once more per combat when destroyed."
+    },
+    {
+      "id": "tomb",
+      "side": "dark",
+      "element": "earth",
+      "name": "Tomb",
+      "vessel": "element",
+      "kind": "feature",
+      "text": "Entomb a creature within 60 ft (Strength save, your Blast DC): it is restrained until the end of your next turn and takes bludgeoning damage equal to Wis + Rank. L10: it also takes necrotic damage equal to Rank. L15: a creature that fails by 5 or more is also blinded until your next turn."
+    },
+    {
+      "id": "hellfire",
+      "side": "dark",
+      "element": "fire",
+      "name": "Hellfire",
+      "vessel": "side",
+      "kind": "rider",
+      "text": "The first bolt that hits each turn deals extra fire damage equal to Rank and ignores resistance to fire. L10: it ignores immunity to fire damage as well. L15: no further growth (the Apex and Equilibrium carry that level)."
+    },
+    {
+      "id": "brimstone",
+      "side": "dark",
+      "element": "fire",
+      "name": "Brimstone",
+      "vessel": "element",
+      "kind": "feature",
+      "text": "A 10-foot cloud of choking sulfur at a point within 60 ft for 1 minute: up to two creatures of your choice that start their turn in it take poison damage equal to Rank and are poisoned until the start of their next turn (Constitution save each time). L10: 15 ft. L15: 20 ft."
+    },
+    {
+      "id": "chains",
+      "side": "dark",
+      "element": "metal",
+      "name": "Chains",
+      "vessel": "side",
+      "kind": "feature",
+      "text": "Spectral chains bind a creature within 60 ft (Strength save, your Blast DC): its speed is 0 until the start of your next turn and it has disadvantage on attack rolls. L10: it is also pulled 10 ft toward you. L15: two creatures."
+    },
+    {
+      "id": "iron-maiden",
+      "side": "dark",
+      "element": "metal",
+      "name": "Iron Maiden",
+      "vessel": "element",
+      "kind": "rider on Elemental Ward against a melee attack",
+      "text": "Spikes erupt and the attacker takes piercing damage equal to Rank + half your Wis modifier (rounded down). L10: its next attack roll against you also has disadvantage. L15: the first Ward each combat that triggers one of your mixes costs no chi."
+    },
+    {
+      "id": "poison",
+      "side": "dark",
+      "element": "water",
+      "name": "Poison",
+      "vessel": "side",
+      "kind": "rider",
+      "text": "The first bolt that hits each turn deals poison damage equal to Rank, and the creature makes a Constitution saving throw against your Blast save DC or is poisoned until the end of your next turn. L10: the creature has disadvantage on Constitution saves while poisoned. L15: the poison damage ignores resistance."
+    },
+    {
+      "id": "stagnation",
+      "side": "dark",
+      "element": "water",
+      "name": "Stagnation",
+      "vessel": "element",
+      "kind": "feature",
+      "text": "A still, rotting pool at a point within 60 ft, 15-foot radius, for 1 minute: creatures in it have half speed and cannot regain hit points, and up to two creatures of your choice that start their turn in it take necrotic damage equal to Rank. L10: 20-foot radius. L15: creatures that start in it also have disadvantage on Dexterity saves."
+    },
+    {
+      "id": "fungus",
+      "side": "dark",
+      "element": "wood",
+      "name": "Fungus",
+      "vessel": "side",
+      "kind": "rider",
+      "text": "When a bolt of yours hits, spores bloom on the creature until the end of your next turn: it has disadvantage on attack rolls against creatures other than you, and when an ally damages it, it takes extra necrotic damage equal to Rank (once per round). L10: two creatures. L15: the spores spread to creatures within 5 ft."
+    },
+    {
+      "id": "blight",
+      "side": "dark",
+      "element": "wood",
+      "name": "Blight",
+      "vessel": "element",
+      "kind": "feature",
+      "text": "A creature within 60 ft (Constitution save, your Blast DC) is blighted for 1 minute: its hit point maximum is reduced by Rank x PB (restored when the effect ends) and it takes necrotic damage equal to Rank at the start of each turn. L10: two creatures. L15: it cannot regain hit points while blighted."
+    },
+    {
+      "id": "storm",
+      "side": "dark",
+      "element": "air",
+      "name": "Storm",
+      "vessel": "side",
+      "kind": "feature",
+      "text": "A roiling black cloud around you, 10-foot radius, for 1 minute: up to two creatures of your choice that start their turn within it take lightning or thunder damage equal to Rank (Constitution save for half) and have disadvantage on ranged attack rolls. L10: 15 ft. L15: 20 ft."
+    },
+    {
+      "id": "vacuum",
+      "side": "dark",
+      "element": "air",
+      "name": "Vacuum",
+      "vessel": "element",
+      "kind": "feature",
+      "text": "The air is drawn from a 15-foot radius within 60 ft (Constitution save, your Blast DC): up to two creatures of your choice that fail cannot speak, cast verbal spells or breathe until the end of your next turn, take bludgeoning damage equal to Wis + Rank, and have disadvantage on attack rolls until then. L10: 20 ft. L15: they are also pulled 10 ft toward the center."
+    }
+  ],
+  "dipIntro": "Choose one of the six base elements (Earth, Fire, Metal, Water, Wood, Air) and one of its two mixes on the side you lean toward (the side with more picks; at an even split you choose). Unless it says rider, a mix is a Bonus Action costing 1 chi, and the first use each combat is free. It improves at level 10 and 15 as listed. Rank is your Rank in the mix's side; Wis is your Wisdom modifier; PB is your proficiency bonus.",
+  "turnings": {
+    "dawn": {
+      "name": "Dawn",
+      "requires": "at least as many Light picks as Dark",
+      "prompt": "Keep vigil through a whole night at a place of grief or danger until the sun rises.",
+      "rank": "Light Rank +1",
+      "body": "Dawn Body (a shape of radiant light)",
+      "apex": {
+        "name": "Zenith",
+        "text": "The Dawn rider (still the first bolt that hits each turn) also heals one other creature of your choice within 30 feet for a third as much (rounded up)."
+      }
+    },
+    "dusk": {
+      "name": "Dusk",
+      "requires": "at least as many Dark picks as Light",
+      "prompt": "Sit in complete darkness, alone, until you stop being afraid of it.",
+      "rank": "Dark Rank +1",
+      "body": "Dusk Body (a shape of deep shadow)",
+      "apex": {
+        "name": "Nadir",
+        "text": "The Dusk rider (still the first bolt that hits each turn) also hits every other creature of your choice within 10 feet of the target for half as much (replacing Long Shadow's second creature), and creatures damaged by it cannot regain hit points until the start of your next turn (replaces the Hollow Twist's rider while it is active)."
+      }
+    },
+    "twilight": {
+      "name": "Twilight",
+      "requires": "an even split (one Light pick and one Dark pick)",
+      "prompt": "Walk from dusk to dawn along a border (a shore, a threshold, a ridge) without stopping.",
+      "rank": "Both Ranks +1",
+      "body": "Twilight Body (half light, half shadow)",
+      "apex": {
+        "name": "Eclipse",
+        "text": "You may have Dawn and Dusk riders active at once on your turn (no need to choose), each at your own Rank +1. The Dawn rider also heals one other creature of your choice within 30 feet for a quarter as much, and the Dusk rider also hits every other creature of your choice within 10 feet of the target for a quarter as much (both rounded up)."
+      }
+    }
+  },
+  "turningIntro": "A story beat you play at the table, approved by the DM. You declare your lean and pick your Body form. A Spirit with an uneven split can only take the Turning of its leaning side; a Spirit at an even split can take any of the three.",
+  "equilibrium": {
+    "name": "Equilibrium",
+    "cost": "Bonus Action, 5 chi, once per long rest",
+    "text": "For 3 rounds you manage Light and Dark at the same time. Both the Dawn and Dusk riders apply on every turn without choosing, each counting your Rank in that Aspect +2 (+3 for Twilight). Your Light and Dark features can be used in the same turn, and the first use free of Benediction and Withering Gaze is restored. When a bolt hits you can split the rider between the two sides as you like. You gain temporary hit points equal to your Elementium level plus twice your proficiency bonus when you use it. When it ends you are drained: you cannot use the Aspect toggle until you finish a short rest."
+  },
+  "tasteIntro": "Choose one base element (Earth, Fire, Metal, Water, Wood or Air; your dip element is allowed). Once per short rest, as a Bonus Action, you invoke a taste of that element mixed with your leaning side (the side with more picks, or either side at Twilight). It lasts until the end of your next turn.",
+  "tastes": {
+    "earth": "you and allies within 10 ft gain temporary hit points equal to Rank + Wis (Light). Dark: enemies within 10 ft take necrotic damage equal to 3 x Rank + Wis instead.",
+    "fire": "your next bolt this turn deals extra fire damage equal to 2 x Rank + PB and ignites the target (until the end of your next turn it takes fire damage equal to Rank at the start of its turn).",
+    "metal": "you gain +2 AC, and the next attack against you that misses deals piercing damage equal to Rank + Wis to the attacker.",
+    "water": "allies within 30 ft regain hit points equal to Rank (Light). Dark: enemies within 30 ft take necrotic damage equal to Rank x 1d4 (Constitution save for half).",
+    "wood": "one creature you can see within 60 ft is rooted: speed 0 and disadvantage on Strength and Dexterity saving throws (Light: free an ally from a restraint instead).",
+    "air": "you teleport up to 30 ft to a space you can see and one ally within 30 ft can do the same; creatures adjacent to the space you leave take thunder damage equal to Rank + PB."
+  },
+  "unawakened": "A Spirit who has not played its Turning keeps the Aspect and its picks, but has no Rank bonus from a Turning, no Body form and no Apex; completing the Turning grants all of it at once."
+}

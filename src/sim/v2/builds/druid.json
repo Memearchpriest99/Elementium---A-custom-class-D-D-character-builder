@@ -1,0 +1,1893 @@
+[
+  {
+    "id": "druid-land",
+    "class": "Druid",
+    "subclass": "Circle of the Land",
+    "source": "PHB",
+    "note": "Anchor, forest circle. Wis 16/18/20, hide armor and a wooden shield (AC 16). Control, zone and summon spells; Wild Shape as a hit point buffer and scout; Natural Recovery. Primal-strike-type features do not exist for Land. Changes against the first anchor: spells now respect the prepared-spell limit with the forest circle spells free, the Land bonus cantrip is a real cantrip slot, and the invented \"Beast Speech\" at 18 is replaced by Beast Spells (Wild Shape buffer at full value). Nature's Ward is worth a sliver of survivability and half a utility point.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": 16,
+      "saves": ["int", "wis"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Druid",
+        "progression": "full",
+        "ability": "wis",
+        "cantrips": [
+          {
+            "from": 1,
+            "value": 2
+          },
+          {
+            "from": 2,
+            "value": 3
+          },
+          {
+            "from": 4,
+            "value": 4
+          },
+          {
+            "from": 10,
+            "value": 5
+          }
+        ],
+        "recovery": "ceil(level / 2)"
+      },
+      "pools": [
+        {
+          "id": "wild-shape",
+          "per": "short",
+          "n": "2",
+          "from": 2
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Produce Flame", "Guidance", "Druidcraft", "Thorn Whip", "Shillelagh", "Mending"],
+      "1": [
+        "Entangle",
+        "Healing Word",
+        "Faerie Fire",
+        "Thunderwave",
+        {
+          "name": "Detect Magic",
+          "from": 2
+        }
+      ],
+      "2": [
+        {
+          "name": "Moonbeam",
+          "from": 3
+        },
+        {
+          "name": "Hold Person",
+          "from": 4
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 4
+        },
+        {
+          "name": "Pass without Trace",
+          "from": 7
+        },
+        {
+          "name": "Spike Growth",
+          "from": 8
+        },
+        {
+          "name": "Barkskin",
+          "from": 3
+        },
+        {
+          "name": "Spider Climb",
+          "from": 3
+        }
+      ],
+      "3": [
+        {
+          "name": "Conjure Animals",
+          "from": 5
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 6
+        },
+        {
+          "name": "Call Lightning",
+          "from": 5
+        },
+        {
+          "name": "Plant Growth",
+          "from": 5
+        }
+      ],
+      "4": [
+        {
+          "name": "Polymorph",
+          "from": 8
+        },
+        {
+          "name": "Wall of Fire",
+          "from": 9
+        },
+        {
+          "name": "Conjure Woodland Beings",
+          "from": 13
+        },
+        {
+          "name": "Divination",
+          "from": 7
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 7
+        }
+      ],
+      "5": [
+        {
+          "name": "Greater Restoration",
+          "from": 10
+        },
+        {
+          "name": "Mass Cure Wounds",
+          "from": 11
+        },
+        {
+          "name": "Insect Plague",
+          "from": 12
+        },
+        {
+          "name": "Commune with Nature",
+          "from": 9
+        },
+        {
+          "name": "Tree Stride",
+          "from": 9
+        }
+      ],
+      "6": [
+        {
+          "name": "Heal",
+          "from": 14
+        },
+        {
+          "name": "Heroes' Feast",
+          "from": 15
+        },
+        {
+          "name": "Sunbeam",
+          "from": 16
+        }
+      ],
+      "7": [
+        {
+          "name": "Fire Storm",
+          "from": 17
+        },
+        {
+          "name": "Regenerate",
+          "from": 18
+        }
+      ],
+      "8": [
+        {
+          "name": "Earthquake",
+          "from": 19
+        },
+        {
+          "name": "Animal Shapes",
+          "from": 20
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Druid skills, tool, language, ritual casting",
+        "per": {
+          "utility": "2 * skill + tool + language + ritual"
+        },
+        "source": "Druid 1: two skills from the class list, herbalism kit, Druidic, ritual casting of prepared druid rituals (background excluded)"
+      },
+      {
+        "name": "Wild Shape (hit point buffer)",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "wild-shape",
+        "rounds": 3,
+        "per": {
+          "survivability": "(2 * level + 8) * 0.8 * (0.5 + 0.5 * (level >= 18)) / fightRounds"
+        },
+        "source": "Druid 2: assume a beast form for hours, its hit points (about 2 x level + 8, CR 1/4 at 2, 1/2 at 4, 1 at 8) are a second pool; half value because the druid then cannot cast, full value from Beast Spells at 18"
+      },
+      {
+        "name": "Wild Shape (movement)",
+        "from": 2,
+        "per": {
+          "mobility": "1 + (level >= 4) + (level >= 8) * fly60"
+        },
+        "source": "Druid 2/4/8: beast forms with climb and swim speed (4), then fly speed (8); a giant eagle form counts as fly 60"
+      },
+      {
+        "name": "Wild Shape (scouting)",
+        "from": 2,
+        "per": {
+          "utility": "explore + (level >= 8) * explore"
+        },
+        "source": "Druid 2/8: scout as an animal, then as a flier (exploration features 1 each)"
+      },
+      {
+        "name": "Land's Stride",
+        "from": 6,
+        "per": {
+          "mobility": "ignore"
+        },
+        "source": "Land 6: moving through nonmagical difficult terrain costs no extra movement; advantage against magical plants"
+      },
+      {
+        "name": "Nature's Ward",
+        "from": 10,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Land 10: immune to poison and disease; cannot be charmed or frightened by elementals and fey",
+        "cut": "0.02"
+      },
+      {
+        "name": "Nature's Sanctuary",
+        "from": 14,
+        "per": {},
+        "source": "Land 14: beasts and plants must make a Wisdom save to attack you (about a third of enemies, half of them fail)",
+        "cut": "0.15"
+      }
+    ]
+  },
+  {
+    "id": "druid-moon",
+    "class": "Druid",
+    "subclass": "Circle of the Moon",
+    "source": "PHB",
+    "note": "Wis 16/18/20, fights in Wild Shape. Chassis AC, attacks and weapon are the typical combat beast of the Circle Forms table at that level (brown bear, polar bear, ankylosaurus, elephant, triceratops, mammoth; the attack action is generated from them; Moonbeam and Call Lightning, which need the action every round, are not prepared (judging fix: the engine cast them instead of attacking; Beast Spells at 18 is not scored), Conjure Animals is, cast before the change). The beast hit points are a pool (survivability), Combat Wild Shape slot healing, fly/swim/climb forms are mobility, scouting forms utility. AC is the beast AC; Barkskin (listed, overridden to raise AC to 16) is how a Moon druid fixes it. Primal Strike 6 (magic attacks) is worth nothing on the six axes; Elemental Wild Shape 10 is an AC bonus and, at 10-11 only, the earth elemental slams above the ankylosaurus (two uses); Beast Spells 18 and Timeless Body are not scored.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": [
+        {
+          "from": 1,
+          "value": 0
+        },
+        {
+          "from": 2,
+          "value": 11
+        },
+        {
+          "from": 6,
+          "value": 12
+        },
+        {
+          "from": 9,
+          "value": 15
+        },
+        {
+          "from": 12,
+          "value": 12
+        },
+        {
+          "from": 15,
+          "value": 13
+        }
+      ],
+      "saves": ["int", "wis"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 0
+        },
+        {
+          "from": 2,
+          "value": 2
+        },
+        {
+          "from": 9,
+          "value": 1
+        },
+        {
+          "from": 12,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": [
+          {
+            "from": 1,
+            "value": 0
+          },
+          {
+            "from": 2,
+            "value": 5.75
+          },
+          {
+            "from": 9,
+            "value": 14
+          },
+          {
+            "from": 12,
+            "value": 10.875
+          },
+          {
+            "from": 15,
+            "value": 13.125
+          },
+          {
+            "from": 18,
+            "value": 14.5
+          }
+        ],
+        "flat": [
+          {
+            "from": 1,
+            "value": 0
+          },
+          {
+            "from": 2,
+            "value": 1
+          },
+          {
+            "from": 4,
+            "value": 0
+          },
+          {
+            "from": 6,
+            "value": 1
+          },
+          {
+            "from": 8,
+            "value": 0
+          },
+          {
+            "from": 9,
+            "value": -1
+          },
+          {
+            "from": 12,
+            "value": -0.5
+          },
+          {
+            "from": 18,
+            "value": 0.25
+          }
+        ],
+        "atk": [
+          {
+            "from": 1,
+            "value": 0
+          },
+          {
+            "from": 2,
+            "value": 1
+          },
+          {
+            "from": 4,
+            "value": 0
+          },
+          {
+            "from": 5,
+            "value": -1
+          },
+          {
+            "from": 6,
+            "value": 0
+          },
+          {
+            "from": 8,
+            "value": -1
+          },
+          {
+            "from": 9,
+            "value": -3
+          },
+          {
+            "from": 12,
+            "value": -1
+          },
+          {
+            "from": 13,
+            "value": -2
+          },
+          {
+            "from": 15,
+            "value": -1
+          },
+          {
+            "from": 17,
+            "value": -2
+          },
+          {
+            "from": 18,
+            "value": -1
+          }
+        ]
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Druid",
+        "progression": "full",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "wild-shape",
+          "per": "short",
+          "n": "2",
+          "from": 2
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Guidance", "Druidcraft", "Produce Flame", "Thorn Whip", "Shillelagh", "Mending"],
+      "1": [
+        "Healing Word",
+        "Entangle",
+        "Faerie Fire",
+        "Detect Magic",
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        }
+      ],
+      "2": [
+        {
+          "name": "Barkskin",
+          "from": 3
+        },
+        {
+          "name": "Hold Person",
+          "from": 4
+        },
+        {
+          "name": "Spike Growth",
+          "from": 4
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 6
+        },
+        {
+          "name": "Pass without Trace",
+          "from": 8
+        }
+      ],
+      "3": [
+        {
+          "name": "Conjure Animals",
+          "from": 5
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 7
+        },
+        {
+          "name": "Plant Growth",
+          "from": 8
+        }
+      ],
+      "4": [
+        {
+          "name": "Polymorph",
+          "from": 9
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 10
+        },
+        {
+          "name": "Conjure Woodland Beings",
+          "from": 14
+        }
+      ],
+      "5": [
+        {
+          "name": "Greater Restoration",
+          "from": 11
+        },
+        {
+          "name": "Mass Cure Wounds",
+          "from": 12
+        },
+        {
+          "name": "Insect Plague",
+          "from": 13
+        },
+        {
+          "name": "Tree Stride",
+          "from": 15
+        }
+      ],
+      "6": [
+        {
+          "name": "Heal",
+          "from": 16
+        },
+        {
+          "name": "Heroes' Feast",
+          "from": 17
+        },
+        {
+          "name": "Sunbeam",
+          "from": 18
+        }
+      ],
+      "7": [
+        {
+          "name": "Regenerate",
+          "from": 19
+        }
+      ],
+      "8": [
+        {
+          "name": "Earthquake",
+          "from": 20
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Druid skills, tool, language, ritual casting",
+        "per": {
+          "utility": "2 * skill + tool + language + ritual"
+        },
+        "source": "Druid 1: two skills from the class list, herbalism kit, Druidic, ritual casting of prepared druid rituals (background excluded)"
+      },
+      {
+        "name": "Combat Wild Shape (beast hit point pool)",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "wild-shape",
+        "play": "wild-shape-form",
+        "rounds": 3,
+        "per": {
+          "survivability": "(if(level >= 18, 126, if(level >= 15, 95, if(level >= 12, 76, if(level >= 9, 68, if(level >= 6, 42, 34)))))) * 0.8 / fightRounds"
+        },
+        "source": "Moon 2: Wild Shape as a bonus action, Circle Forms CR 1 (CR level/3 from 6, 2 uses a short rest); hit points of the stat block: brown bear 34, polar bear 42 (6), ankylosaurus 68 (9), elephant 76 (12), triceratops 95 (15), mammoth 126 (18); the pool refreshes with each new form"
+      },
+      {
+        "name": "Combat Wild Shape (slot healing)",
+        "from": 2,
+        "lane": "bonus",
+        "slot": 1,
+        "per": {
+          "survivability": "4.5 * slotLevel * 0.8"
+        },
+        "source": "Moon 2: while transformed, a bonus action spends one spell slot to regain 1d8 hit points per slot level"
+      },
+      {
+        "name": "Wild Shape (movement)",
+        "from": 2,
+        "per": {
+          "mobility": "2 + (level >= 4) + (level >= 8) * fly60"
+        },
+        "source": "Moon 2/4/8: panther-speed forms with climb (2: +10 for a form of 40-50 ft and climb, +1 from the bonus-action change), swim forms from 4, fly 60 forms from 8 (Circle Forms table: no flying below 8, no swimming below 4)"
+      },
+      {
+        "name": "Wild Shape (scouting)",
+        "from": 2,
+        "per": {
+          "utility": "explore + (level >= 8) * explore"
+        },
+        "source": "Druid 2/8: scout as an animal, then as a flier"
+      },
+      {
+        "name": "Elemental Wild Shape",
+        "from": 10,
+        "per": {
+          "mobility": "1"
+        },
+        "source": "Moon 10: two uses to become an air, earth, fire or water elemental (AC 15-17 against a beast AC of 12-13, used about half of the fights = +2 AC; burrow, swim or fly 90 counts 1 point on top of the beast forms)",
+        "cut": "2 * acCut"
+      },
+      {
+        "name": "Elemental Wild Shape (slams)",
+        "from": 10,
+        "until": 11,
+        "pool": "wild-shape",
+        "play": "wild-shape-form",
+        "cost": 2,
+        "rounds": 3,
+        "per": {
+          "damage": "max(0, 2 * clamp((29 - tgtAc) / 20, 0.05, 0.95) * 14 - action)"
+        },
+        "source": "Moon 10: two Wild Shape uses for an earth elemental (MM CR 5: two slams +8, 2d8 + 5) instead of the ankylosaurus (one tail, 4d6 + 4); the damage above the beast action, while uses last (a use costs two, about half of the fights)"
+      },
+      {
+        "name": "Thousand Forms",
+        "from": 14,
+        "per": {
+          "utility": "social",
+          "mobility": "0.5"
+        },
+        "source": "Moon 14: alter self at will (disguise as a social tool, aquatic adaptation: swim speed)"
+      }
+    ]
+  },
+  {
+    "id": "druid-dreams",
+    "class": "Druid",
+    "subclass": "Circle of Dreams",
+    "source": "XGE",
+    "note": "Wis 16/18/20. Healer-controller: Balm of the Summer Court, Hidden Paths teleport, party camp stealth; healing and control spell list; Wild Shape used as beast scouting buffer (no circle spells). Walker in Dreams is travel and information, valued as 2 utility points and no mobility (travel, not per round).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": 16,
+      "saves": ["int", "wis"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Druid",
+        "progression": "full",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "wild-shape",
+          "per": "short",
+          "n": "2",
+          "from": 2
+        },
+        {
+          "id": "balm",
+          "per": "long",
+          "n": "level / floor(level / 2)",
+          "from": 2
+        },
+        {
+          "id": "hidden-paths",
+          "per": "long",
+          "n": "max(mod, 1)",
+          "from": 10
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Produce Flame", "Guidance", "Druidcraft", "Thorn Whip", "Shillelagh", "Mending"],
+      "1": [
+        "Healing Word",
+        "Cure Wounds",
+        "Entangle",
+        "Faerie Fire",
+        {
+          "name": "Detect Magic",
+          "from": 2
+        }
+      ],
+      "2": [
+        {
+          "name": "Healing Spirit",
+          "from": 3
+        },
+        {
+          "name": "Moonbeam",
+          "from": 4
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 4
+        },
+        {
+          "name": "Hold Person",
+          "from": 5
+        },
+        {
+          "name": "Barkskin",
+          "from": 9
+        },
+        {
+          "name": "Pass without Trace",
+          "from": 10
+        },
+        {
+          "name": "Spike Growth",
+          "from": 11
+        }
+      ],
+      "3": [
+        {
+          "name": "Aura of Vitality",
+          "from": 6
+        },
+        {
+          "name": "Call Lightning",
+          "from": 7
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 8
+        },
+        {
+          "name": "Conjure Animals",
+          "from": 8
+        },
+        {
+          "name": "Plant Growth",
+          "from": 12
+        }
+      ],
+      "4": [
+        {
+          "name": "Polymorph",
+          "from": 13
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 14
+        },
+        {
+          "name": "Conjure Woodland Beings",
+          "from": 17
+        }
+      ],
+      "5": [
+        {
+          "name": "Greater Restoration",
+          "from": 15
+        },
+        {
+          "name": "Mass Cure Wounds",
+          "from": 16
+        },
+        {
+          "name": "Tree Stride",
+          "from": 18
+        }
+      ],
+      "6": [
+        {
+          "name": "Heal",
+          "from": 19
+        },
+        {
+          "name": "Heroes' Feast",
+          "from": 20
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Druid skills, tool, language, ritual casting",
+        "per": {
+          "utility": "2 * skill + tool + language + ritual"
+        },
+        "source": "Druid 1: two skills from the class list, herbalism kit, Druidic, ritual casting of prepared druid rituals (background excluded)"
+      },
+      {
+        "name": "Wild Shape (hit point buffer)",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "wild-shape",
+        "rounds": 3,
+        "per": {
+          "survivability": "(2 * level + 8) * 0.8 * (0.5 + 0.5 * (level >= 18)) / fightRounds"
+        },
+        "source": "Druid 2: assume a beast form for hours, its hit points (about 2 x level + 8, CR 1/4 at 2, 1/2 at 4, 1 at 8) are a second pool; half value because the druid then cannot cast, full value from Beast Spells at 18"
+      },
+      {
+        "name": "Wild Shape (movement)",
+        "from": 2,
+        "per": {
+          "mobility": "1 + (level >= 4) + (level >= 8) * fly60"
+        },
+        "source": "Druid 2/4/8: beast forms with climb and swim speed (4), then fly speed (8); a giant eagle form counts as fly 60"
+      },
+      {
+        "name": "Wild Shape (scouting)",
+        "from": 2,
+        "per": {
+          "utility": "explore + (level >= 8) * explore"
+        },
+        "source": "Druid 2/8: scout as an animal, then as a flier (exploration features 1 each)"
+      },
+      {
+        "name": "Balm of the Summer Court",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "balm",
+        "per": {
+          "support": "floor(level / 2) * 4.5 * 0.8",
+          "survivability": "floor(level / 2) * 4.5 * 0.8 * 0.25"
+        },
+        "source": "Dreams 2: pool of level d6, a bonus action spends up to half the druid level in dice from 120 ft away: heal their sum (3.5 each) and 1 temporary hit point per die (4.5 per die x 0.8); pool n = level / (level / 2) uses a day; one fourth of the uses go to the druid"
+      },
+      {
+        "name": "Hearth of Moonlight and Shadow",
+        "from": 6,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Dreams 6: +5 Stealth and Perception to the party in a camp sphere on every rest (exploration, 1)"
+      },
+      {
+        "name": "Hidden Paths (bonus action teleport)",
+        "from": 10,
+        "per": {
+          "mobility": "6 * min(1, max(mod, 1) / encounters)"
+        },
+        "source": "Dreams 10: teleport 60 ft as a bonus action, Wisdom modifier (min 1) uses a day = 60 ft x uses per fight / 10; the 30 ft ally teleport (half) is covered by the same action"
+      },
+      {
+        "name": "Walker in Dreams",
+        "from": 14,
+        "per": {
+          "utility": "explore + social"
+        },
+        "source": "Dreams 14: after a short rest cast dream, scrying or teleportation circle (to the last long rest place) without a slot"
+      }
+    ]
+  },
+  {
+    "id": "druid-shepherd",
+    "class": "Druid",
+    "subclass": "Circle of the Shepherd",
+    "source": "XGE",
+    "note": "Wis 16/18/20. Summoner: Conjure Animals, Summon Beast/Fey/Elemental and Conjure Woodland Beings (spell overrides in spellOverrides/druid-sorcerer.json), Bear Spirit totem (temporary hit points for the party) once a short rest. Mighty Summoner (+2 hp per Hit Die, magic) is valued at 0.15 of an ally for the summons staying alive; Unicorn and Hawk spirits are not scored (the bear is the best of the three on these axes). Speech of the Woods: Sylvan and speaking to beasts.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": 16,
+      "saves": ["int", "wis"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Druid",
+        "progression": "full",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "wild-shape",
+          "per": "short",
+          "n": "2",
+          "from": 2
+        },
+        {
+          "id": "spirit-totem",
+          "per": "short",
+          "n": "1",
+          "from": 2
+        },
+        {
+          "id": "faithful-summons",
+          "per": "long",
+          "n": "1",
+          "from": 14
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Produce Flame", "Guidance", "Druidcraft", "Thorn Whip", "Shillelagh", "Mending"],
+      "1": [
+        "Entangle",
+        "Healing Word",
+        "Faerie Fire",
+        "Detect Magic",
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        }
+      ],
+      "2": [
+        {
+          "name": "Summon Beast",
+          "from": 3
+        },
+        {
+          "name": "Barkskin",
+          "from": 4
+        },
+        {
+          "name": "Moonbeam",
+          "from": 4
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 13
+        },
+        {
+          "name": "Pass without Trace",
+          "from": 14
+        },
+        {
+          "name": "Spike Growth",
+          "from": 15
+        }
+      ],
+      "3": [
+        {
+          "name": "Conjure Animals",
+          "from": 5
+        },
+        {
+          "name": "Summon Fey",
+          "from": 6
+        },
+        {
+          "name": "Call Lightning",
+          "from": 7
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 8
+        },
+        {
+          "name": "Plant Growth",
+          "from": 16
+        }
+      ],
+      "4": [
+        {
+          "name": "Conjure Woodland Beings",
+          "from": 8
+        },
+        {
+          "name": "Summon Elemental",
+          "from": 9
+        },
+        {
+          "name": "Polymorph",
+          "from": 17
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 18
+        }
+      ],
+      "5": [
+        {
+          "name": "Conjure Elemental",
+          "from": 10
+        },
+        {
+          "name": "Mass Cure Wounds",
+          "from": 11
+        },
+        {
+          "name": "Greater Restoration",
+          "from": 19
+        },
+        {
+          "name": "Insect Plague",
+          "from": 20
+        }
+      ],
+      "6": [
+        {
+          "name": "Conjure Fey",
+          "from": 12
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Druid skills, tool, language, ritual casting",
+        "per": {
+          "utility": "2 * skill + tool + language + ritual"
+        },
+        "source": "Druid 1: two skills from the class list, herbalism kit, Druidic, ritual casting of prepared druid rituals (background excluded)"
+      },
+      {
+        "name": "Wild Shape (hit point buffer)",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "wild-shape",
+        "rounds": 3,
+        "per": {
+          "survivability": "(2 * level + 8) * 0.8 * (0.5 + 0.5 * (level >= 18)) / fightRounds"
+        },
+        "source": "Druid 2: assume a beast form for hours, its hit points (about 2 x level + 8, CR 1/4 at 2, 1/2 at 4, 1 at 8) are a second pool; half value because the druid then cannot cast, full value from Beast Spells at 18"
+      },
+      {
+        "name": "Wild Shape (movement)",
+        "from": 2,
+        "per": {
+          "mobility": "1 + (level >= 4) + (level >= 8) * fly60"
+        },
+        "source": "Druid 2/4/8: beast forms with climb and swim speed (4), then fly speed (8); a giant eagle form counts as fly 60"
+      },
+      {
+        "name": "Wild Shape (scouting)",
+        "from": 2,
+        "per": {
+          "utility": "explore + (level >= 8) * explore"
+        },
+        "source": "Druid 2/8: scout as an animal, then as a flier (exploration features 1 each)"
+      },
+      {
+        "name": "Speech of the Woods",
+        "from": 2,
+        "per": {
+          "utility": "language + social"
+        },
+        "source": "Shepherd 2: speak, read and write Sylvan, converse with beasts and many fey"
+      },
+      {
+        "name": "Spirit Totem (Bear Spirit)",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "spirit-totem",
+        "rounds": 1,
+        "per": {
+          "support": "(5 + level) * 0.8 * allies",
+          "survivability": "(5 + level) * 0.8"
+        },
+        "source": "Shepherd 2: bonus action, once a short or long rest, a 30 ft aura; the bear spirit gives each creature of your choice 5 + druid level temporary hit points (3 allies and the druid, 0.8 each)"
+      },
+      {
+        "name": "Mighty Summoner",
+        "from": 6,
+        "per": {
+          "support": "0.5 * 0.15 * allyDpr"
+        },
+        "source": "Shepherd 6: summoned beasts and fey have 2 extra hit points per Hit Die and magical attacks; judgement: one summon survives one more round in about 15% of the fights where a summon is out, and a summon is out in about half the rounds (judging fix: it was counted every round)"
+      },
+      {
+        "name": "Guardian Spirit",
+        "from": 10,
+        "per": {
+          "support": "level / 2 * 3 * 0.8 * 0.25"
+        },
+        "source": "Shepherd 10: summoned beasts and fey that end a turn in the totem aura regain half the druid level; about three summons, totem up and summons out in a quarter of the rounds"
+      },
+      {
+        "name": "Faithful Summons",
+        "from": 14,
+        "lane": "reaction",
+        "pool": "faithful-summons",
+        "rounds": 3,
+        "per": {
+          "damage": "0.5 * allyDpr"
+        },
+        "source": "Shepherd 14: at 0 hit points (or incapacitated) conjure animals as a 9th level spell, four CR 2 beasts, 1 hour, no concentration, once a long rest; valued as an emergency summon that triggers in a minority of days: half an ally of damage and 40% of incoming absorbed for three rounds",
+        "cut": "0.4"
+      }
+    ]
+  },
+  {
+    "id": "druid-spores",
+    "class": "Druid",
+    "subclass": "Circle of Spores",
+    "source": "TCE",
+    "note": "Wis 16/18/20, melee druid: shillelagh quarterstaff (d8 + Wis, one attack), Barkskin, circle spells free. Symbiotic Entity is used every fight (one Wild Shape use of two, so Halo of Spores is always doubled). Halo of Spores damage is a reaction each round, Spreading Spores a bonus-action zone, Fungal Infestation a zombie (1 hp, one slam) Wisdom-modifier times a day.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": 16,
+      "saves": ["int", "wis"],
+      "attacks": 1,
+      "weapon": {
+        "die": 4.5
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Druid",
+        "progression": "full",
+        "ability": "wis",
+        "cantrips": [
+          {
+            "from": 1,
+            "value": 2
+          },
+          {
+            "from": 2,
+            "value": 3
+          },
+          {
+            "from": 4,
+            "value": 4
+          },
+          {
+            "from": 10,
+            "value": 5
+          }
+        ]
+      },
+      "pools": [
+        {
+          "id": "wild-shape",
+          "per": "short",
+          "n": "2",
+          "from": 2
+        },
+        {
+          "id": "infestation",
+          "per": "long",
+          "n": "max(mod, 1)",
+          "from": 6
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Chill Touch", "Shillelagh", "Produce Flame", "Guidance", "Druidcraft", "Thorn Whip"],
+      "1": [
+        "Entangle",
+        "Healing Word",
+        "Faerie Fire",
+        "Detect Magic",
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        }
+      ],
+      "2": [
+        {
+          "name": "Barkskin",
+          "from": 3
+        },
+        {
+          "name": "Moonbeam",
+          "from": 4
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 4
+        },
+        {
+          "name": "Pass without Trace",
+          "from": 8
+        },
+        {
+          "name": "Spike Growth",
+          "from": 8
+        },
+        {
+          "name": "Blindness/Deafness",
+          "from": 3
+        },
+        {
+          "name": "Gentle Repose",
+          "from": 3
+        }
+      ],
+      "3": [
+        {
+          "name": "Call Lightning",
+          "from": 5
+        },
+        {
+          "name": "Conjure Animals",
+          "from": 6
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 7
+        },
+        {
+          "name": "Plant Growth",
+          "from": 9
+        },
+        {
+          "name": "Animate Dead",
+          "from": 5
+        },
+        {
+          "name": "Gaseous Form",
+          "from": 5
+        }
+      ],
+      "4": [
+        {
+          "name": "Polymorph",
+          "from": 10
+        },
+        {
+          "name": "Wall of Fire",
+          "from": 11
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 12
+        },
+        {
+          "name": "Conjure Woodland Beings",
+          "from": 15
+        },
+        {
+          "name": "Blight",
+          "from": 7
+        },
+        {
+          "name": "Confusion",
+          "from": 7
+        }
+      ],
+      "5": [
+        {
+          "name": "Greater Restoration",
+          "from": 13
+        },
+        {
+          "name": "Mass Cure Wounds",
+          "from": 14
+        },
+        {
+          "name": "Tree Stride",
+          "from": 16
+        },
+        {
+          "name": "Cloudkill",
+          "from": 9
+        },
+        {
+          "name": "Contagion",
+          "from": 9
+        }
+      ],
+      "6": [
+        {
+          "name": "Heal",
+          "from": 17
+        },
+        {
+          "name": "Heroes' Feast",
+          "from": 18
+        },
+        {
+          "name": "Sunbeam",
+          "from": 19
+        }
+      ],
+      "7": [
+        {
+          "name": "Regenerate",
+          "from": 20
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Druid skills, tool, language, ritual casting",
+        "per": {
+          "utility": "2 * skill + tool + language + ritual"
+        },
+        "source": "Druid 1: two skills from the class list, herbalism kit, Druidic, ritual casting of prepared druid rituals (background excluded)"
+      },
+      {
+        "name": "Wild Shape (movement)",
+        "from": 2,
+        "per": {
+          "mobility": "1 + (level >= 4) + (level >= 8) * fly60"
+        },
+        "source": "Druid 2/4/8: beast forms with climb and swim speed (4), then fly speed (8); a giant eagle form counts as fly 60"
+      },
+      {
+        "name": "Wild Shape (scouting)",
+        "from": 2,
+        "per": {
+          "utility": "explore + (level >= 8) * explore"
+        },
+        "source": "Druid 2/8: scout as an animal, then as a flier (exploration features 1 each)"
+      },
+      {
+        "name": "Halo of Spores",
+        "from": 2,
+        "until": 9,
+        "lane": "reaction",
+        "per": {
+          "damage": "(2.5 + (level >= 6) + (level >= 10) + (level >= 14)) * pFail"
+        },
+        "source": "Spores 2: reaction, 1d4 necrotic (d6 at 6, d8 at 10, d10 at 14) to a creature that moves within 10 ft or starts its turn there, Con save negates"
+      },
+      {
+        "name": "Symbiotic Entity (temporary hit points)",
+        "from": 2,
+        "lane": "action",
+        "pool": "wild-shape",
+        "play": "symbiotic-entity",
+        "rounds": 3,
+        "per": {
+          "survivability": "4 * level * 0.8 / fightRounds"
+        },
+        "source": "Spores 2: an action and a Wild Shape use give 4 temporary hit points per druid level for 10 minutes"
+      },
+      {
+        "name": "Symbiotic Entity (Halo doubled)",
+        "from": 2,
+        "until": 9,
+        "lane": "free",
+        "pool": "wild-shape",
+        "play": "symbiotic-entity",
+        "rounds": 3,
+        "per": {
+          "damage": "(2.5 + (level >= 6) + (level >= 10) + (level >= 14)) * pFail"
+        },
+        "source": "Spores 2: the Halo damage die is rolled twice while the entity lasts (the Halo reaction, level 2-9)"
+      },
+      {
+        "name": "Symbiotic Entity (melee)",
+        "from": 2,
+        "lane": "free",
+        "pool": "wild-shape",
+        "play": "symbiotic-entity",
+        "needs": "attack",
+        "rounds": 3,
+        "per": {
+          "damage": "attacks * hit * 3.5"
+        },
+        "source": "Spores 2: melee weapon hits deal an extra 1d6 necrotic (one quarterstaff attack a round, only on rounds the action is the Attack)"
+      },
+      {
+        "name": "Fungal Infestation",
+        "from": 6,
+        "lane": "reaction",
+        "pool": "infestation",
+        "rounds": 2,
+        "per": {
+          "damage": "clamp((21 - tgtAc + 3) / 20, 0.05, 0.95) * 4.5",
+          "control": "0.25 * enemyDpr"
+        },
+        "source": "Spores 6: reaction, a dead Small or Medium creature within 10 ft becomes a zombie with 1 hp that makes one melee attack (+3, 1d6+1) for an hour; Wisdom modifier uses a day; it draws one enemy attack"
+      },
+      {
+        "name": "Spreading Spores",
+        "from": 10,
+        "lane": "bonus",
+        "rounds": 3,
+        "conc": false,
+        "per": {
+          "damage": "2 * (2.5 + (level >= 6) + (level >= 10) + (level >= 14)) * pFail * min(T, 2)"
+        },
+        "source": "Spores 10: bonus action, a 10 ft cube for a minute repeats the Halo damage (doubled by Symbiotic Entity) to creatures that enter or start there, Con save negates, once per turn per creature"
+      },
+      {
+        "name": "Fungal Body",
+        "from": 14,
+        "per": {},
+        "source": "Spores 14: cannot be blinded, deafened, frightened or poisoned; critical hits against you are normal hits (about 5% of the damage taken)",
+        "cut": "0.05"
+      }
+    ]
+  },
+  {
+    "id": "druid-stars",
+    "class": "Druid",
+    "subclass": "Circle of Stars",
+    "source": "TCE",
+    "note": "Wis 16/18/20. Starry Form is used every fight (one Wild Shape use); Archer (bonus action arrow) is the damage choice, Chalice is a heal rider counted at half (the choice is made per form until 10, when it can change each turn, so a flat half for both), Dragon is a concentration bonus counted as 2% of the damage taken and, from 10, a fly 20 hover half of the time. Cosmic Omen: weal (support) or woe (control), each half of the days. Guiding Bolt is the free circle spell and is also cast free prof times a day (Star Map).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": 16,
+      "saves": ["int", "wis"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Druid",
+        "progression": "full",
+        "ability": "wis",
+        "cantrips": [
+          {
+            "from": 1,
+            "value": 2
+          },
+          {
+            "from": 2,
+            "value": 3
+          },
+          {
+            "from": 4,
+            "value": 4
+          },
+          {
+            "from": 10,
+            "value": 5
+          }
+        ]
+      },
+      "pools": [
+        {
+          "id": "wild-shape",
+          "per": "short",
+          "n": "2",
+          "from": 2
+        },
+        {
+          "id": "star-map",
+          "per": "long",
+          "n": "prof",
+          "from": 2
+        },
+        {
+          "id": "omen",
+          "per": "long",
+          "n": "prof",
+          "from": 6
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Guidance", "Produce Flame", "Druidcraft", "Thorn Whip", "Shillelagh", "Mending"],
+      "1": [
+        "Healing Word",
+        "Entangle",
+        "Faerie Fire",
+        "Cure Wounds",
+        {
+          "name": "Detect Magic",
+          "from": 2
+        },
+        {
+          "name": "Guiding Bolt",
+          "from": 2
+        }
+      ],
+      "2": [
+        {
+          "name": "Moonbeam",
+          "from": 3
+        },
+        {
+          "name": "Hold Person",
+          "from": 4
+        },
+        {
+          "name": "Barkskin",
+          "from": 4
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 5
+        },
+        {
+          "name": "Pass without Trace",
+          "from": 8
+        },
+        {
+          "name": "Spike Growth",
+          "from": 9
+        }
+      ],
+      "3": [
+        {
+          "name": "Call Lightning",
+          "from": 6
+        },
+        {
+          "name": "Conjure Animals",
+          "from": 7
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 8
+        },
+        {
+          "name": "Plant Growth",
+          "from": 10
+        }
+      ],
+      "4": [
+        {
+          "name": "Polymorph",
+          "from": 11
+        },
+        {
+          "name": "Wall of Fire",
+          "from": 12
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 13
+        },
+        {
+          "name": "Conjure Woodland Beings",
+          "from": 16
+        }
+      ],
+      "5": [
+        {
+          "name": "Greater Restoration",
+          "from": 14
+        },
+        {
+          "name": "Mass Cure Wounds",
+          "from": 15
+        },
+        {
+          "name": "Tree Stride",
+          "from": 17
+        }
+      ],
+      "6": [
+        {
+          "name": "Heal",
+          "from": 18
+        },
+        {
+          "name": "Heroes' Feast",
+          "from": 19
+        },
+        {
+          "name": "Sunbeam",
+          "from": 20
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Druid skills, tool, language, ritual casting",
+        "per": {
+          "utility": "2 * skill + tool + language + ritual"
+        },
+        "source": "Druid 1: two skills from the class list, herbalism kit, Druidic, ritual casting of prepared druid rituals (background excluded)"
+      },
+      {
+        "name": "Wild Shape (hit point buffer)",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "wild-shape",
+        "rounds": 3,
+        "per": {
+          "survivability": "(2 * level + 8) * 0.8 * (0.5 + 0.5 * (level >= 18)) / fightRounds"
+        },
+        "source": "Druid 2: assume a beast form for hours, its hit points (about 2 x level + 8, CR 1/4 at 2, 1/2 at 4, 1 at 8) are a second pool; half value because the druid then cannot cast, full value from Beast Spells at 18"
+      },
+      {
+        "name": "Wild Shape (movement)",
+        "from": 2,
+        "per": {
+          "mobility": "1 + (level >= 4) + (level >= 8) * fly60"
+        },
+        "source": "Druid 2/4/8: beast forms with climb and swim speed (4), then fly speed (8); a giant eagle form counts as fly 60"
+      },
+      {
+        "name": "Wild Shape (scouting)",
+        "from": 2,
+        "per": {
+          "utility": "explore + (level >= 8) * explore"
+        },
+        "source": "Druid 2/8: scout as an animal, then as a flier (exploration features 1 each)"
+      },
+      {
+        "name": "Starry Form (Archer, Dragon, Full of Stars)",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "wild-shape",
+        "rounds": 3,
+        "per": {
+          "damage": "((4.5 + 4.5 * (level >= 10)) + mod) * spHit + spCrit * (4.5 + 4.5 * (level >= 10))"
+        },
+        "source": "Stars 2/10/14: Wild Shape use, 10 minutes; Archer: bonus action ranged spell attack 1d8 + Wis radiant (2d8 at 10); Dragon: concentration saves treat 9 or lower as 10; Full of Stars 14: resistance to bludgeoning, piercing and slashing (a third of the damage)",
+        "cut": "(0.02 + 0.3 * (level >= 14))"
+      },
+      {
+        "name": "Guiding Bolt (Star Map free casts)",
+        "from": 2,
+        "lane": "action",
+        "pool": "star-map",
+        "rounds": 1,
+        "per": {
+          "damage": "14 * spHit + 14 * spCrit",
+          "support": "allyPerAttack * advGain"
+        },
+        "source": "Stars 2: guiding bolt (4d6 radiant, next attack against the target has advantage) without a slot, proficiency bonus times a long rest"
+      },
+      {
+        "name": "Twinkling Constellations (flight)",
+        "from": 10,
+        "per": {
+          "mobility": "1"
+        },
+        "source": "Stars 10: Dragon constellation grants fly 20 hover (2 points) in about half of the turns (the form can change each turn)"
+      },
+      {
+        "name": "Cosmic Omen (weal)",
+        "from": 6,
+        "lane": "reaction",
+        "pool": "omen",
+        "rounds": 1,
+        "per": {
+          "support": "0.5 * allyPerAttack * 3.5 / 20 / allyHit * 1.3"
+        },
+        "source": "Stars 6: weal (even die, half of the days): reaction adds d6 to an ally attack, save or check within 30 ft; prof uses; x1.3 for saves and checks"
+      },
+      {
+        "name": "Cosmic Omen (woe)",
+        "from": 6,
+        "lane": "reaction",
+        "pool": "omen",
+        "rounds": 1,
+        "per": {
+          "control": "0.5 * enemyDpr / enemyAttacks * 3.5 / 20"
+        },
+        "source": "Stars 6: woe (odd die, half of the days): reaction subtracts d6 from an enemy roll within 30 ft; one attack is 3.5/20 less likely to hit"
+      }
+    ],
+    "riders": [
+      {
+        "name": "Chalice (Starry Form)",
+        "from": 2,
+        "to": "heal",
+        "add": "((4.5 + 4.5 * (level >= 10)) + mod) * 0.5",
+        "source": "Stars 2/10: whenever a slot spell restores hit points, you or a creature within 30 ft regain 1d8 + Wis (2d8 at 10); counted at half (not the constellation every fight)"
+      }
+    ]
+  },
+  {
+    "id": "druid-wildfire",
+    "class": "Druid",
+    "subclass": "Circle of Wildfire",
+    "source": "TCE",
+    "note": "Wis 16/18/20. Wildfire spirit summoned every fight (one Wild Shape use); the spirit attacks on a bonus action (Flame Seed: spell attack, 1d6 + proficiency fire) and draws attacks. Enhanced Bond is two riders (d8 on one fire damage or healing roll, always while the spirit is out). Cauterizing Flames is split half damage and half healing because one use is one or the other. The circle spells (burning hands, cure wounds, flaming sphere, scorching ray, plant growth, revivify, aura of life, fire shield, flame strike, mass cure wounds) are free extras. Spirit teleport moving allies 15 ft is counted as 0.75 mobility.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": 16,
+      "saves": ["int", "wis"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Druid",
+        "progression": "full",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "wild-shape",
+          "per": "short",
+          "n": "2",
+          "from": 2
+        },
+        {
+          "id": "cauterizing",
+          "per": "long",
+          "n": "prof",
+          "from": 10
+        },
+        {
+          "id": "blazing-revival",
+          "per": "long",
+          "n": "1",
+          "from": 14
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Produce Flame", "Guidance", "Druidcraft", "Thorn Whip", "Shillelagh", "Mending"],
+      "1": [
+        "Entangle",
+        "Healing Word",
+        "Faerie Fire",
+        "Detect Magic",
+        {
+          "name": "Burning Hands",
+          "from": 2
+        },
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        }
+      ],
+      "2": [
+        {
+          "name": "Moonbeam",
+          "from": 3
+        },
+        {
+          "name": "Hold Person",
+          "from": 3
+        },
+        {
+          "name": "Barkskin",
+          "from": 4
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 4
+        },
+        {
+          "name": "Pass without Trace",
+          "from": 8
+        },
+        {
+          "name": "Spike Growth",
+          "from": 9
+        },
+        {
+          "name": "Flaming Sphere",
+          "from": 3
+        },
+        {
+          "name": "Scorching Ray",
+          "from": 3
+        }
+      ],
+      "3": [
+        {
+          "name": "Call Lightning",
+          "from": 5
+        },
+        {
+          "name": "Conjure Animals",
+          "from": 6
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 7
+        },
+        {
+          "name": "Plant Growth",
+          "from": 5
+        },
+        {
+          "name": "Revivify",
+          "from": 5
+        }
+      ],
+      "4": [
+        {
+          "name": "Wall of Fire",
+          "from": 8
+        },
+        {
+          "name": "Polymorph",
+          "from": 10
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 11
+        },
+        {
+          "name": "Conjure Woodland Beings",
+          "from": 13
+        },
+        {
+          "name": "Aura of Life",
+          "from": 7
+        },
+        {
+          "name": "Fire Shield",
+          "from": 7
+        }
+      ],
+      "5": [
+        {
+          "name": "Greater Restoration",
+          "from": 12
+        },
+        {
+          "name": "Tree Stride",
+          "from": 14
+        },
+        {
+          "name": "Flame Strike",
+          "from": 9
+        },
+        {
+          "name": "Mass Cure Wounds",
+          "from": 9
+        }
+      ],
+      "6": [
+        {
+          "name": "Heal",
+          "from": 15
+        },
+        {
+          "name": "Heroes' Feast",
+          "from": 16
+        },
+        {
+          "name": "Sunbeam",
+          "from": 17
+        }
+      ],
+      "7": [
+        {
+          "name": "Fire Storm",
+          "from": 18
+        },
+        {
+          "name": "Regenerate",
+          "from": 19
+        }
+      ],
+      "8": [
+        {
+          "name": "Earthquake",
+          "from": 20
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Druid skills, tool, language, ritual casting",
+        "per": {
+          "utility": "2 * skill + tool + language + ritual"
+        },
+        "source": "Druid 1: two skills from the class list, herbalism kit, Druidic, ritual casting of prepared druid rituals (background excluded)"
+      },
+      {
+        "name": "Wild Shape (movement)",
+        "from": 2,
+        "per": {
+          "mobility": "1 + (level >= 4) + (level >= 8) * fly60"
+        },
+        "source": "Druid 2/4/8: beast forms with climb and swim speed (4), then fly speed (8); a giant eagle form counts as fly 60"
+      },
+      {
+        "name": "Wild Shape (scouting)",
+        "from": 2,
+        "per": {
+          "utility": "explore + (level >= 8) * explore"
+        },
+        "source": "Druid 2/8: scout as an animal, then as a flier (exploration features 1 each)"
+      },
+      {
+        "name": "Summon Wildfire Spirit",
+        "from": 2,
+        "lane": "action",
+        "pool": "wild-shape",
+        "rounds": 3,
+        "per": {
+          "damage": "7 * pFail * T / 3",
+          "control": "0.12 * enemyDpr"
+        },
+        "source": "Wildfire 2: an action and one Wild Shape use; creatures within 10 ft of the spirit make a Dex save or take 2d6 fire (once, spread over the three rounds of the effect); the spirit (AC 13, 5 + 5 x level hp, Dodge by default) draws one enemy: 0.12 of an enemy round"
+      },
+      {
+        "name": "Wildfire Spirit (Flame Seed)",
+        "from": 2,
+        "lane": "bonus",
+        "rounds": 1,
+        "per": {
+          "damage": "(3.5 + prof) * spHit",
+          "mobility": "0.75"
+        },
+        "source": "Wildfire 2: bonus action command, Flame Seed is a spell attack for 1d6 + proficiency fire; Fiery Teleportation moves the spirit and allies 15 ft (half of 1.5)"
+      },
+      {
+        "name": "Cauterizing Flames",
+        "from": 10,
+        "lane": "reaction",
+        "pool": "cauterizing",
+        "rounds": 1,
+        "per": {
+          "damage": "(11 + mod) * 0.5",
+          "support": "(11 + mod) * 0.8 * 0.5",
+          "survivability": "(11 + mod) * 0.8 * 0.5 * 0.25"
+        },
+        "source": "Wildfire 10: a creature dying within 30 ft leaves a flame that heals or burns 2d10 + Wis (reaction, prof times a day); half of the uses each"
+      },
+      {
+        "name": "Blazing Revival",
+        "from": 14,
+        "lane": "reaction",
+        "pool": "blazing-revival",
+        "rounds": 3,
+        "per": {
+          "survivability": "hp * 0.5 * 0.8 / fightRounds"
+        },
+        "source": "Wildfire 14: at 0 hit points the spirit drops to 0 and you regain half your hit points and stand up, once a long rest"
+      }
+    ],
+    "riders": [
+      {
+        "name": "Enhanced Bond (fire damage)",
+        "from": 6,
+        "to": "damage",
+        "damageType": ["fire"],
+        "add": "4.5",
+        "source": "Wildfire 6: a spell that deals fire damage while the spirit is out adds a d8 to one damage roll"
+      },
+      {
+        "name": "Enhanced Bond (healing)",
+        "from": 6,
+        "to": "heal",
+        "add": "4.5",
+        "source": "Wildfire 6: a spell that restores hit points while the spirit is out adds a d8 to one healing roll"
+      }
+    ]
+  }
+]

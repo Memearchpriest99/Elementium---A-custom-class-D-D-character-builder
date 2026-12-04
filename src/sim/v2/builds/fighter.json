@@ -1,0 +1,1736 @@
+[
+  {
+    "id": "fighter-champion",
+    "class": "Fighter",
+    "subclass": "Champion",
+    "source": "PHB",
+    "note": "Anchor build: greatsword with Great Weapon Fighting (2d6 rerolling 1s and 2s = 7.333), Strength 16 then 18 then 20, no feats; matches the legacy fighter() damage. Superior Critical is the critMin steps (19 at 3, 18 at 15); Champion 3 itself is that Improved Critical.",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "str",
+      "ac": [
+        {
+          "from": 1,
+          "value": 16
+        },
+        {
+          "from": 5,
+          "value": 18
+        }
+      ],
+      "saves": ["str", "con"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        },
+        {
+          "from": 11,
+          "value": 3
+        }
+      ],
+      "weapon": {
+        "die": 7.333,
+        "critMin": [
+          {
+            "from": 1,
+            "value": 20
+          },
+          {
+            "from": 3,
+            "value": 19
+          },
+          {
+            "from": 15,
+            "value": 18
+          }
+        ]
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "action-surge",
+          "per": "short",
+          "n": "if(level >= 17, 2, 1)",
+          "from": 2
+        },
+        {
+          "id": "second-wind",
+          "per": "short",
+          "n": "1"
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Action Surge",
+        "from": 2,
+        "lane": "extra",
+        "pool": "action-surge",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "action"
+        },
+        "source": "Fighter 2: one additional action on your turn, once per turn, 1 use (2 at 17), short rest"
+      },
+      {
+        "name": "Second Wind",
+        "lane": "bonus",
+        "pool": "second-wind",
+        "per": {
+          "survivability": "(5.5 + level) * 0.8"
+        },
+        "source": "Fighter 1: bonus action, regain 1d10 + fighter level hit points, short rest"
+      },
+      {
+        "name": "Survivor",
+        "from": 18,
+        "per": {
+          "survivability": "(5 + conMod) * 0.8 * 0.5"
+        },
+        "source": "Champion 18: at the start of each turn regain 5 + Con modifier hit points while at or below half HP (half the rounds)"
+      },
+      {
+        "name": "Fighter skills",
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Fighter 1: two skill proficiencies (background excluded: equal for every build)"
+      },
+      {
+        "name": "Remarkable Athlete",
+        "from": 7,
+        "per": {
+          "mobility": "1",
+          "utility": "0.5"
+        },
+        "source": "Champion 7: half proficiency on Str/Dex/Con checks, running long jump + Str modifier feet"
+      },
+      {
+        "name": "Additional Fighting Style",
+        "from": 10,
+        "per": {},
+        "source": "Champion 10: a second Fighting Style, Defense (+1 AC while wearing armor)",
+        "cut": "acCut"
+      },
+      {
+        "name": "Indomitable",
+        "from": 9,
+        "per": {},
+        "source": "Fighter 9/13/17: reroll a failed saving throw, 1/2/3 uses a long rest (about 2% of the damage taken)",
+        "cut": "0.02"
+      }
+    ]
+  },
+  {
+    "id": "fighter-battle-master",
+    "class": "Fighter",
+    "subclass": "Battle Master",
+    "source": "PHB",
+    "note": "Greatsword with Great Weapon Fighting. Maneuvers known: Precision Attack, Trip Attack, Riposte, Menacing Attack, Parry, Rally, Commander's Strike (the table staples). Dice are spent on whichever maneuver fits the axis: the engine splits the pool between the axes (poolShare damage 3, others 1). Skipped (worth nothing on any axis): Student of War artisan tool counted as a tool, Know Your Enemy counted as 0.5 utility.",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "str",
+      "ac": [
+        {
+          "from": 1,
+          "value": 16
+        },
+        {
+          "from": 5,
+          "value": 18
+        }
+      ],
+      "saves": ["str", "con"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        },
+        {
+          "from": 11,
+          "value": 3
+        }
+      ],
+      "weapon": {
+        "die": 7.333
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "action-surge",
+          "per": "short",
+          "n": "if(level >= 17, 2, 1)",
+          "from": 2
+        },
+        {
+          "id": "second-wind",
+          "per": "short",
+          "n": "1"
+        },
+        {
+          "id": "superiority",
+          "per": "short",
+          "n": "if(level >= 15, 6, if(level >= 7, 5, 4))",
+          "from": 3
+        },
+        {
+          "id": "relentless",
+          "per": "encounter",
+          "n": "0.5",
+          "from": 15
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Action Surge",
+        "from": 2,
+        "lane": "extra",
+        "pool": "action-surge",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "action"
+        },
+        "source": "Fighter 2: one additional action on your turn, 1 use (2 at 17), short rest"
+      },
+      {
+        "name": "Second Wind",
+        "from": 1,
+        "lane": "bonus",
+        "pool": "second-wind",
+        "per": {
+          "survivability": "(5.5 + level) * 0.8"
+        },
+        "source": "Fighter 1: bonus action, regain 1d10 + fighter level hit points, short rest"
+      },
+      {
+        "name": "Indomitable",
+        "from": 9,
+        "per": {},
+        "source": "Fighter 9/13/17: reroll a failed saving throw, 1/2/3 uses a long rest (about 2% of the damage taken)",
+        "cut": "0.02"
+      },
+      {
+        "name": "Fighter skills",
+        "from": 1,
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Fighter 1: two skill proficiencies (background excluded: equal for every build)"
+      },
+      {
+        "name": "Maneuvers (4 dice)",
+        "from": 3,
+        "pool": "superiority",
+        "until": 6,
+        "maxPerFight": 2,
+        "poolShare": {
+          "damage": 3,
+          "control": 1,
+          "support": 1,
+          "survivability": 1
+        },
+        "per": {
+          "damage": "hit * if(level >= 18, 6.5, if(level >= 10, 5.5, 4.5)) + 0.5 * min(1 - hit, if(level >= 18, 6.5, if(level >= 10, 5.5, 4.5)) / 20) * strike / max(hit, 0.05)",
+          "control": "clamp((7 + prof + mod - tgtSave) / 20, 0.05, 0.95) * 0.35 * enemyDpr",
+          "support": "allyPerAttack * advGain + 0.8 * if(level >= 18, 6.5, if(level >= 10, 5.5, 4.5))",
+          "survivability": "min(1, hitsTaken) * (if(level >= 18, 6.5, if(level >= 10, 5.5, 4.5)) + 2)"
+        },
+        "source": "Battle Master 3: four d8 superiority dice (short rest), maneuver DC 8 + prof + Str; Precision Attack +d8 to hit, Trip Attack +d8 and prone (Str save), Menacing Attack frightened, Parry reduces damage by d8 + Dex (+2), Rally temp HP d8, Commander's Strike lets an ally attack with +d8"
+      },
+      {
+        "name": "Maneuvers (5-6 dice)",
+        "from": 7,
+        "pool": "superiority",
+        "maxPerFight": 3,
+        "poolShare": {
+          "damage": 3,
+          "control": 1,
+          "support": 1,
+          "survivability": 1
+        },
+        "per": {
+          "damage": "hit * if(level >= 18, 6.5, if(level >= 10, 5.5, 4.5)) + 0.5 * min(1 - hit, if(level >= 18, 6.5, if(level >= 10, 5.5, 4.5)) / 20) * strike / max(hit, 0.05)",
+          "control": "clamp((7 + prof + mod - tgtSave) / 20, 0.05, 0.95) * 0.35 * enemyDpr",
+          "support": "allyPerAttack * advGain + 0.8 * if(level >= 18, 6.5, if(level >= 10, 5.5, 4.5))",
+          "survivability": "min(1, hitsTaken) * (if(level >= 18, 6.5, if(level >= 10, 5.5, 4.5)) + 2)"
+        },
+        "source": "Battle Master 7/15: five then six superiority dice; d10 at 10, d12 at 18 (Improved Combat Superiority); about three dice a fight"
+      },
+      {
+        "name": "Relentless",
+        "from": 15,
+        "pool": "relentless",
+        "maxPerFight": 1,
+        "poolShare": {
+          "damage": 3,
+          "control": 1,
+          "support": 1,
+          "survivability": 1
+        },
+        "per": {
+          "damage": "hit * if(level >= 18, 6.5, if(level >= 10, 5.5, 4.5)) + 0.5 * min(1 - hit, if(level >= 18, 6.5, if(level >= 10, 5.5, 4.5)) / 20) * strike / max(hit, 0.05)",
+          "control": "clamp((7 + prof + mod - tgtSave) / 20, 0.05, 0.95) * 0.35 * enemyDpr",
+          "support": "allyPerAttack * advGain + 0.8 * if(level >= 18, 6.5, if(level >= 10, 5.5, 4.5))",
+          "survivability": "min(1, hitsTaken) * (if(level >= 18, 6.5, if(level >= 10, 5.5, 4.5)) + 2)"
+        },
+        "source": "Battle Master 15: when you roll initiative with no superiority dice left, regain one (once an encounter)"
+      },
+      {
+        "name": "Student of War and Know Your Enemy",
+        "from": 3,
+        "per": {
+          "utility": "tool + (level >= 7) * 0.5"
+        },
+        "source": "Battle Master 3: one artisan tool (0.5); 7: Know Your Enemy compares capabilities of a creature after a minute of study (0.5 knowledge)"
+      }
+    ]
+  },
+  {
+    "id": "fighter-eldritch-knight",
+    "class": "Fighter",
+    "subclass": "Eldritch Knight",
+    "source": "PHB",
+    "note": "Longsword and shield with Dueling, Intelligence 14 (castMod 2). Spells known follow the class table (3 at 3, 4 at 4, 5 at 7, 6 at 8, 7 at 10, 8 at 11, 9 at 13, 10 at 14, 11 at 16), gained in the order listed through `from`; cantrips 2 at 3, 3 at 10; abjuration/evocation picks except Misty Step (level 8 any-school pick) and Haste (14). Skipped: Weapon Bond (cannot be disarmed, summon the weapon: about nothing on the six axes).",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "str",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["str", "con"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        },
+        {
+          "from": 11,
+          "value": 3
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "flat": 2
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "action-surge",
+          "per": "short",
+          "n": "if(level >= 17, 2, 1)",
+          "from": 2
+        },
+        {
+          "id": "second-wind",
+          "per": "short",
+          "n": "1"
+        }
+      ],
+      "casting": {
+        "class": "Fighter",
+        "progression": "third",
+        "ability": "int",
+        "cantrips": [
+          {
+            "from": 1,
+            "value": 0
+          },
+          {
+            "from": 3,
+            "value": 2
+          },
+          {
+            "from": 10,
+            "value": 3
+          }
+        ]
+      }
+    },
+    "spells": {
+      "0": ["Booming Blade", "Green-Flame Blade", "Mage Hand"],
+      "1": [
+        {
+          "name": "Shield",
+          "from": 3
+        },
+        {
+          "name": "Absorb Elements",
+          "from": 3
+        },
+        {
+          "name": "Magic Missile",
+          "from": 3
+        },
+        {
+          "name": "Thunderwave",
+          "from": 4
+        },
+        {
+          "name": "Burning Hands",
+          "from": 11
+        }
+      ],
+      "2": [
+        {
+          "name": "Shatter",
+          "from": 7
+        },
+        {
+          "name": "Misty Step",
+          "from": 8
+        },
+        {
+          "name": "Scorching Ray",
+          "from": 10
+        }
+      ],
+      "3": [
+        {
+          "name": "Fireball",
+          "from": 13
+        },
+        {
+          "name": "Haste",
+          "from": 14
+        },
+        {
+          "name": "Counterspell",
+          "from": 16
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Action Surge",
+        "from": 2,
+        "lane": "extra",
+        "pool": "action-surge",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "action"
+        },
+        "source": "Fighter 2: one additional action on your turn, 1 use (2 at 17), short rest"
+      },
+      {
+        "name": "Second Wind",
+        "from": 1,
+        "lane": "bonus",
+        "pool": "second-wind",
+        "per": {
+          "survivability": "(5.5 + level) * 0.8"
+        },
+        "source": "Fighter 1: bonus action, regain 1d10 + fighter level hit points, short rest"
+      },
+      {
+        "name": "Indomitable",
+        "from": 9,
+        "per": {},
+        "source": "Fighter 9/13/17: reroll a failed saving throw, 1/2/3 uses a long rest (about 2% of the damage taken)",
+        "cut": "0.02"
+      },
+      {
+        "name": "Fighter skills",
+        "from": 1,
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Fighter 1: two skill proficiencies (background excluded: equal for every build)"
+      },
+      {
+        "name": "War Magic",
+        "from": 7,
+        "lane": "bonus",
+        "until": 17,
+        "per": {
+          "damage": "0.15 * strike"
+        },
+        "source": "Eldritch Knight 7: after casting a cantrip as an action, one weapon attack as a bonus action (the cantrip replaces one attack, so the net is the cantrip rider only: Booming Blade or Green-Flame Blade extra damage, about 15% of a strike)"
+      },
+      {
+        "name": "Improved War Magic",
+        "from": 18,
+        "lane": "bonus",
+        "per": {
+          "damage": "0.3 * strike"
+        },
+        "source": "Eldritch Knight 18: after casting any spell as an action, one weapon attack as a bonus action (a leveled spell turn, about 80% as good as a full attack)"
+      },
+      {
+        "name": "Eldritch Strike",
+        "from": 10,
+        "per": {
+          "control": "hit * 0.05 * enemyDpr"
+        },
+        "source": "Eldritch Knight 10: a weapon hit gives the target disadvantage on its next save against your spell (a small lift to the few save spells)",
+        "needs": "attack"
+      },
+      {
+        "name": "Arcane Charge",
+        "from": 15,
+        "per": {
+          "mobility": "teleport30 * 0.5"
+        },
+        "source": "Eldritch Knight 15: teleport up to 30 ft when you use Action Surge (once a short rest, about every other fight)"
+      }
+    ]
+  },
+  {
+    "id": "fighter-purple-dragon-knight",
+    "class": "Fighter",
+    "subclass": "Purple Dragon Knight (Banneret)",
+    "source": "SCAG",
+    "note": "Longsword and shield with Dueling. Rallying Cry rides on Second Wind, Inspiring Surge on Action Surge (own pool so the two do not draw on one another).",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "str",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["str", "con"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        },
+        {
+          "from": 11,
+          "value": 3
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "flat": 2
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "action-surge",
+          "per": "short",
+          "n": "if(level >= 17, 2, 1)",
+          "from": 2
+        },
+        {
+          "id": "second-wind",
+          "per": "short",
+          "n": "1"
+        },
+        {
+          "id": "inspiring-surge",
+          "per": "short",
+          "n": "if(level >= 17, 2, 1)",
+          "from": 10
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Action Surge",
+        "from": 2,
+        "lane": "extra",
+        "pool": "action-surge",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "action"
+        },
+        "source": "Fighter 2: one additional action on your turn, 1 use (2 at 17), short rest"
+      },
+      {
+        "name": "Second Wind",
+        "from": 1,
+        "lane": "bonus",
+        "pool": "second-wind",
+        "per": {
+          "survivability": "(5.5 + level) * 0.8"
+        },
+        "source": "Fighter 1: bonus action, regain 1d10 + fighter level hit points, short rest",
+        "play": "second-wind"
+      },
+      {
+        "name": "Indomitable",
+        "from": 9,
+        "per": {},
+        "source": "Fighter 9/13/17: reroll a failed saving throw, 1/2/3 uses a long rest (about 2% of the damage taken)",
+        "cut": "0.02"
+      },
+      {
+        "name": "Fighter skills",
+        "from": 1,
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Fighter 1: two skill proficiencies (background excluded: equal for every build)"
+      },
+      {
+        "name": "Rallying Cry",
+        "from": 3,
+        "lane": "bonus",
+        "pool": "second-wind",
+        "play": "second-wind",
+        "per": {
+          "support": "level * 3 * 0.8"
+        },
+        "source": "Purple Dragon Knight 3: when you use Second Wind, up to three allies within 60 ft regain hit points equal to your fighter level"
+      },
+      {
+        "name": "Royal Envoy",
+        "from": 7,
+        "per": {
+          "utility": "skill + expertise"
+        },
+        "source": "Purple Dragon Knight 7: Persuasion (or another listed skill) proficiency, double proficiency on Persuasion"
+      },
+      {
+        "name": "Inspiring Surge",
+        "from": 10,
+        "pool": "inspiring-surge",
+        "maxPerFight": 1,
+        "per": {
+          "support": "allyPerAttack * if(level >= 18, 2, 1)"
+        },
+        "source": "Purple Dragon Knight 10/18: when you use Action Surge, one (two at 18) ally within 60 ft makes a weapon attack with its reaction"
+      },
+      {
+        "name": "Bulwark",
+        "from": 15,
+        "per": {
+          "support": "incoming * 0.02"
+        },
+        "source": "Purple Dragon Knight 15: share Indomitable with an ally that failed the same Int/Wis/Cha save (a small part of the damage that comes from those saves)"
+      }
+    ]
+  },
+  {
+    "id": "fighter-arcane-archer",
+    "class": "Fighter",
+    "subclass": "Arcane Archer",
+    "source": "XGE",
+    "note": "Longbow with Archery (+2 to hit), Dexterity 16/18/20 as the main ability, half plate 17 (Dex capped at +2) so AC does not grow. Arcane Shot options: Bursting (3), Enfeebling (3), Grasping (7), Banishing (10), Shadow (15), Seeking or Piercing (18). Shots: 2 per short rest, 1 more each fight from 15 (Ever-Ready Shot); dice shared across axes so control is valued at 60% of the best option. Skipped: Magic Arrow (overcomes resistance, the benchmark has none).",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "dex",
+      "ac": 17,
+      "saves": ["str", "con"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        },
+        {
+          "from": 11,
+          "value": 3
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "atk": 2
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "action-surge",
+          "per": "short",
+          "n": "if(level >= 17, 2, 1)",
+          "from": 2
+        },
+        {
+          "id": "second-wind",
+          "per": "short",
+          "n": "1"
+        },
+        {
+          "id": "arcane-shot",
+          "per": "short",
+          "n": "2",
+          "from": 3
+        },
+        {
+          "id": "ever-ready",
+          "per": "encounter",
+          "n": "0.5",
+          "from": 15
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Action Surge",
+        "from": 2,
+        "lane": "extra",
+        "pool": "action-surge",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "action"
+        },
+        "source": "Fighter 2: one additional action on your turn, 1 use (2 at 17), short rest"
+      },
+      {
+        "name": "Second Wind",
+        "from": 1,
+        "lane": "bonus",
+        "pool": "second-wind",
+        "per": {
+          "survivability": "(5.5 + level) * 0.8"
+        },
+        "source": "Fighter 1: bonus action, regain 1d10 + fighter level hit points, short rest"
+      },
+      {
+        "name": "Indomitable",
+        "from": 9,
+        "per": {},
+        "source": "Fighter 9/13/17: reroll a failed saving throw, 1/2/3 uses a long rest (about 2% of the damage taken)",
+        "cut": "0.02"
+      },
+      {
+        "name": "Fighter skills",
+        "from": 1,
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Fighter 1: two skill proficiencies (background excluded: equal for every build)"
+      },
+      {
+        "name": "Arcane Shot (damage)",
+        "from": 3,
+        "pool": "arcane-shot",
+        "maxPerFight": 2,
+        "per": {
+          "damage": "hit * if(level >= 18, 14, 7) * (1 + 0.5 * (T - 1))"
+        },
+        "source": "Arcane Archer 3: once a turn an arrow carries an option; Bursting Arrow 2d6 force to the target and creatures within 10 ft (4d6 at 18), 2 uses a short rest"
+      },
+      {
+        "name": "Arcane Shot (control)",
+        "from": 3,
+        "pool": "arcane-shot",
+        "maxPerFight": 2,
+        "per": {
+          "control": "hit * clamp((7 + prof + 2 - tgtSave) / 20, 0.05, 0.95) * if(level >= 10, 1, 0.5) * enemyDpr"
+        },
+        "source": "Arcane Archer 3-15: Enfeebling (Con save, half damage dealt), Grasping (speed -10, ongoing damage), Banishing 10 (Cha save, out of the fight a round), Shadow 15 (Wis save, blinded); Arcane Shot DC 8 + prof + Int (14)"
+      },
+      {
+        "name": "Ever-Ready Shot",
+        "from": 15,
+        "pool": "ever-ready",
+        "maxPerFight": 1,
+        "poolShare": {
+          "damage": 1,
+          "control": 1
+        },
+        "per": {
+          "damage": "hit * if(level >= 18, 14, 7) * (1 + 0.5 * (T - 1))",
+          "control": "hit * clamp((7 + prof + 2 - tgtSave) / 20, 0.05, 0.95) * enemyDpr"
+        },
+        "source": "Arcane Archer 15: when you roll initiative with no Arcane Shot left, regain one (once an encounter)"
+      },
+      {
+        "name": "Curving Shot",
+        "from": 7,
+        "lane": "bonus",
+        "per": {
+          "damage": "0.5 * (1 - hit ^ attacks) * strike"
+        },
+        "source": "Arcane Archer 7: bonus action, reroll a missed magic arrow at another target within 60 ft (half the turns have a target and a miss)"
+      },
+      {
+        "name": "Arcane Archer Lore",
+        "from": 3,
+        "per": {
+          "utility": "skill + utilCantrip"
+        },
+        "source": "Arcane Archer 3: Arcana or Nature proficiency and the prestidigitation or druidcraft cantrip"
+      }
+    ]
+  },
+  {
+    "id": "fighter-cavalier",
+    "class": "Fighter",
+    "subclass": "Cavalier",
+    "source": "XGE",
+    "note": "Longsword and shield with Protection and a purchased warhorse (speed 60: +3 mobility; the mount own attacks and hit points are not counted). Hold the Line and Vigilant Defender are valued on opportunity attacks only.",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "str",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["str", "con"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        },
+        {
+          "from": 11,
+          "value": 3
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "flat": 0
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "action-surge",
+          "per": "short",
+          "n": "if(level >= 17, 2, 1)",
+          "from": 2
+        },
+        {
+          "id": "second-wind",
+          "per": "short",
+          "n": "1"
+        },
+        {
+          "id": "mark",
+          "per": "long",
+          "n": "max(1, mod)",
+          "from": 3
+        },
+        {
+          "id": "warding",
+          "per": "long",
+          "n": "max(1, conMod)",
+          "from": 7
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Action Surge",
+        "from": 2,
+        "lane": "extra",
+        "pool": "action-surge",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "action"
+        },
+        "source": "Fighter 2: one additional action on your turn, 1 use (2 at 17), short rest"
+      },
+      {
+        "name": "Second Wind",
+        "from": 1,
+        "lane": "bonus",
+        "pool": "second-wind",
+        "per": {
+          "survivability": "(5.5 + level) * 0.8"
+        },
+        "source": "Fighter 1: bonus action, regain 1d10 + fighter level hit points, short rest"
+      },
+      {
+        "name": "Indomitable",
+        "from": 9,
+        "per": {},
+        "source": "Fighter 9/13/17: reroll a failed saving throw, 1/2/3 uses a long rest (about 2% of the damage taken)",
+        "cut": "0.02"
+      },
+      {
+        "name": "Fighter skills",
+        "from": 1,
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Fighter 1: two skill proficiencies (background excluded: equal for every build)"
+      },
+      {
+        "name": "Protection",
+        "from": 1,
+        "lane": "reaction",
+        "per": {
+          "support": "enemyDpr / enemyAttacks * 0.12"
+        },
+        "source": "Fighting Style Protection (Fighter 1): reaction, disadvantage on an attack against an ally within 5 ft (a hit of about 65% becomes about 42%, half the rounds have an adjacent ally attacked)"
+      },
+      {
+        "name": "Bonus proficiency",
+        "from": 3,
+        "per": {
+          "utility": "skill"
+        },
+        "source": "Cavalier 3: one skill (or a language, 0.25)"
+      },
+      {
+        "name": "Born to the Saddle (mounted)",
+        "from": 3,
+        "per": {
+          "mobility": "3"
+        },
+        "source": "Cavalier 3: mounted on a warhorse (speed 60 ft, bought equipment, not magic): +30 ft of effective speed = 3 points"
+      },
+      {
+        "name": "Unwavering Mark (control)",
+        "from": 3,
+        "per": {
+          "control": "hit * 0.4 * 0.35 * enemyDpr"
+        },
+        "source": "Cavalier 3: a marked creature within 5 ft has disadvantage on attacks that do not target you (half of its attacks go to others)"
+      },
+      {
+        "name": "Unwavering Mark (strike)",
+        "from": 3,
+        "lane": "bonus",
+        "pool": "mark",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "0.7 * (strikeAdv + hitAdv * floor(level / 2))"
+        },
+        "source": "Cavalier 3: bonus action special attack with advantage, +half fighter level damage, when the marked creature damages another (Str modifier uses a long rest, 70% of uses taken)"
+      },
+      {
+        "name": "Warding Maneuver",
+        "from": 7,
+        "lane": "reaction",
+        "pool": "warding",
+        "maxPerFight": 1,
+        "per": {
+          "survivability": "enemyDpr / enemyAttacks * 0.6",
+          "support": "0.7 * enemyDpr / enemyAttacks * 0.6"
+        },
+        "source": "Cavalier 7: reaction, +d8 AC against a hit (about a 22% chance to turn it into a miss) otherwise resistance (half); Con modifier uses a long rest"
+      },
+      {
+        "name": "Hold the Line",
+        "from": 10,
+        "per": {
+          "control": "hit * 0.06 * enemyDpr",
+          "damage": "0.3 * strike"
+        },
+        "source": "Cavalier 10: opportunity attack when a creature moves within your reach; a hit sets its speed to 0 (an enemy held in place: speed 0 only matters for the creatures that wanted to move past, about 6% of an enemy round)"
+      },
+      {
+        "name": "Ferocious Charger",
+        "from": 15,
+        "per": {
+          "control": "0.25 * hit * clamp((7 + prof + mod - tgtSave) / 20, 0.05, 0.95) * 0.35 * enemyDpr"
+        },
+        "source": "Cavalier 15: after moving 10 ft in a line a hit knocks the target prone (Str save, DC 8 + prof + Str), once a turn, on about a quarter of the rounds (the charge round of each fight)"
+      },
+      {
+        "name": "Vigilant Defender",
+        "from": 18,
+        "per": {
+          "damage": "0.7 * strike",
+          "control": "0.05 * enemyDpr"
+        },
+        "source": "Cavalier 18: an opportunity attack reaction on every creature's turn but your own"
+      }
+    ]
+  },
+  {
+    "id": "fighter-samurai",
+    "class": "Fighter",
+    "subclass": "Samurai",
+    "source": "XGE",
+    "note": "Greatsword with Great Weapon Fighting. Fighting Spirit is a bonus action every fight it has uses for (3 a long rest, one more each fight from 10).",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "str",
+      "ac": [
+        {
+          "from": 1,
+          "value": 16
+        },
+        {
+          "from": 5,
+          "value": 18
+        }
+      ],
+      "saves": ["str", "con"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        },
+        {
+          "from": 11,
+          "value": 3
+        }
+      ],
+      "weapon": {
+        "die": 7.333
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "action-surge",
+          "per": "short",
+          "n": "if(level >= 17, 2, 1)",
+          "from": 2
+        },
+        {
+          "id": "second-wind",
+          "per": "short",
+          "n": "1"
+        },
+        {
+          "id": "fighting-spirit",
+          "per": "long",
+          "n": "3",
+          "from": 3
+        },
+        {
+          "id": "tireless",
+          "per": "encounter",
+          "n": "0.5",
+          "from": 10
+        },
+        {
+          "id": "strength-before-death",
+          "per": "long",
+          "n": "1",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Action Surge",
+        "from": 2,
+        "lane": "extra",
+        "pool": "action-surge",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "action"
+        },
+        "source": "Fighter 2: one additional action on your turn, 1 use (2 at 17), short rest"
+      },
+      {
+        "name": "Second Wind",
+        "from": 1,
+        "lane": "bonus",
+        "pool": "second-wind",
+        "per": {
+          "survivability": "(5.5 + level) * 0.8"
+        },
+        "source": "Fighter 1: bonus action, regain 1d10 + fighter level hit points, short rest"
+      },
+      {
+        "name": "Indomitable",
+        "from": 9,
+        "per": {},
+        "source": "Fighter 9/13/17: reroll a failed saving throw, 1/2/3 uses a long rest (about 2% of the damage taken)",
+        "cut": "0.02"
+      },
+      {
+        "name": "Fighter skills",
+        "from": 1,
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Fighter 1: two skill proficiencies (background excluded: equal for every build)"
+      },
+      {
+        "name": "Fighting Spirit",
+        "from": 3,
+        "lane": "bonus",
+        "pool": "fighting-spirit",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "attacks * (strikeAdv - strike)",
+          "survivability": "if(level >= 15, 15, if(level >= 10, 10, 5)) * 0.8"
+        },
+        "source": "Samurai 3: bonus action, advantage on weapon attacks this turn and 5 temporary hit points (10 at 10, 15 at 15); 3 uses a long rest"
+      },
+      {
+        "name": "Tireless Spirit",
+        "from": 10,
+        "lane": "bonus",
+        "pool": "tireless",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "attacks * (strikeAdv - strike)",
+          "survivability": "if(level >= 15, 15, 10) * 0.8"
+        },
+        "source": "Samurai 10: regain one use of Fighting Spirit when you roll initiative with none left (once an encounter)"
+      },
+      {
+        "name": "Bonus proficiency",
+        "from": 3,
+        "per": {
+          "utility": "skill"
+        },
+        "source": "Samurai 3: one skill (or a language, 0.25)"
+      },
+      {
+        "name": "Elegant Courtier",
+        "from": 7,
+        "per": {
+          "utility": "0.5 * social"
+        },
+        "source": "Samurai 7: Wisdom added to Persuasion (0.5 social), proficiency in Wisdom saves (the saves that charm, frighten and hold: a quarter of save damage x prof / 20 x 0.25)",
+        "cut": "0.003 * prof"
+      },
+      {
+        "name": "Rapid Strike",
+        "from": 15,
+        "per": {
+          "damage": "0.3 * strike"
+        },
+        "source": "Samurai 15: forgo advantage on one attack for an extra attack against that target, once a turn (advantage from allies and conditions on about 30% of rounds)"
+      },
+      {
+        "name": "Strength before Death",
+        "from": 18,
+        "lane": "reaction",
+        "pool": "strength-before-death",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "0.5 * action"
+        },
+        "source": "Samurai 18: at 0 hit points, reaction for an immediate extra turn, once a long rest (one extra Attack action, only on the half of days that go that far)"
+      }
+    ]
+  },
+  {
+    "id": "fighter-echo-knight",
+    "class": "Fighter",
+    "subclass": "Echo Knight",
+    "source": "EGW",
+    "note": "Greatsword with Great Weapon Fighting; echo kept up every fight. Skipped: the echo as a flanking or opportunity-attack source beyond Unleash Incarnation (no flanking rule assumed); Reclaim Potential counted once a fight.",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "str",
+      "ac": [
+        {
+          "from": 1,
+          "value": 16
+        },
+        {
+          "from": 5,
+          "value": 18
+        }
+      ],
+      "saves": ["str", "con"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        },
+        {
+          "from": 11,
+          "value": 3
+        }
+      ],
+      "weapon": {
+        "die": 7.333
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "action-surge",
+          "per": "short",
+          "n": "if(level >= 17, 2, 1)",
+          "from": 2
+        },
+        {
+          "id": "second-wind",
+          "per": "short",
+          "n": "1"
+        },
+        {
+          "id": "unleash",
+          "per": "long",
+          "n": "max(1, conMod)",
+          "from": 3
+        },
+        {
+          "id": "unleash-regain",
+          "per": "encounter",
+          "n": "1 - min(1, max(1, conMod) / encounters)",
+          "from": 18
+        },
+        {
+          "id": "shadow-martyr",
+          "per": "short",
+          "n": "1",
+          "from": 10
+        },
+        {
+          "id": "reclaim",
+          "per": "long",
+          "n": "max(1, conMod)",
+          "from": 15
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Action Surge",
+        "from": 2,
+        "lane": "extra",
+        "pool": "action-surge",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "action"
+        },
+        "source": "Fighter 2: one additional action on your turn, 1 use (2 at 17), short rest"
+      },
+      {
+        "name": "Second Wind",
+        "from": 1,
+        "lane": "bonus",
+        "pool": "second-wind",
+        "per": {
+          "survivability": "(5.5 + level) * 0.8"
+        },
+        "source": "Fighter 1: bonus action, regain 1d10 + fighter level hit points, short rest"
+      },
+      {
+        "name": "Indomitable",
+        "from": 9,
+        "per": {},
+        "source": "Fighter 9/13/17: reroll a failed saving throw, 1/2/3 uses a long rest (about 2% of the damage taken)",
+        "cut": "0.02"
+      },
+      {
+        "name": "Fighter skills",
+        "from": 1,
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Fighter 1: two skill proficiencies (background excluded: equal for every build)"
+      },
+      {
+        "name": "Unleash Incarnation",
+        "from": 3,
+        "pool": "unleash",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "strike"
+        },
+        "source": "Echo Knight 3: one additional melee attack from the echo with the Attack action, Con modifier (min 1) uses a long rest"
+      },
+      {
+        "name": "Legion of One (regain)",
+        "from": 18,
+        "pool": "unleash-regain",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "strike"
+        },
+        "source": "Echo Knight 18: regain one Unleash Incarnation when you roll initiative with none left (once an encounter)"
+      },
+      {
+        "name": "Manifest Echo swap",
+        "from": 3,
+        "per": {
+          "mobility": "teleport30"
+        },
+        "source": "Echo Knight 3: bonus action, swap places with the echo (up to 30 ft away) for 15 ft of movement: a 30 ft teleport once a fight"
+      },
+      {
+        "name": "Echo Avatar",
+        "from": 7,
+        "per": {
+          "utility": "2 * explore"
+        },
+        "source": "Echo Knight 7: see and hear through the echo up to 1000 ft for 10 minutes (scouting)"
+      },
+      {
+        "name": "Shadow Martyr",
+        "from": 10,
+        "lane": "reaction",
+        "pool": "shadow-martyr",
+        "maxPerFight": 1,
+        "per": {
+          "support": "enemyDpr / enemyAttacks * 0.7"
+        },
+        "source": "Echo Knight 10: reaction, the echo takes an attack aimed at another creature (an attack is wasted), once a short rest"
+      },
+      {
+        "name": "Reclaim Potential",
+        "from": 15,
+        "pool": "reclaim",
+        "maxPerFight": 1,
+        "per": {
+          "survivability": "(7 + conMod) * 0.8"
+        },
+        "source": "Echo Knight 15: when the echo is destroyed gain 2d6 + Con temporary hit points, Con modifier uses a long rest"
+      }
+    ]
+  },
+  {
+    "id": "fighter-psi-warrior",
+    "class": "Fighter",
+    "subclass": "Psi Warrior",
+    "source": "TCE",
+    "note": "Greatsword with Great Weapon Fighting, Intelligence 14 (+2). Psionic dice: twice proficiency, plus the bonus action regain once a short rest (two rests a day: +2); the engine splits the pool between the axes (poolShare). Telekinetic Movement counted as 1.5 mobility and 1 utility.",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "str",
+      "ac": [
+        {
+          "from": 1,
+          "value": 16
+        },
+        {
+          "from": 5,
+          "value": 18
+        }
+      ],
+      "saves": ["str", "con"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        },
+        {
+          "from": 11,
+          "value": 3
+        }
+      ],
+      "weapon": {
+        "die": 7.333
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "action-surge",
+          "per": "short",
+          "n": "if(level >= 17, 2, 1)",
+          "from": 2
+        },
+        {
+          "id": "second-wind",
+          "per": "short",
+          "n": "1"
+        },
+        {
+          "id": "psi",
+          "per": "long",
+          "n": "2 * prof + 2",
+          "from": 3
+        },
+        {
+          "id": "bulwark",
+          "per": "short",
+          "n": "1",
+          "from": 15
+        },
+        {
+          "id": "telekinetic-master",
+          "per": "long",
+          "n": "1",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Action Surge",
+        "from": 2,
+        "lane": "extra",
+        "pool": "action-surge",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "action"
+        },
+        "source": "Fighter 2: one additional action on your turn, 1 use (2 at 17), short rest"
+      },
+      {
+        "name": "Second Wind",
+        "from": 1,
+        "lane": "bonus",
+        "pool": "second-wind",
+        "per": {
+          "survivability": "(5.5 + level) * 0.8"
+        },
+        "source": "Fighter 1: bonus action, regain 1d10 + fighter level hit points, short rest"
+      },
+      {
+        "name": "Indomitable",
+        "from": 9,
+        "per": {},
+        "source": "Fighter 9/13/17: reroll a failed saving throw, 1/2/3 uses a long rest (about 2% of the damage taken)",
+        "cut": "0.02"
+      },
+      {
+        "name": "Fighter skills",
+        "from": 1,
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Fighter 1: two skill proficiencies (background excluded: equal for every build)"
+      },
+      {
+        "name": "Psionic powers",
+        "from": 3,
+        "pool": "psi",
+        "maxPerFight": 2,
+        "poolShare": {
+          "damage": 2,
+          "survivability": 1,
+          "support": 1
+        },
+        "per": {
+          "damage": "(1 - (1 - hit) ^ attacks) * (if(level >= 17, 6.5, if(level >= 11, 5.5, if(level >= 5, 4.5, 3.5))) + 2)",
+          "survivability": "min(1, hitsTaken) * (if(level >= 17, 6.5, if(level >= 11, 5.5, if(level >= 5, 4.5, 3.5))) + 2)",
+          "support": "min(1, hitsTaken) * (if(level >= 17, 6.5, if(level >= 11, 5.5, if(level >= 5, 4.5, 3.5))) + 2)"
+        },
+        "source": "Psi Warrior 3: Psionic Strike (once a turn, d6 force + Int on a hit), Protective Field (reaction, reduce damage to you or an ally by the die + Int); dice d6, d8 at 5, d10 at 11, d12 at 17"
+      },
+      {
+        "name": "Telekinetic Thrust",
+        "from": 7,
+        "pool": "psi",
+        "maxPerFight": 1,
+        "per": {
+          "control": "hit * clamp((7 + prof + 2 - tgtSave) / 20, 0.05, 0.95) * 0.35 * enemyDpr"
+        },
+        "source": "Psi Warrior 7: on a Psionic Strike hit, Str save (8 + prof + Int) or prone or moved 10 ft"
+      },
+      {
+        "name": "Telekinetic Movement",
+        "from": 3,
+        "per": {
+          "mobility": "1.5",
+          "utility": "explore"
+        },
+        "source": "Psi Warrior 3: action, move a loose object or a willing creature 30 ft (once a short rest, again for a die): moving an ally 30 ft is half of 3 points, plus one use outside the fight"
+      },
+      {
+        "name": "Psi-Powered Leap",
+        "from": 7,
+        "per": {
+          "mobility": "fly60 * 0.5"
+        },
+        "source": "Psi Warrior 7: bonus action, fly speed of twice your walking speed this turn (60 ft: once a short rest, again for a die)"
+      },
+      {
+        "name": "Guarded Mind",
+        "from": 10,
+        "per": {},
+        "source": "Psi Warrior 10: resistance to psychic damage, end charmed or frightened for a die",
+        "cut": "0.03"
+      },
+      {
+        "name": "Bulwark of Force",
+        "from": 15,
+        "lane": "bonus",
+        "pool": "bulwark",
+        "rounds": 3,
+        "maxPerFight": 1,
+        "per": {
+          "support": "2 * acValue"
+        },
+        "source": "Psi Warrior 15: bonus action, half cover (+2 AC and Dex saves) to you and up to Int modifier (2) creatures for a minute, once a fight (a short rest or a die)",
+        "cut": "2 * acCut"
+      },
+      {
+        "name": "Telekinetic Master",
+        "from": 18,
+        "lane": "action",
+        "conc": true,
+        "rounds": 3,
+        "pool": "telekinetic-master",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "strike",
+          "control": "clamp((7 + prof + 2 - tgtSave) / 20, 0.05, 0.95) * 0.5 * enemyDpr"
+        },
+        "source": "Psi Warrior 18: cast telekinesis (concentration, Int save to restrain a creature) with no components, one weapon attack as a bonus action each turn while concentrating, once a long rest or for a die"
+      }
+    ]
+  },
+  {
+    "id": "fighter-rune-knight",
+    "class": "Fighter",
+    "subclass": "Rune Knight",
+    "source": "TCE",
+    "note": "Longsword and shield with Dueling. Runes known (2 at 3, 3 at 7, 4 at 10, 5 at 15): Fire, Hill (3), Cloud (7), Stone (10), Storm (15); each invoked once a short rest, twice from 15. Skipped: the passive rune bonuses (Fire: tool expertise, Cloud: Deception and Sleight of Hand advantage, Frost: Animal Handling and Intimidation, Stone: Insight advantage) are counted as one skill-advantage point in total; Great Stature (growth) worth nothing beyond the damage die.",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "str",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["str", "con"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        },
+        {
+          "from": 11,
+          "value": 3
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "flat": 2
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "action-surge",
+          "per": "short",
+          "n": "if(level >= 17, 2, 1)",
+          "from": 2
+        },
+        {
+          "id": "second-wind",
+          "per": "short",
+          "n": "1"
+        },
+        {
+          "id": "giants-might",
+          "per": "long",
+          "n": "prof",
+          "from": 3
+        },
+        {
+          "id": "rune-fire",
+          "per": "short",
+          "n": "if(level >= 15, 2, 1)",
+          "from": 3
+        },
+        {
+          "id": "rune-hill",
+          "per": "short",
+          "n": "if(level >= 15, 2, 1)",
+          "from": 3
+        },
+        {
+          "id": "rune-cloud",
+          "per": "short",
+          "n": "if(level >= 15, 2, 1)",
+          "from": 7
+        },
+        {
+          "id": "rune-stone",
+          "per": "short",
+          "n": "if(level >= 15, 2, 1)",
+          "from": 10
+        },
+        {
+          "id": "rune-storm",
+          "per": "short",
+          "n": "2",
+          "from": 15
+        },
+        {
+          "id": "runic-shield",
+          "per": "long",
+          "n": "prof",
+          "from": 7
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Action Surge",
+        "from": 2,
+        "lane": "extra",
+        "pool": "action-surge",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "action"
+        },
+        "source": "Fighter 2: one additional action on your turn, 1 use (2 at 17), short rest"
+      },
+      {
+        "name": "Second Wind",
+        "from": 1,
+        "lane": "bonus",
+        "pool": "second-wind",
+        "per": {
+          "survivability": "(5.5 + level) * 0.8"
+        },
+        "source": "Fighter 1: bonus action, regain 1d10 + fighter level hit points, short rest"
+      },
+      {
+        "name": "Indomitable",
+        "from": 9,
+        "per": {},
+        "source": "Fighter 9/13/17: reroll a failed saving throw, 1/2/3 uses a long rest (about 2% of the damage taken)",
+        "cut": "0.02"
+      },
+      {
+        "name": "Fighter skills",
+        "from": 1,
+        "per": {
+          "utility": "2 * skill"
+        },
+        "source": "Fighter 1: two skill proficiencies (background excluded: equal for every build)"
+      },
+      {
+        "name": "Giant's Might",
+        "from": 3,
+        "lane": "bonus",
+        "pool": "giants-might",
+        "rounds": 3,
+        "per": {
+          "damage": "(1 - (1 - hit) ^ attacks) * if(level >= 18, 5.5, if(level >= 10, 4.5, 3.5))"
+        },
+        "source": "Rune Knight 3/10/18: bonus action, Large and advantage on Str checks and saves, once a turn +1d6 damage (1d8 at 10, 1d10 at 18) for a minute; proficiency bonus uses a long rest"
+      },
+      {
+        "name": "Fire Rune",
+        "from": 3,
+        "pool": "rune-fire",
+        "rounds": 2,
+        "maxPerFight": 1,
+        "per": {
+          "damage": "hit * 7 * (1 + 1.5 * clamp((7 + prof + conMod - tgtSave) / 20, 0.05, 0.95))",
+          "control": "clamp((7 + prof + conMod - tgtSave) / 20, 0.05, 0.95) * 0.35 * enemyDpr"
+        },
+        "source": "Rune Knight 3: on a weapon hit +2d6 fire and the target is restrained by flames for a minute (Str save, 8 + prof + Con, 2d6 fire each turn it stays restrained)"
+      },
+      {
+        "name": "Hill Rune",
+        "from": 3,
+        "lane": "bonus",
+        "pool": "rune-hill",
+        "rounds": 3,
+        "maxPerFight": 1,
+        "per": {},
+        "source": "Rune Knight 3: bonus action, resistance to bludgeoning, piercing and slashing for a minute (a third of what hits), plus resistance and advantage against poison",
+        "cut": "1 / 3"
+      },
+      {
+        "name": "Cloud Rune",
+        "from": 7,
+        "lane": "reaction",
+        "pool": "rune-cloud",
+        "maxPerFight": 1,
+        "per": {
+          "survivability": "min(1, hitsTaken) * enemyDpr / enemyAttacks"
+        },
+        "source": "Rune Knight 7: reaction, when you or a creature within 30 ft is hit, redirect the attack to another creature within 30 ft"
+      },
+      {
+        "name": "Stone Rune",
+        "from": 10,
+        "lane": "reaction",
+        "pool": "rune-stone",
+        "rounds": 2,
+        "maxPerFight": 1,
+        "per": {
+          "control": "clamp((7 + prof + conMod - tgtSave) / 20, 0.05, 0.95) * 0.5 * enemyDpr"
+        },
+        "source": "Rune Knight 10: reaction when a creature within 30 ft ends its turn: Wis save (8 + prof + Con) or charmed, incapacitated and speed 0 for a minute (repeats the save each turn)"
+      },
+      {
+        "name": "Storm Rune",
+        "from": 15,
+        "lane": "bonus",
+        "pool": "rune-storm",
+        "rounds": 3,
+        "maxPerFight": 1,
+        "per": {
+          "control": "0.1 * enemyDpr",
+          "support": "0.05 * enemyDpr"
+        },
+        "source": "Rune Knight 15: bonus action, for a minute use your reaction to give advantage or disadvantage on a creature's attack, save or check within 60 ft"
+      },
+      {
+        "name": "Runic Shield",
+        "from": 7,
+        "lane": "reaction",
+        "pool": "runic-shield",
+        "maxPerFight": 1,
+        "per": {
+          "support": "0.7 * enemyDpr / enemyAttacks * 0.5"
+        },
+        "source": "Rune Knight 7: reaction, an attacker rerolls its d20 against an ally within 60 ft; proficiency bonus uses a long rest"
+      },
+      {
+        "name": "Rune Knight proficiencies",
+        "from": 3,
+        "per": {
+          "utility": "tool + language"
+        },
+        "source": "Rune Knight 3: smith's tools (0.5), Giant (0.25); darkvision comes with the Stone Rune below"
+      },
+      {
+        "name": "Stone Rune darkvision",
+        "from": 10,
+        "per": {
+          "utility": "0.5 * explore"
+        },
+        "source": "Rune Knight 10 (Stone Rune): darkvision 120 ft"
+      }
+    ]
+  }
+]

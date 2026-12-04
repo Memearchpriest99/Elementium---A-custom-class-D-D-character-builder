@@ -1,0 +1,65 @@
+/* Level star row (LevelStars.tsx): a constellation seen edge-on. */
+.level-stars {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.level-track {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  border-radius: 0.5rem;
+  outline: none;
+}
+.level-track:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.level-svg {
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  overflow: visible;
+}
+.level-link {
+  stroke: var(--muted);
+  stroke-opacity: 0.35;
+  stroke-width: 1;
+}
+.level-link.lit {
+  stroke: var(--accent);
+  stroke-opacity: 0.9;
+}
+.level-star {
+  cursor: pointer;
+}
+.level-star path {
+  fill: var(--muted);
+  fill-opacity: 0.45;
+  transition: fill 150ms;
+}
+.level-hit {
+  fill: transparent;
+}
+.level-star.lit path {
+  fill: var(--accent);
+  fill-opacity: 1;
+  filter: drop-shadow(0 0 3px var(--accent));
+}
+.level-star.current path {
+  fill: #fff;
+  transform: scale(1.7);
+  filter: drop-shadow(0 0 6px var(--accent)) drop-shadow(0 0 12px var(--accent));
+}
+.level-star:hover path {
+  fill-opacity: 1;
+}
+.level-now {
+  font-size: 0.95rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .level-star path {
+    transition: none;
+  }
+}

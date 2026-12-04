@@ -1,0 +1,67 @@
+{
+  "Animate Objects": {
+    "note": "ten tiny objects at the 5th-level slot, two more per slot level above; each +8 for 1d4+4 (a table-ready 3.5 expected per object after misses and spread)",
+    "damage": "(10 + 2 * (slotLevel - 5)) * 3.5"
+  },
+  "Mislead": {
+    "note": "invisible plus an illusory double: an escape and scouting spell, not a control spell",
+    "control": "0",
+    "utility": "2"
+  },
+  "Modify Memory": {
+    "note": "a social spell (rewriting a memory), not a combat control",
+    "control": "0",
+    "utility": "2"
+  },
+  "Control Water": {
+    "note": "floods and parts water: an environmental utility spell, not damage",
+    "damage": "0",
+    "control": "0",
+    "utility": "1.5"
+  },
+  "Crusader's Mantle": {
+    "note": "allies within 30 ft add 1d4 radiant to weapon attacks: allies x attacks x hit chance x 2.5",
+    "damage": "0",
+    "support": "allies * allyAttacks * allyHit * 2.5"
+  },
+  "Aura of Vitality": {
+    "note": "bonus action each turn heals 2d6 (7) to one creature for a minute, concentration; the action is spent only on the cast",
+    "lane": "action",
+    "laneRounds": 1,
+    "conc": true,
+    "rounds": 3,
+    "support": "7 * 0.8 * 0.9",
+    "survivability": "7 * 0.8 * 0.1"
+  },
+  "Pass without Trace": {
+    "note": "+10 Stealth for the whole party for an hour: an exploration feature at the top of the rubric (3)",
+    "utility": "3"
+  },
+  "Animate Dead": {
+    "note": "skeletons or zombies for 24 hours, cast each day and not a slot per fight: two at the 3rd-level slot, two more per level above, at most six; each about 3.3 damage a round after misses",
+    "daily": true,
+    "damage": "min(6, 2 + 2 * (slotLevel - 3)) * 3.3"
+  },
+  "Antilife Shell": {
+    "note": "a 10 ft shell melee creatures cannot enter: about half of the damage taken from melee enemies, concentration",
+    "cut": "0.5"
+  },
+  "Confusion": {
+    "note": "a 10 ft sphere, Wis save each turn; creatures lose actions about 0.6 of the time: one third of an enemy round each round for up to three enemies",
+    "control": "min(T, 3) * enemyDpr * pFail * 0.6"
+  },
+  "Compulsion": {
+    "note": "Wis save: chosen creatures are herded away from the caster's choice of direction, a round of lost attacks roughly half the time",
+    "control": "min(T, 3) * enemyDpr * pFail * 0.4"
+  },
+  "Suggestion": {
+    "note": "a single reasonable command for up to eight hours; in combat a half enemy round lost on a failed save, plus a social utility",
+    "control": "pFail * enemyDpr * 0.5",
+    "utility": "2"
+  },
+  "Warding Bond": {
+    "note": "+1 AC and saves and resistance to all damage for the target, but the caster takes the same damage: the damage is moved, not removed. Valued as +1 AC and saves for one ally (the transfer is a wash)",
+    "support": "acValue * 2",
+    "survivability": "0"
+  }
+}

@@ -1,0 +1,20 @@
+[package]
+name = "elementium"
+version = "0.1.0"
+description = "Elementium character builder and skill tree"
+edition = "2021"
+
+[lib]
+name = "elementium_lib"
+crate-type = ["rlib"] # desktop only: no cdylib/staticlib link steps
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+
+[profile.release]
+incremental = true # faster rebuilds of the app crate

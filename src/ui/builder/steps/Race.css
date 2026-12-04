@@ -1,0 +1,182 @@
+/* Race step: two pick stages (main race, then subrace) and a detail panel below them. */
+
+.race-stage {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  margin: 1rem 0 0.4rem;
+}
+
+.race-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.6rem;
+}
+
+.skill-dropdowns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.language-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: flex-end;
+}
+
+/* the card: the race image fills it, a scroll-frame stat card sits on the lower part; no image = silhouette on a dark ground */
+.race-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 15rem;
+  padding: 0.4rem;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--scroll-ink);
+  cursor: pointer;
+  text-align: center;
+  font: inherit;
+}
+
+.race-card:hover {
+  border-color: var(--muted);
+}
+
+.race-card[aria-pressed='true'] {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+.race-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.race-card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.race-card-fallback {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: flex;
+  justify-content: center;
+  padding-top: 1.2rem;
+  color: var(--muted);
+}
+
+.race-card-stats {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0.6rem;
+  /* a more opaque pane than the shared frame so the text stays readable over any image */
+  background: rgba(46, 36, 24, 0.94);
+}
+
+.race-card[aria-pressed='true'] .race-card-name {
+  color: var(--gold);
+}
+
+.race-art {
+  width: 72px;
+  height: 72px;
+}
+
+.race-card-name {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--scroll-ink);
+}
+
+.race-card-name small {
+  font-weight: 400;
+  color: var(--scroll-muted);
+}
+
+.race-card-benefit {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--scroll-muted);
+}
+
+.race-detail {
+  margin-top: 1.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.race-title {
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  margin: 0 0 0.2rem;
+}
+
+.race-sub {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--gold);
+  margin: 1.1rem 0 0.3rem;
+}
+
+.race-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 0.8rem 0;
+}
+
+.race-nav button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* each racial trait sits in its own scroll-frame box, spaced apart */
+.race-traits {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.race-traits > .scroll-frame p {
+  margin: 0.2rem 0;
+}
+
+/* source sits next to the race name; size and speed stack below it */
+.race-source {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.race-stats {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* the set bonus and the chosen bonus share one line, in the same font */
+.race-bonus-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+}
+.race-bonus-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}

@@ -1,0 +1,20 @@
+# Balance simulation overview
+
+Read when touching `src/sim`. Per-element decisions are in `sim-findings/`; measured tables are in the `*_Report.md` files in `docs/reports/` (rewritten only by `pnpm sim:legacy` and the v2 scripts, WRITE_REPORTS=1). The Spirit and Weaver sims are likewise barrels (`spiritPlays.ts`, `weaverPlays.ts`) over `spirit/` and `weaver/` (rules = knobs, mixes/features = the cards, kit = the plays, evaluate).
+
+**Model:** pure TS, expected values, no dice.
+- `martial.ts` (Fighter/Champion, Monk/Open Hand), `casters.ts` (Sorcerer/Draconic, Wizard/Evocation; 2014 PHB slots, best damage spell per slot).
+- `elementium.ts` (a barrel over `elementium/{builds,tuning,model}.ts`; `builds.ts` holds the `*_BASE_BUILD` tree paths, `tuning.ts` the `TUNING` knobs): Fire, Metal/Blade and Wood (Animal/Wolf, Knowledge/Archivist) Masters as ordered tree paths, legal under the real `whyNot`. Numeric node effects come from `abilities.json`; other modelled nodes are coded by id. Chi is shared across a six-encounter day by DP. `TUNING` holds every node/feature number the model reads; its defaults must match the data, and a scratch test can override it to price a change before editing the data.
+- `scenario.ts`: the yardstick (benchmark AC/saves by level, day model, pre-generated ability scores, no feats/items).
+- Each model returns `burst` (round 1), `nova` (first three rounds), `sustained` (whole day) and `atWill`.
+- `engine.ts`/`party.ts`/`primitives.ts` (shared damage-equivalent helpers): the multi-axis play engine (damage, healing = HP x 0.8, support = damage-equivalent, defense). A `Play` has a lane, a resource (slot level, chi or shared pool) and per-round values; 75% of the day's slots/chi go to the axis being measured. Party = the character + 3 Fighter-damage allies; enemies = DMG monster-by-CR midpoints.
+
+**Tests:** there is no legacy band verdict any more (`balance.test.ts` and `report.ts` were removed; the verdict is the v2 model in `src/sim/v2`). The legacy suites only assert, and write their `*_Report.md` only under `pnpm sim:legacy`. `sim.test.ts` holds hand-verified sanity checks. `sim.test.ts` holds hand-verified sanity checks. `tuning.test.ts` checks every `TUNING` default that restates a number in the data text (Searing Bolt die, Cinder, Aftermath, Inferno, Overheat, Blade Swarm, Archivist, Wolf second beast, free bonus bolt, Body); `beastDownPerFight` and `bodyEnabled` are sim assumptions. `whatIf.test.ts` writes `docs/reports/WhatIf_Report.md` for two default-OFF what-ifs: `WEAVER.bodyShared` and `PARTY.mix = 'mixed'` (a mixed-ally party). `weaver.test.ts` prices the Weaver Calling (`weaverPlays.ts`, a barrel over `weaver/`; writes `docs/reports/Weaver_Report.md`; see `sim-findings/weaver.md`). `support.test.ts` checks class identity (Life cleric heals most, bards support most, druids/Light cleric deal the most damage).
+
+**Adopted rebalances** (the text is already in the data): Fire Damage clump keeps Searing Bolt, Lethal Edge, Keen Bolt and Steady Aim as its damage, other nodes no longer add damage; Cinder Bolts once per turn; Overheat once per long rest; Blade Swarm half-proficiency blades, no die growth. Wood: only one beast makes attacks (`TUNING.secondBeastAttacks` = 0), Archivist bonus once per turn, a destroyed beast takes the Heartwood Beast Action again (sim assumes destroyed in 1 of 3 fights). The user accepted the resulting Fire and Metal damage and asked not to tune them further. Wood Animal at-will stays about 1.7-1.8x at L15+ (persistent beast is free).
+
+**Not modelled:** non-damage value (utility, control, defence) in the main model, Blast riders on Metal beyond Shrapnel, Metal's Twist riders, Lash/other diamonds, the diamonds' per-element variants, Elemental Ward.
+
+**Engine rule:** a lasting (multi-round) effect must be flagged `conc` (or given a once-per-encounter pool), or the engine recasts it every round and stacks copies.
+
+**Docx:** `docs/design/Elementium_4.docx` carries the Spirit and Weaver work (the Weaver section was added in place and never rendered in Word) and is otherwise hand-edited by the user: edit it in place.

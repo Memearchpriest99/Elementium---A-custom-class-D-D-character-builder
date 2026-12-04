@@ -1,0 +1,115 @@
+/* Proficiencies step: one block per category, separated by dividing lines. */
+.prof-step {
+  display: flex;
+  flex-direction: column;
+}
+/* each group is its own scroll-frame box (padding and edges come from scrollFrame.css) */
+.prof-section {
+  margin-top: 0.6rem;
+}
+.prof-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 6px;
+}
+.prof-head h3,
+.prof-subhead {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--gold);
+  font-weight: normal;
+  letter-spacing: 0.02em;
+}
+.prof-subhead {
+  font-size: 1rem;
+  color: var(--accent);
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.prof-count {
+  font-size: 0.9rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.prof-group {
+  margin-top: 8px;
+}
+.prof-group .note {
+  margin: 4px 0;
+}
+.prof-list {
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.prof-locked {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 2px 8px;
+  color: var(--text-secondary);
+  opacity: 0.85;
+}
+.prof-lock {
+  width: 11px;
+  height: 11px;
+  color: var(--text-secondary);
+  flex: none;
+}
+.prof-lock rect {
+  fill: currentColor;
+}
+.prof-star-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.prof-star {
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  padding: 0 2px;
+  line-height: 1;
+  cursor: help;
+  border-radius: 4px;
+}
+.prof-star:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.prof-tip {
+  display: none;
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  z-index: 5;
+  min-width: max-content;
+  max-width: 260px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 0.9rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+.prof-star-wrap:hover .prof-tip,
+.prof-star:focus + .prof-tip {
+  display: block;
+}
+.prof-empty {
+  margin: 0 0 6px;
+}

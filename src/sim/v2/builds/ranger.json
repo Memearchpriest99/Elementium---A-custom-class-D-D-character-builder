@@ -1,0 +1,1804 @@
+[
+  {
+    "id": "ranger-beast-master",
+    "class": "Ranger",
+    "subclass": "Beast Master",
+    "source": "PHB",
+    "note": "Longbow, Archery, a wolf as the Ranger’s Companion (the original PHB companion, the one Exceptional Training, Bestial Fury and Share Spells are written for). The companion needs the ranger to give up attacks to command it, so net damage is small until Bestial Fury. Skipped as worth nothing: Share Spells (level 15, hardly any self-target spell on the list).",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["str", "dex"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "atk": 2
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Ranger",
+        "progression": "half",
+        "ability": "wis"
+      },
+      "pools": []
+    },
+    "spells": {
+      "1": [
+        {
+          "name": "Hunter's Mark",
+          "from": 2
+        },
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        },
+        {
+          "name": "Absorb Elements",
+          "from": 3,
+          "until": 4
+        }
+      ],
+      "2": [
+        {
+          "name": "Pass without Trace",
+          "from": 5
+        },
+        {
+          "name": "Spike Growth",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Lightning Arrow",
+          "from": 9
+        },
+        {
+          "name": "Conjure Animals",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Freedom of Movement",
+          "from": 13
+        },
+        {
+          "name": "Conjure Woodland Beings",
+          "from": 15
+        }
+      ],
+      "5": [
+        {
+          "name": "Swift Quiver",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Ranger skills",
+        "from": 1,
+        "per": {
+          "utility": "3 * skill"
+        },
+        "source": "Ranger 1: three skills from the class list (armor, weapons and tools are not scored)"
+      },
+      {
+        "name": "Favored Enemy",
+        "from": 1,
+        "per": {
+          "utility": "language * (1 + (level >= 6) + (level >= 14)) + 0.5 * social"
+        },
+        "source": "Ranger 1 (PHB): advantage on Survival to track and Intelligence checks to recall the chosen type, one language; a new type and language at 6 and 14"
+      },
+      {
+        "name": "Natural Explorer",
+        "from": 1,
+        "per": {
+          "utility": "explore * (1.5 + 0.5 * (level >= 6) + 0.5 * (level >= 10))",
+          "mobility": "ignore * 0.5"
+        },
+        "source": "Ranger 1 (PHB): favored terrain doubles proficiency on Int and Wis checks, ignores difficult terrain, no getting lost, double foraging, stealth at normal pace; more terrains at 6 and 10; the terrain is one of several, so half a point of ignored terrain"
+      },
+      {
+        "name": "Primeval Awareness",
+        "from": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Ranger 3 (PHB): expend a slot to sense aberrations, celestials, dragons, elementals, fey, fiends and undead within 1 mile (detection feature = 1)"
+      },
+      {
+        "name": "Land’s Stride",
+        "from": 8,
+        "per": {
+          "mobility": "ignore"
+        },
+        "source": "Ranger 8: moving through nonmagical difficult terrain costs no extra movement and plants do not hinder you (ignore terrain = 1)"
+      },
+      {
+        "name": "Hide in Plain Sight",
+        "from": 10,
+        "per": {
+          "utility": "explore * 2"
+        },
+        "source": "Ranger 10: camouflage for +10 to Stealth when still, after a minute of preparation (stealth feature, between 1 and 3)"
+      },
+      {
+        "name": "Vanish",
+        "from": 14,
+        "per": {
+          "utility": "explore * 1.5",
+          "damage": "attacks * (strikeAdv - strike) * 0.35"
+        },
+        "source": "Ranger 14: Hide as a bonus action and cannot be tracked by nonmagical means; the hidden attack has advantage when cover is available, about a third of the rounds"
+      },
+      {
+        "name": "Feral Senses",
+        "from": 18,
+        "per": {
+          "utility": "explore * 1.5"
+        },
+        "source": "Ranger 18: no disadvantage against creatures you cannot see within 30 ft and you know where invisible creatures are (senses feature)"
+      },
+      {
+        "name": "Ranger's Companion (attack)",
+        "from": 3,
+        "per": {
+          "damage": "max(0, 0.9 * (1 + (level >= 11)) * ((hit - 0.1 + 0.5 * (hitAdv - hit)) * (7 + prof) + (crit + 0.5 * (critAdv - crit)) * 5) - (strike + max(hit, spHit) * 3.5) * max(1, attacks - 1))",
+          "control": "hitAdv * 0.35 * enemyDpr * 0.25"
+        },
+        "source": "Beast Master 3, 11: wolf bite 2d4+2 plus the proficiency bonus (added to attacks and damage) with Pack Tactics advantage half the time (it needs an ally next to the target), prone on a failed DC 11 Str save (about a third fail, prone worth a quarter of a round of enemy damage); commanding it costs the ranger's action before level 5 and all but one attack at 5+ (with that attack's Hunter's Mark die), two bites from 11 (Bestial Fury); the wolf has no Archery bonus (hit - 0.1) and is down about one round in ten (hit points 4 x level)"
+      },
+      {
+        "name": "Ranger's Companion (presence)",
+        "from": 3,
+        "per": {
+          "utility": "2 * craft"
+        },
+        "source": "Beast Master 3: hit points 4 x ranger level, the beast draws a tenth of the attacks; scout, carrier and tracker, a companion (rubric 1-3, counted 2)",
+        "cut": "0.1"
+      },
+      {
+        "name": "Exceptional Training",
+        "from": 7,
+        "lane": "bonus",
+        "per": {
+          "damage": "attacks * (strikeAdv - strike) * 0.3"
+        },
+        "source": "Beast Master 7: bonus action to command Dash, Disengage or Help on turns the beast does not attack; Help gives the ranger advantage when it is adjacent, about a third of the rounds"
+      }
+    ]
+  },
+  {
+    "id": "ranger-hunter",
+    "class": "Ranger",
+    "subclass": "Hunter",
+    "source": "PHB",
+    "note": "Longbow, Archery. Hunter’s Prey: Colossus Slayer; Defensive Tactics: Multiattack Defense; Multiattack: Volley; Superior Hunter’s Defense: Evasion (the usual picks, damage focused). The untaken options (Giant Killer, Horde Breaker, Escape the Horde, Steel Will, Whirlwind Attack, Stand Against the Tide, Uncanny Dodge) are alternatives and not scored.",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["str", "dex"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "atk": 2
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Ranger",
+        "progression": "half",
+        "ability": "wis"
+      },
+      "pools": []
+    },
+    "spells": {
+      "1": [
+        {
+          "name": "Hunter's Mark",
+          "from": 2
+        },
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        },
+        {
+          "name": "Absorb Elements",
+          "from": 3,
+          "until": 4
+        }
+      ],
+      "2": [
+        {
+          "name": "Pass without Trace",
+          "from": 5
+        },
+        {
+          "name": "Spike Growth",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Lightning Arrow",
+          "from": 9
+        },
+        {
+          "name": "Conjure Animals",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Freedom of Movement",
+          "from": 13
+        },
+        {
+          "name": "Conjure Woodland Beings",
+          "from": 15
+        }
+      ],
+      "5": [
+        {
+          "name": "Swift Quiver",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Ranger skills",
+        "from": 1,
+        "per": {
+          "utility": "3 * skill"
+        },
+        "source": "Ranger 1: three skills from the class list (armor, weapons and tools are not scored)"
+      },
+      {
+        "name": "Favored Enemy",
+        "from": 1,
+        "per": {
+          "utility": "language * (1 + (level >= 6) + (level >= 14)) + 0.5 * social"
+        },
+        "source": "Ranger 1 (PHB): advantage on Survival to track and Intelligence checks to recall the chosen type, one language; a new type and language at 6 and 14"
+      },
+      {
+        "name": "Natural Explorer",
+        "from": 1,
+        "per": {
+          "utility": "explore * (1.5 + 0.5 * (level >= 6) + 0.5 * (level >= 10))",
+          "mobility": "ignore * 0.5"
+        },
+        "source": "Ranger 1 (PHB): favored terrain doubles proficiency on Int and Wis checks, ignores difficult terrain, no getting lost, double foraging, stealth at normal pace; more terrains at 6 and 10; the terrain is one of several, so half a point of ignored terrain"
+      },
+      {
+        "name": "Primeval Awareness",
+        "from": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Ranger 3 (PHB): expend a slot to sense aberrations, celestials, dragons, elementals, fey, fiends and undead within 1 mile (detection feature = 1)"
+      },
+      {
+        "name": "Land’s Stride",
+        "from": 8,
+        "per": {
+          "mobility": "ignore"
+        },
+        "source": "Ranger 8: moving through nonmagical difficult terrain costs no extra movement and plants do not hinder you (ignore terrain = 1)"
+      },
+      {
+        "name": "Hide in Plain Sight",
+        "from": 10,
+        "per": {
+          "utility": "explore * 2"
+        },
+        "source": "Ranger 10: camouflage for +10 to Stealth when still, after a minute of preparation (stealth feature, between 1 and 3)"
+      },
+      {
+        "name": "Vanish",
+        "from": 14,
+        "per": {
+          "utility": "explore * 1.5",
+          "damage": "attacks * (strikeAdv - strike) * 0.35"
+        },
+        "source": "Ranger 14: Hide as a bonus action and cannot be tracked by nonmagical means; the hidden attack has advantage when cover is available, about a third of the rounds"
+      },
+      {
+        "name": "Feral Senses",
+        "from": 18,
+        "per": {
+          "utility": "explore * 1.5"
+        },
+        "source": "Ranger 18: no disadvantage against creatures you cannot see within 30 ft and you know where invisible creatures are (senses feature)"
+      },
+      {
+        "name": "Colossus Slayer",
+        "from": 3,
+        "per": {
+          "damage": "(if(attacks >= 2, 1 - (1 - hit) * (1 - hit), hit)) * 4.5 * 0.9"
+        },
+        "source": "Hunter 3: +1d8 once a turn on a weapon hit against a creature below its maximum hit points (all but the first attack of a fight)"
+      },
+      {
+        "name": "Multiattack Defense",
+        "from": 7,
+        "per": {
+          "survivability": "0.2 * (enemyAttacks - 1) * enemyHit * incoming / max(hitsTaken, 0.01)"
+        },
+        "source": "Hunter 7: after a creature hits you, +4 AC against its other attacks that turn; each of its later attacks hits 20% less often"
+      },
+      {
+        "name": "Volley",
+        "from": 11,
+        "per": {
+          "damage": "max(0, T - attacks) * strike"
+        },
+        "source": "Hunter 11: action, one ranged attack against every creature within 10 ft of a point; only better than the Attack action when there are more targets than attacks (group fights; nothing against one target)"
+      },
+      {
+        "name": "Evasion",
+        "from": 15,
+        "per": {},
+        "source": "Hunter 15: no damage on a successful Dex save and half on a failure; a quarter of damage is saves, 40% of them Dex, evasion removes half of that damage",
+        "cut": "0.25 * 0.4 * 0.5"
+      }
+    ]
+  },
+  {
+    "id": "ranger-gloom-stalker",
+    "class": "Ranger",
+    "subclass": "Gloom Stalker",
+    "source": "XGE",
+    "note": "Longbow, Archery, ambush opener. Skipped as worth nothing: Iron Mind is counted as extra Wis save proficiency; Umbral Sight invisibility only in darkness (counted as the darkvision feature).",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["str", "dex"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "atk": 2
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Ranger",
+        "progression": "half",
+        "ability": "wis"
+      },
+      "pools": []
+    },
+    "spells": {
+      "1": [
+        {
+          "name": "Hunter's Mark",
+          "from": 2
+        },
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        },
+        {
+          "name": "Absorb Elements",
+          "from": 3,
+          "until": 4
+        },
+        {
+          "name": "Disguise Self",
+          "from": 3
+        }
+      ],
+      "2": [
+        {
+          "name": "Pass without Trace",
+          "from": 5
+        },
+        {
+          "name": "Spike Growth",
+          "from": 5
+        },
+        {
+          "name": "Rope Trick",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Lightning Arrow",
+          "from": 9
+        },
+        {
+          "name": "Conjure Animals",
+          "from": 9
+        },
+        {
+          "name": "Fear",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Freedom of Movement",
+          "from": 13
+        },
+        {
+          "name": "Conjure Woodland Beings",
+          "from": 15
+        },
+        {
+          "name": "Greater Invisibility",
+          "from": 13
+        }
+      ],
+      "5": [
+        {
+          "name": "Swift Quiver",
+          "from": 17
+        },
+        {
+          "name": "Seeming",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Ranger skills",
+        "from": 1,
+        "per": {
+          "utility": "3 * skill"
+        },
+        "source": "Ranger 1: three skills from the class list (armor, weapons and tools are not scored)"
+      },
+      {
+        "name": "Favored Enemy",
+        "from": 1,
+        "per": {
+          "utility": "language * (1 + (level >= 6) + (level >= 14)) + 0.5 * social"
+        },
+        "source": "Ranger 1 (PHB): advantage on Survival to track and Intelligence checks to recall the chosen type, one language; a new type and language at 6 and 14"
+      },
+      {
+        "name": "Natural Explorer",
+        "from": 1,
+        "per": {
+          "utility": "explore * (1.5 + 0.5 * (level >= 6) + 0.5 * (level >= 10))",
+          "mobility": "ignore * 0.5"
+        },
+        "source": "Ranger 1 (PHB): favored terrain doubles proficiency on Int and Wis checks, ignores difficult terrain, no getting lost, double foraging, stealth at normal pace; more terrains at 6 and 10; the terrain is one of several, so half a point of ignored terrain"
+      },
+      {
+        "name": "Primeval Awareness",
+        "from": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Ranger 3 (PHB): expend a slot to sense aberrations, celestials, dragons, elementals, fey, fiends and undead within 1 mile (detection feature = 1)"
+      },
+      {
+        "name": "Land’s Stride",
+        "from": 8,
+        "per": {
+          "mobility": "ignore"
+        },
+        "source": "Ranger 8: moving through nonmagical difficult terrain costs no extra movement and plants do not hinder you (ignore terrain = 1)"
+      },
+      {
+        "name": "Hide in Plain Sight",
+        "from": 10,
+        "per": {
+          "utility": "explore * 2"
+        },
+        "source": "Ranger 10: camouflage for +10 to Stealth when still, after a minute of preparation (stealth feature, between 1 and 3)"
+      },
+      {
+        "name": "Vanish",
+        "from": 14,
+        "per": {
+          "utility": "explore * 1.5",
+          "damage": "attacks * (strikeAdv - strike) * 0.35"
+        },
+        "source": "Ranger 14: Hide as a bonus action and cannot be tracked by nonmagical means; the hidden attack has advantage when cover is available, about a third of the rounds"
+      },
+      {
+        "name": "Feral Senses",
+        "from": 18,
+        "per": {
+          "utility": "explore * 1.5"
+        },
+        "source": "Ranger 18: no disadvantage against creatures you cannot see within 30 ft and you know where invisible creatures are (senses feature)"
+      },
+      {
+        "name": "Dread Ambusher",
+        "from": 3,
+        "rounds": 1,
+        "maxPerFight": 1,
+        "per": {
+          "damage": "strike + hit * 4.5",
+          "mobility": "0.3"
+        },
+        "source": "Gloom Stalker 3: first turn of each combat +10 ft speed and one more weapon attack that deals +1d8; a fight of three rounds counts it once; initiative +Wis mod (not scored)"
+      },
+      {
+        "name": "Umbral Sight",
+        "from": 3,
+        "per": {
+          "utility": "explore * 2"
+        },
+        "source": "Gloom Stalker 3: darkvision 60 ft and invisible to darkvision creatures while in darkness (senses and stealth features)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Iron Mind",
+        "from": 7,
+        "per": {},
+        "source": "Gloom Stalker 7: proficiency in Wisdom saves, the most dangerous save (a sixth of save proficiencies, counted double)",
+        "cut": "0.25 * prof / 40 / saveFail"
+      },
+      {
+        "name": "Stalker's Flurry",
+        "from": 11,
+        "per": {
+          "damage": "if(attacks >= 3, 1 - hit * hit * hit, if(attacks >= 2, 1 - hit * hit, 1 - hit)) * strike"
+        },
+        "source": "Gloom Stalker 11: once a turn, a miss with a weapon attack lets you make another weapon attack"
+      },
+      {
+        "name": "Shadowy Dodge",
+        "from": 15,
+        "lane": "reaction",
+        "per": {
+          "survivability": "incoming / max(hitsTaken, 0.01) * (enemyHit - enemyHit * enemyHit)"
+        },
+        "source": "Gloom Stalker 15: reaction, impose disadvantage on an attack roll without advantage (one attack a round; a hit chance p falls to p squared)"
+      }
+    ]
+  },
+  {
+    "id": "ranger-horizon-walker",
+    "class": "Ranger",
+    "subclass": "Horizon Walker",
+    "source": "XGE",
+    "note": "Longbow, Archery. Skipped as worth nothing: Detect Portal is a half-point exploration feature (counted). Distant Strike is melee-and-ranged agnostic (10 ft teleport before each attack).",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["str", "dex"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "atk": 2
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Ranger",
+        "progression": "half",
+        "ability": "wis"
+      },
+      "pools": []
+    },
+    "spells": {
+      "1": [
+        {
+          "name": "Hunter's Mark",
+          "from": 2
+        },
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        },
+        {
+          "name": "Absorb Elements",
+          "from": 3,
+          "until": 4
+        },
+        {
+          "name": "Protection from Evil and Good",
+          "from": 3
+        }
+      ],
+      "2": [
+        {
+          "name": "Pass without Trace",
+          "from": 5
+        },
+        {
+          "name": "Spike Growth",
+          "from": 5
+        },
+        {
+          "name": "Misty Step",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Lightning Arrow",
+          "from": 9
+        },
+        {
+          "name": "Conjure Animals",
+          "from": 9
+        },
+        {
+          "name": "Haste",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Freedom of Movement",
+          "from": 13
+        },
+        {
+          "name": "Conjure Woodland Beings",
+          "from": 15
+        },
+        {
+          "name": "Banishment",
+          "from": 13
+        }
+      ],
+      "5": [
+        {
+          "name": "Swift Quiver",
+          "from": 17
+        },
+        {
+          "name": "Teleportation Circle",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Ranger skills",
+        "from": 1,
+        "per": {
+          "utility": "3 * skill"
+        },
+        "source": "Ranger 1: three skills from the class list (armor, weapons and tools are not scored)"
+      },
+      {
+        "name": "Favored Enemy",
+        "from": 1,
+        "per": {
+          "utility": "language * (1 + (level >= 6) + (level >= 14)) + 0.5 * social"
+        },
+        "source": "Ranger 1 (PHB): advantage on Survival to track and Intelligence checks to recall the chosen type, one language; a new type and language at 6 and 14"
+      },
+      {
+        "name": "Natural Explorer",
+        "from": 1,
+        "per": {
+          "utility": "explore * (1.5 + 0.5 * (level >= 6) + 0.5 * (level >= 10))",
+          "mobility": "ignore * 0.5"
+        },
+        "source": "Ranger 1 (PHB): favored terrain doubles proficiency on Int and Wis checks, ignores difficult terrain, no getting lost, double foraging, stealth at normal pace; more terrains at 6 and 10; the terrain is one of several, so half a point of ignored terrain"
+      },
+      {
+        "name": "Primeval Awareness",
+        "from": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Ranger 3 (PHB): expend a slot to sense aberrations, celestials, dragons, elementals, fey, fiends and undead within 1 mile (detection feature = 1)"
+      },
+      {
+        "name": "Land’s Stride",
+        "from": 8,
+        "per": {
+          "mobility": "ignore"
+        },
+        "source": "Ranger 8: moving through nonmagical difficult terrain costs no extra movement and plants do not hinder you (ignore terrain = 1)"
+      },
+      {
+        "name": "Hide in Plain Sight",
+        "from": 10,
+        "per": {
+          "utility": "explore * 2"
+        },
+        "source": "Ranger 10: camouflage for +10 to Stealth when still, after a minute of preparation (stealth feature, between 1 and 3)"
+      },
+      {
+        "name": "Vanish",
+        "from": 14,
+        "per": {
+          "utility": "explore * 1.5",
+          "damage": "attacks * (strikeAdv - strike) * 0.35"
+        },
+        "source": "Ranger 14: Hide as a bonus action and cannot be tracked by nonmagical means; the hidden attack has advantage when cover is available, about a third of the rounds"
+      },
+      {
+        "name": "Feral Senses",
+        "from": 18,
+        "per": {
+          "utility": "explore * 1.5"
+        },
+        "source": "Ranger 18: no disadvantage against creatures you cannot see within 30 ft and you know where invisible creatures are (senses feature)"
+      },
+      {
+        "name": "Detect Portal",
+        "from": 3,
+        "per": {
+          "utility": "explore * 0.5"
+        },
+        "source": "Horizon Walker 3: sense the nearest planar portal within 1 mile, once a short rest (rare detection, half a point)"
+      },
+      {
+        "name": "Planar Warrior",
+        "from": 3,
+        "lane": "bonus",
+        "per": {
+          "damage": "if(attacks >= 2, 1 - (1 - hit) * (1 - hit), hit) * 4.5 * (1 + (level >= 11))"
+        },
+        "source": "Horizon Walker 3, 11: bonus action, the next hit this turn against a creature within 30 ft is force damage with +1d8 (2d8 at 11)"
+      },
+      {
+        "name": "Ethereal Step",
+        "from": 7,
+        "lane": "bonus",
+        "maxPerFight": 1,
+        "per": {
+          "mobility": "ignore * 2 * 0.5"
+        },
+        "source": "Horizon Walker 7: bonus action etherealness until the end of the turn once a short rest; moves through creatures and objects (ignore terrain and opportunity attacks, 2 points, used in about half the fights: one use a short rest, three rests over six fights)"
+      },
+      {
+        "name": "Distant Strike",
+        "from": 11,
+        "per": {
+          "mobility": "attacks + ignore",
+          "damage": "(T - 1) / 2 * strike"
+        },
+        "source": "Horizon Walker 11: teleport up to 10 ft before each attack (10 ft x attacks, and opportunity attacks ignored); a third attack against a third creature when two different creatures are attacked (group fights only)"
+      },
+      {
+        "name": "Spectral Defense",
+        "from": 15,
+        "lane": "reaction",
+        "per": {
+          "survivability": "incoming / max(hitsTaken, 0.01) * 0.5 * min(1, hitsTaken)"
+        },
+        "source": "Horizon Walker 15: reaction, resistance to all damage of one attack that turn"
+      }
+    ]
+  },
+  {
+    "id": "ranger-monster-slayer",
+    "class": "Ranger",
+    "subclass": "Monster Slayer",
+    "source": "XGE",
+    "note": "Longbow, Archery. Slayer's Prey is renewed every fight (bonus action). Skipped as worth nothing: Hunter's Sense beyond the knowledge point.",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["str", "dex"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "atk": 2
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Ranger",
+        "progression": "half",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "prey",
+          "per": "encounter",
+          "n": "1",
+          "from": 3
+        }
+      ]
+    },
+    "spells": {
+      "1": [
+        {
+          "name": "Hunter's Mark",
+          "from": 2
+        },
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        },
+        {
+          "name": "Absorb Elements",
+          "from": 3,
+          "until": 4
+        },
+        {
+          "name": "Protection from Evil and Good",
+          "from": 3
+        }
+      ],
+      "2": [
+        {
+          "name": "Pass without Trace",
+          "from": 5
+        },
+        {
+          "name": "Spike Growth",
+          "from": 5
+        },
+        {
+          "name": "Zone of Truth",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Lightning Arrow",
+          "from": 9
+        },
+        {
+          "name": "Conjure Animals",
+          "from": 9
+        },
+        {
+          "name": "Magic Circle",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Freedom of Movement",
+          "from": 13
+        },
+        {
+          "name": "Conjure Woodland Beings",
+          "from": 15
+        },
+        {
+          "name": "Banishment",
+          "from": 13
+        }
+      ],
+      "5": [
+        {
+          "name": "Swift Quiver",
+          "from": 17
+        },
+        {
+          "name": "Hold Monster",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Ranger skills",
+        "from": 1,
+        "per": {
+          "utility": "3 * skill"
+        },
+        "source": "Ranger 1: three skills from the class list (armor, weapons and tools are not scored)"
+      },
+      {
+        "name": "Favored Enemy",
+        "from": 1,
+        "per": {
+          "utility": "language * (1 + (level >= 6) + (level >= 14)) + 0.5 * social"
+        },
+        "source": "Ranger 1 (PHB): advantage on Survival to track and Intelligence checks to recall the chosen type, one language; a new type and language at 6 and 14"
+      },
+      {
+        "name": "Natural Explorer",
+        "from": 1,
+        "per": {
+          "utility": "explore * (1.5 + 0.5 * (level >= 6) + 0.5 * (level >= 10))",
+          "mobility": "ignore * 0.5"
+        },
+        "source": "Ranger 1 (PHB): favored terrain doubles proficiency on Int and Wis checks, ignores difficult terrain, no getting lost, double foraging, stealth at normal pace; more terrains at 6 and 10; the terrain is one of several, so half a point of ignored terrain"
+      },
+      {
+        "name": "Primeval Awareness",
+        "from": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Ranger 3 (PHB): expend a slot to sense aberrations, celestials, dragons, elementals, fey, fiends and undead within 1 mile (detection feature = 1)"
+      },
+      {
+        "name": "Land’s Stride",
+        "from": 8,
+        "per": {
+          "mobility": "ignore"
+        },
+        "source": "Ranger 8: moving through nonmagical difficult terrain costs no extra movement and plants do not hinder you (ignore terrain = 1)"
+      },
+      {
+        "name": "Hide in Plain Sight",
+        "from": 10,
+        "per": {
+          "utility": "explore * 2"
+        },
+        "source": "Ranger 10: camouflage for +10 to Stealth when still, after a minute of preparation (stealth feature, between 1 and 3)"
+      },
+      {
+        "name": "Vanish",
+        "from": 14,
+        "per": {
+          "utility": "explore * 1.5",
+          "damage": "attacks * (strikeAdv - strike) * 0.35"
+        },
+        "source": "Ranger 14: Hide as a bonus action and cannot be tracked by nonmagical means; the hidden attack has advantage when cover is available, about a third of the rounds"
+      },
+      {
+        "name": "Feral Senses",
+        "from": 18,
+        "per": {
+          "utility": "explore * 1.5"
+        },
+        "source": "Ranger 18: no disadvantage against creatures you cannot see within 30 ft and you know where invisible creatures are (senses feature)"
+      },
+      {
+        "name": "Hunter’s Sense",
+        "from": 3,
+        "per": {
+          "utility": "social"
+        },
+        "source": "Monster Slayer 3: learn the immunities, resistances and vulnerabilities of a creature within 60 ft, Wis mod uses (knowledge feature = 1)"
+      },
+      {
+        "name": "Slayer's Prey",
+        "from": 3,
+        "lane": "bonus",
+        "pool": "prey",
+        "rounds": 3,
+        "per": {
+          "damage": "if(attacks >= 2, 1 - (1 - hit) * (1 - hit), hit) * 3.5"
+        },
+        "source": "Monster Slayer 3: bonus action, the first weapon hit each turn on the chosen target deals +1d6; lasts until a rest, redesignated once a fight"
+      },
+      {
+        "name": "Supernatural Defense",
+        "from": 7,
+        "per": {},
+        "source": "Monster Slayer 7: +1d6 on saves forced by your prey and on escaping its grapple (a quarter of damage is saves, half of it from the prey)",
+        "cut": "0.25 * 3.5 / 20 * 0.5"
+      },
+      {
+        "name": "Magic-User's Nemesis",
+        "from": 11,
+        "lane": "reaction",
+        "maxPerFight": 1,
+        "per": {
+          "control": "0.25 * enemyDpr * pFail"
+        },
+        "source": "Monster Slayer 11: reaction, Wis save against your DC or a spell or teleport fails; once a short rest; enemy casters are rare (same as the Counterspell valuation, weighted by the fail chance)"
+      },
+      {
+        "name": "Slayer's Counter",
+        "from": 15,
+        "lane": "reaction",
+        "per": {
+          "damage": "strike * 0.3"
+        },
+        "source": "Monster Slayer 15: when the prey forces a save, reaction attack just before the save, and a hit adds to it; saves from the prey are rare, a third of the rounds",
+        "cut": "0.25 * 3.5 / 20 * 0.25"
+      }
+    ]
+  },
+  {
+    "id": "ranger-fey-wanderer",
+    "class": "Ranger",
+    "subclass": "Fey Wanderer",
+    "source": "TCE",
+    "note": "Longbow, Archery. Summon Fey from Fey Reinforcements is scored by a feature, not as a spell. Skipped as worth nothing: the Feywild gift (cosmetic).",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["str", "dex"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "atk": 2
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Ranger",
+        "progression": "half",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "reinforce",
+          "per": "long",
+          "n": "1",
+          "from": 11
+        }
+      ]
+    },
+    "spells": {
+      "1": [
+        {
+          "name": "Hunter's Mark",
+          "from": 2
+        },
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        },
+        {
+          "name": "Absorb Elements",
+          "from": 3,
+          "until": 4
+        },
+        {
+          "name": "Charm Person",
+          "from": 3
+        }
+      ],
+      "2": [
+        {
+          "name": "Pass without Trace",
+          "from": 5
+        },
+        {
+          "name": "Spike Growth",
+          "from": 5
+        },
+        {
+          "name": "Misty Step",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Lightning Arrow",
+          "from": 9
+        },
+        {
+          "name": "Conjure Animals",
+          "from": 9
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Freedom of Movement",
+          "from": 13
+        },
+        {
+          "name": "Conjure Woodland Beings",
+          "from": 15
+        },
+        {
+          "name": "Dimension Door",
+          "from": 13
+        }
+      ],
+      "5": [
+        {
+          "name": "Swift Quiver",
+          "from": 17
+        },
+        {
+          "name": "Mislead",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Ranger skills",
+        "from": 1,
+        "per": {
+          "utility": "3 * skill"
+        },
+        "source": "Ranger 1: three skills from the class list (armor, weapons and tools are not scored)"
+      },
+      {
+        "name": "Favored Enemy",
+        "from": 1,
+        "per": {
+          "utility": "language * (1 + (level >= 6) + (level >= 14)) + 0.5 * social"
+        },
+        "source": "Ranger 1 (PHB): advantage on Survival to track and Intelligence checks to recall the chosen type, one language; a new type and language at 6 and 14"
+      },
+      {
+        "name": "Natural Explorer",
+        "from": 1,
+        "per": {
+          "utility": "explore * (1.5 + 0.5 * (level >= 6) + 0.5 * (level >= 10))",
+          "mobility": "ignore * 0.5"
+        },
+        "source": "Ranger 1 (PHB): favored terrain doubles proficiency on Int and Wis checks, ignores difficult terrain, no getting lost, double foraging, stealth at normal pace; more terrains at 6 and 10; the terrain is one of several, so half a point of ignored terrain"
+      },
+      {
+        "name": "Primeval Awareness",
+        "from": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Ranger 3 (PHB): expend a slot to sense aberrations, celestials, dragons, elementals, fey, fiends and undead within 1 mile (detection feature = 1)"
+      },
+      {
+        "name": "Land’s Stride",
+        "from": 8,
+        "per": {
+          "mobility": "ignore"
+        },
+        "source": "Ranger 8: moving through nonmagical difficult terrain costs no extra movement and plants do not hinder you (ignore terrain = 1)"
+      },
+      {
+        "name": "Hide in Plain Sight",
+        "from": 10,
+        "per": {
+          "utility": "explore * 2"
+        },
+        "source": "Ranger 10: camouflage for +10 to Stealth when still, after a minute of preparation (stealth feature, between 1 and 3)"
+      },
+      {
+        "name": "Vanish",
+        "from": 14,
+        "per": {
+          "utility": "explore * 1.5",
+          "damage": "attacks * (strikeAdv - strike) * 0.35"
+        },
+        "source": "Ranger 14: Hide as a bonus action and cannot be tracked by nonmagical means; the hidden attack has advantage when cover is available, about a third of the rounds"
+      },
+      {
+        "name": "Feral Senses",
+        "from": 18,
+        "per": {
+          "utility": "explore * 1.5"
+        },
+        "source": "Ranger 18: no disadvantage against creatures you cannot see within 30 ft and you know where invisible creatures are (senses feature)"
+      },
+      {
+        "name": "Dreadful Strikes",
+        "from": 3,
+        "per": {
+          "damage": "if(attacks >= 2, 1 - (1 - hit) * (1 - hit), hit) * (2.5 + (level >= 11))"
+        },
+        "source": "Fey Wanderer 3, 11: +1d4 psychic once a turn on a weapon hit, 1d6 from level 11"
+      },
+      {
+        "name": "Otherworldly Glamour",
+        "from": 3,
+        "per": {
+          "utility": "skill + social"
+        },
+        "source": "Fey Wanderer 3: Charisma checks gain the Wis modifier, and one more skill (Deception, Performance or Persuasion): a skill and a social feature"
+      },
+      {
+        "name": "Beguiling Twist",
+        "from": 7,
+        "lane": "reaction",
+        "per": {
+          "control": "0.15 * enemyDpr * pFail"
+        },
+        "source": "Fey Wanderer 7: advantage on saves against charm and fear; reaction, when a creature within 120 ft saves against charm or fear, charm or frighten another creature (Wis save); needs such a save first, so a seventh of the rounds",
+        "cut": "0.03"
+      },
+      {
+        "name": "Fey Reinforcements",
+        "from": 11,
+        "lane": "action",
+        "pool": "reinforce",
+        "rounds": 3,
+        "per": {
+          "damage": "spHit * 9.5",
+          "control": "0.1 * enemyTotal"
+        },
+        "source": "Fey Wanderer 11: summon fey once a long rest with no slot and no concentration for 1 minute; a 3rd-level fey spirit, 1d6 + 3 + 3 per hit; it occupies attackers (a tenth of enemy damage)"
+      },
+      {
+        "name": "Misty Wanderer",
+        "from": 15,
+        "per": {
+          "mobility": "30 * max(1, castMod) / encounters / 10 * 1.5"
+        },
+        "source": "Fey Wanderer 15: misty step without a slot Wis mod times a long rest, and one willing creature within 5 ft comes along (30 ft x uses per fight, allies counted half)"
+      }
+    ]
+  },
+  {
+    "id": "ranger-swarmkeeper",
+    "class": "Ranger",
+    "subclass": "Swarmkeeper",
+    "source": "TCE",
+    "note": "Longbow, Archery; Gathered Swarm used for its damage. Skipped as worth nothing: Mighty Swarm half cover (the swarm is used once a turn, for damage).",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["str", "dex"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "atk": 2
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Ranger",
+        "progression": "half",
+        "ability": "wis"
+      },
+      "pools": []
+    },
+    "spells": {
+      "1": [
+        {
+          "name": "Hunter's Mark",
+          "from": 2
+        },
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        },
+        {
+          "name": "Absorb Elements",
+          "from": 3,
+          "until": 4
+        },
+        {
+          "name": "Faerie Fire",
+          "from": 3
+        }
+      ],
+      "2": [
+        {
+          "name": "Pass without Trace",
+          "from": 5
+        },
+        {
+          "name": "Spike Growth",
+          "from": 5
+        },
+        {
+          "name": "Web",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Lightning Arrow",
+          "from": 9
+        },
+        {
+          "name": "Conjure Animals",
+          "from": 9
+        },
+        {
+          "name": "Gaseous Form",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Freedom of Movement",
+          "from": 13
+        },
+        {
+          "name": "Conjure Woodland Beings",
+          "from": 15
+        },
+        {
+          "name": "Arcane Eye",
+          "from": 13
+        }
+      ],
+      "5": [
+        {
+          "name": "Swift Quiver",
+          "from": 17
+        },
+        {
+          "name": "Insect Plague",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Ranger skills",
+        "from": 1,
+        "per": {
+          "utility": "3 * skill"
+        },
+        "source": "Ranger 1: three skills from the class list (armor, weapons and tools are not scored)"
+      },
+      {
+        "name": "Favored Enemy",
+        "from": 1,
+        "per": {
+          "utility": "language * (1 + (level >= 6) + (level >= 14)) + 0.5 * social"
+        },
+        "source": "Ranger 1 (PHB): advantage on Survival to track and Intelligence checks to recall the chosen type, one language; a new type and language at 6 and 14"
+      },
+      {
+        "name": "Natural Explorer",
+        "from": 1,
+        "per": {
+          "utility": "explore * (1.5 + 0.5 * (level >= 6) + 0.5 * (level >= 10))",
+          "mobility": "ignore * 0.5"
+        },
+        "source": "Ranger 1 (PHB): favored terrain doubles proficiency on Int and Wis checks, ignores difficult terrain, no getting lost, double foraging, stealth at normal pace; more terrains at 6 and 10; the terrain is one of several, so half a point of ignored terrain"
+      },
+      {
+        "name": "Primeval Awareness",
+        "from": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Ranger 3 (PHB): expend a slot to sense aberrations, celestials, dragons, elementals, fey, fiends and undead within 1 mile (detection feature = 1)"
+      },
+      {
+        "name": "Land’s Stride",
+        "from": 8,
+        "per": {
+          "mobility": "ignore"
+        },
+        "source": "Ranger 8: moving through nonmagical difficult terrain costs no extra movement and plants do not hinder you (ignore terrain = 1)"
+      },
+      {
+        "name": "Hide in Plain Sight",
+        "from": 10,
+        "per": {
+          "utility": "explore * 2"
+        },
+        "source": "Ranger 10: camouflage for +10 to Stealth when still, after a minute of preparation (stealth feature, between 1 and 3)"
+      },
+      {
+        "name": "Vanish",
+        "from": 14,
+        "per": {
+          "utility": "explore * 1.5",
+          "damage": "attacks * (strikeAdv - strike) * 0.35"
+        },
+        "source": "Ranger 14: Hide as a bonus action and cannot be tracked by nonmagical means; the hidden attack has advantage when cover is available, about a third of the rounds"
+      },
+      {
+        "name": "Feral Senses",
+        "from": 18,
+        "per": {
+          "utility": "explore * 1.5"
+        },
+        "source": "Ranger 18: no disadvantage against creatures you cannot see within 30 ft and you know where invisible creatures are (senses feature)"
+      },
+      {
+        "name": "Gathered Swarm",
+        "from": 3,
+        "per": {
+          "damage": "if(attacks >= 2, 1 - (1 - hit) * (1 - hit), hit) * (3.5 + (level >= 11))"
+        },
+        "source": "Swarmkeeper 3, 11: once a turn after a hit the swarm adds 1d6 piercing (1d8 at 11); the other options (push 15 ft, move yourself 5 ft) are not scored"
+      },
+      {
+        "name": "Mage Hand (swarm)",
+        "from": 3,
+        "per": {
+          "utility": "utilCantrip"
+        },
+        "source": "Swarmkeeper 3: learn mage hand (utility cantrip = 0.5)"
+      },
+      {
+        "name": "Writhing Tide",
+        "from": 7,
+        "lane": "bonus",
+        "per": {
+          "mobility": "1 * min(1, prof / encounters)"
+        },
+        "source": "Swarmkeeper 7: bonus action, fly 10 ft and hover for 1 minute, prof times a long rest (10 ft of effective speed = 1 point, used in prof of six fights)"
+      },
+      {
+        "name": "Mighty Swarm",
+        "from": 11,
+        "per": {
+          "control": "0.05 * enemyDpr"
+        },
+        "source": "Swarmkeeper 11: a creature that fails the Strength save against the swarm is also knocked prone (only when the push option is chosen, so a twentieth of enemy damage)"
+      },
+      {
+        "name": "Swarming Dispersal",
+        "from": 15,
+        "lane": "reaction",
+        "per": {
+          "survivability": "incoming / max(hitsTaken, 0.01) * 0.5 * min(1, hitsTaken) * min(1, prof / encounters)",
+          "mobility": "30 / 10 * min(1, prof / encounters)"
+        },
+        "source": "Swarmkeeper 15: reaction, resistance to one instance of damage and teleport 30 ft, prof times a long rest (used in prof of six fights)"
+      }
+    ]
+  },
+  {
+    "id": "ranger-drakewarden",
+    "class": "Ranger",
+    "subclass": "Drakewarden",
+    "source": "FTD",
+    "note": "Longbow, Archery, the drake commanded as a bonus action every round (the stat block is not in the snapshot: a Small dragon with a bite of 1d6 + 2 + proficiency piercing at the spell attack modifier). The summon itself is one action a day and is not scored. Thaumaturgy and Draconic are the Draconic Gift.",
+    "chassis": {
+      "hitDie": 10,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["str", "dex"],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": 4.5,
+        "atk": 2
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Ranger",
+        "progression": "half",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "breath",
+          "per": "long",
+          "n": "1",
+          "from": 11
+        }
+      ]
+    },
+    "spells": {
+      "1": [
+        {
+          "name": "Hunter's Mark",
+          "from": 2
+        },
+        {
+          "name": "Cure Wounds",
+          "from": 2
+        },
+        {
+          "name": "Absorb Elements",
+          "from": 3,
+          "until": 4
+        }
+      ],
+      "2": [
+        {
+          "name": "Pass without Trace",
+          "from": 5
+        },
+        {
+          "name": "Spike Growth",
+          "from": 5
+        }
+      ],
+      "3": [
+        {
+          "name": "Lightning Arrow",
+          "from": 9
+        },
+        {
+          "name": "Conjure Animals",
+          "from": 9
+        }
+      ],
+      "4": [
+        {
+          "name": "Freedom of Movement",
+          "from": 13
+        },
+        {
+          "name": "Conjure Woodland Beings",
+          "from": 15
+        }
+      ],
+      "5": [
+        {
+          "name": "Swift Quiver",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Ranger skills",
+        "from": 1,
+        "per": {
+          "utility": "3 * skill"
+        },
+        "source": "Ranger 1: three skills from the class list (armor, weapons and tools are not scored)"
+      },
+      {
+        "name": "Favored Enemy",
+        "from": 1,
+        "per": {
+          "utility": "language * (1 + (level >= 6) + (level >= 14)) + 0.5 * social"
+        },
+        "source": "Ranger 1 (PHB): advantage on Survival to track and Intelligence checks to recall the chosen type, one language; a new type and language at 6 and 14"
+      },
+      {
+        "name": "Natural Explorer",
+        "from": 1,
+        "per": {
+          "utility": "explore * (1.5 + 0.5 * (level >= 6) + 0.5 * (level >= 10))",
+          "mobility": "ignore * 0.5"
+        },
+        "source": "Ranger 1 (PHB): favored terrain doubles proficiency on Int and Wis checks, ignores difficult terrain, no getting lost, double foraging, stealth at normal pace; more terrains at 6 and 10; the terrain is one of several, so half a point of ignored terrain"
+      },
+      {
+        "name": "Primeval Awareness",
+        "from": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Ranger 3 (PHB): expend a slot to sense aberrations, celestials, dragons, elementals, fey, fiends and undead within 1 mile (detection feature = 1)"
+      },
+      {
+        "name": "Land’s Stride",
+        "from": 8,
+        "per": {
+          "mobility": "ignore"
+        },
+        "source": "Ranger 8: moving through nonmagical difficult terrain costs no extra movement and plants do not hinder you (ignore terrain = 1)"
+      },
+      {
+        "name": "Hide in Plain Sight",
+        "from": 10,
+        "per": {
+          "utility": "explore * 2"
+        },
+        "source": "Ranger 10: camouflage for +10 to Stealth when still, after a minute of preparation (stealth feature, between 1 and 3)"
+      },
+      {
+        "name": "Vanish",
+        "from": 14,
+        "per": {
+          "utility": "explore * 1.5",
+          "damage": "attacks * (strikeAdv - strike) * 0.35"
+        },
+        "source": "Ranger 14: Hide as a bonus action and cannot be tracked by nonmagical means; the hidden attack has advantage when cover is available, about a third of the rounds"
+      },
+      {
+        "name": "Feral Senses",
+        "from": 18,
+        "per": {
+          "utility": "explore * 1.5"
+        },
+        "source": "Ranger 18: no disadvantage against creatures you cannot see within 30 ft and you know where invisible creatures are (senses feature)"
+      },
+      {
+        "name": "Drake Companion",
+        "from": 3,
+        "lane": "bonus",
+        "per": {
+          "damage": "spHit * (3.5 + 2 + prof + 3.5 * ((level >= 7) + (level >= 15))) + spCrit * (3.5 + 3.5 * ((level >= 7) + (level >= 15)))",
+          "utility": "craft"
+        },
+        "source": "Drakewarden 3, 7, 15: bonus action to command the drake to bite, 1d6 + 2 + PB, plus 1d6 elemental (Magic Fang, 7), 2d6 in all with Empowered Bite (15, \"for a total of 2d6 extra damage\"); hit points 5 + 5 x ranger level soak a tenth of the attacks; a companion (rubric 1-3, counted 1)",
+        "cut": "0.1"
+      },
+      {
+        "name": "Draconic Gift",
+        "from": 3,
+        "per": {
+          "utility": "utilCantrip + language"
+        },
+        "source": "Drakewarden 3: thaumaturgy (utility cantrip) and Draconic or another language"
+      },
+      {
+        "name": "Bond of Fang and Scale",
+        "from": 7,
+        "per": {
+          "mobility": "1"
+        },
+        "source": "Drakewarden 7: the winged drake is a mount (40 ft, 1 point; it cannot fly while ridden before 15) and you resist one chosen damage type (rubric: one named type is a tenth of incoming)",
+        "cut": "1 / 10"
+      },
+      {
+        "name": "Drake's Breath",
+        "from": 11,
+        "lane": "action",
+        "pool": "breath",
+        "per": {
+          "damage": "T * 7 * (4 + (level >= 15)) * (pFail + (1 - pFail) * 0.5)"
+        },
+        "source": "Drakewarden 11, 15: action, 30-ft cone, Dex save, 8d6 (10d6 at 15), half on a success; once a long rest, again with a 3rd-level slot (only the free use is scored)"
+      },
+      {
+        "name": "Perfected Bond",
+        "from": 15,
+        "per": {
+          "mobility": "4",
+          "survivability": "incoming / max(hitsTaken, 0.01) * 0.5 * min(1, hitsTaken) * min(1, prof / encounters)"
+        },
+        "source": "Drakewarden 15: Large drake can fly while ridden (40 ft fly = 4 points); Reflexive Resistance, reaction, resistance to one instance of damage, prof times a long rest"
+      }
+    ]
+  }
+]

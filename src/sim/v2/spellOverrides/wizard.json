@@ -1,0 +1,57 @@
+{
+  "Mirror Image": {
+    "note": "three duplicates for a minute: about two attacks of the fight are diverted, one round of incoming damage saved over the three rounds. The only entry (cleric.json held a different one that never applied: wizard.json sorted last)",
+    "rounds": 3,
+    "utility": "0",
+    "cut": "1 / 3"
+  },
+  "Greater Invisibility": {
+    "note": "attacks against you have disadvantage (hit chance squared, about 40% fewer hits) and you attack with advantage; concentration, 1 minute. The only entry (cleric.json held a different one that never applied: wizard.json sorted last)",
+    "utility": "0",
+    "cut": "0.4"
+  },
+  "Globe of Invulnerability": {
+    "note": "immune to spells of 5th level or lower; spells are about a quarter of incoming damage",
+    "utility": "0",
+    "cut": "0.25"
+  },
+  "Teleport": {
+    "note": "once a day travel is the 3-point utility maximum; as a combat escape it adds only the default 30 ft step (3 points) because Dimension Door already carries the 120 ft rubric cap; the data tags the mishap damage, which is not real damage",
+    "damage": "0",
+    "mobility": "3",
+    "utility": "3"
+  },
+  "Ray of Enfeeblement": {
+    "note": "Con save: Strength-based weapon attacks of the target deal half damage; about 0.7 of enemy attacks are Strength weapons, so a third of the target damage is denied. The only entry (cleric.json held a different one that never applied: wizard.json sorted last)",
+    "control": "0.35 * pFail * enemyDpr",
+    "utility": "0"
+  },
+  "Vampiric Touch": {
+    "note": "heals half the necrotic damage dealt each turn (melee spell attack, 3d6 per round at the base slot)",
+    "survivability": "0.5 * dmgAvg * spHit * 0.8"
+  },
+  "Negative Energy Flood": {
+    "note": "the data double counts the raised zombie; damage only",
+    "survivability": "0",
+    "support": "0"
+  },
+  "Temporal Shunt": {
+    "note": "reaction: a creature that attacks or casts is removed until the start of its next turn (Con save): one enemy round denied",
+    "control": "pFail * enemyDpr * 0.5",
+    "utility": "0"
+  },
+  "Reverse Gravity": {
+    "note": "creatures in a 50 ft cylinder fall up on a failed Dex save, take fall damage and are out of the fight for a round; half a lock on the creatures reached",
+    "control": "pFail * T * enemyDpr * 0.5"
+  },
+  "Foresight": {
+    "note": "8 hours, advantage on attack rolls, ability checks and saves for one creature and disadvantage on attacks against it; on the caster: about 40% fewer hits and advantage on saves; cast once a day",
+    "support": "0",
+    "utility": "0",
+    "cut": "0.4"
+  },
+  "Time Stop": {
+    "note": "1d4 + 1 free turns (about 3.5 rounds of casting) once a day; valued as a round of at-will cantrip damage per fight share, not used by the Wizard builds",
+    "utility": "1"
+  }
+}

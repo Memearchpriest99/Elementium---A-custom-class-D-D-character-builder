@@ -1,0 +1,46 @@
+/* Equipment step: one drop-down per starting choice, then the fixed background list. */
+.equip-choice {
+  margin-top: 0.6rem;
+}
+
+.equip-fixed {
+  margin-top: 1.1rem;
+  color: var(--scroll-muted);
+}
+
+.equip-fixed-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: inherit;
+}
+
+.equip-lock {
+  flex: none;
+  opacity: 0.8;
+}
+
+.equip-fixed-note {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.equip-fixed-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 600px) {
+  .equip-fixed {
+    padding-inline: 1.9rem;
+  }
+}

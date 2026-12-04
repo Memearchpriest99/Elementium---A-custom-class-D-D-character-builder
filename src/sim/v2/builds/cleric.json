@@ -1,0 +1,3055 @@
+[
+  {
+    "id": "cleric-life",
+    "class": "Cleric",
+    "subclass": "Life Domain",
+    "source": "PHB",
+    "note": "Wisdom 16/18/20, heavy armor (chain mail and shield, plate from level 5). Healing and Bless first, Spirit Guardians as the damage spell.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["wis", "cha"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Cleric",
+        "progression": "full",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1 + (level >= 6) + (level >= 18)",
+          "from": 2
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Sacred Flame", "Guidance", "Spare the Dying", "Thaumaturgy", "Light"],
+      "1": [
+        {
+          "name": "Cure Wounds",
+          "from": 1
+        },
+        {
+          "name": "Bless",
+          "from": 1
+        },
+        "Healing Word",
+        "Guiding Bolt",
+        "Command"
+      ],
+      "2": [
+        {
+          "name": "Spiritual Weapon",
+          "from": 3
+        },
+        {
+          "name": "Lesser Restoration",
+          "from": 3
+        },
+        "Prayer of Healing",
+        "Hold Person",
+        "Aid",
+        {
+          "name": "Silence",
+          "from": 8
+        }
+      ],
+      "3": [
+        {
+          "name": "Revivify",
+          "from": 5
+        },
+        {
+          "name": "Beacon of Hope",
+          "from": 5
+        },
+        "Spirit Guardians",
+        "Dispel Magic",
+        "Mass Healing Word",
+        {
+          "name": "Remove Curse",
+          "from": 14
+        }
+      ],
+      "4": [
+        {
+          "name": "Guardian of Faith",
+          "from": 7
+        },
+        {
+          "name": "Death Ward",
+          "from": 7
+        },
+        "Banishment",
+        "Freedom of Movement"
+      ],
+      "5": [
+        {
+          "name": "Raise Dead",
+          "from": 9
+        },
+        {
+          "name": "Mass Cure Wounds",
+          "from": 9
+        },
+        "Flame Strike",
+        "Greater Restoration",
+        {
+          "name": "Commune",
+          "from": 16
+        }
+      ],
+      "6": ["Blade Barrier", "Heal"],
+      "7": ["Divine Word", "Regenerate"],
+      "8": ["Holy Aura"],
+      "9": ["Mass Heal"]
+    },
+    "features": [
+      {
+        "name": "Preserve Life",
+        "from": 2,
+        "lane": "action",
+        "pool": "channel",
+        "per": {
+          "support": "5 * level * 0.8 * 0.75",
+          "survivability": "5 * level * 0.8 * 0.25"
+        },
+        "source": "Life 2: Channel Divinity, action, 5 x cleric level hit points restored among creatures within 30 ft (up to half their maximum); three quarters to allies, a quarter to itself"
+      },
+      {
+        "name": "Cleric skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Cleric 1: two skills; ritual casting of prepared ritual spells"
+      },
+      {
+        "name": "Turn Undead",
+        "from": 2,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Cleric 2: Channel Divinity, undead flee (rarely the fight)"
+      },
+      {
+        "name": "Blessed Healer",
+        "from": 6,
+        "per": {
+          "survivability": "0.8 * (2 + 3) * 0.3"
+        },
+        "source": "Life 6: when you heal another creature with a spell slot you regain 2 + spell level hit points (a third of the casts, third-level average)"
+      }
+    ],
+    "riders": [
+      {
+        "name": "Disciple of Life",
+        "to": "heal",
+        "add": "2 + slotLevel",
+        "source": "Life 1: healing spells restore an additional 2 + the spell's level hit points"
+      },
+      {
+        "name": "Supreme Healing",
+        "from": 17,
+        "to": "heal",
+        "add": "3 * slotLevel",
+        "source": "Life 17: healing dice are maxed instead of rolled (a d8 average 4.5 becomes 8; about 3.5 per slot level of dice)"
+      }
+    ]
+  },
+  {
+    "id": "cleric-knowledge",
+    "class": "Cleric",
+    "subclass": "Knowledge Domain",
+    "source": "PHB",
+    "note": "Medium armor (scale mail, then half plate) and a shield, no weapon attacks. Skipped: none (Visions of the Past 17 is counted as knowledge utility). Class: Wis 16/18/20, standard Cleric table (3-5 cantrips, prepared = level + Wis mod, domain spells free). Skipped class features (no per-round value on any axis): Destroy Undead (5), Divine Intervention (10, once a week).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 19
+        }
+      ],
+      "saves": ["wis", "cha"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Cleric",
+        "progression": "full",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1 + (level >= 6) + (level >= 18)",
+          "from": 2
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Sacred Flame", "Guidance", "Spare the Dying", "Thaumaturgy", "Light"],
+      "1": [
+        {
+          "name": "Identify",
+          "from": 1
+        },
+        {
+          "name": "Command",
+          "from": 1
+        },
+        "Healing Word",
+        "Bless",
+        "Guiding Bolt"
+      ],
+      "2": [
+        {
+          "name": "Suggestion",
+          "from": 3
+        },
+        {
+          "name": "Augury",
+          "from": 3
+        },
+        "Spiritual Weapon",
+        "Hold Person",
+        "Lesser Restoration",
+        {
+          "name": "Aid",
+          "from": 4
+        }
+      ],
+      "3": [
+        {
+          "name": "Speak with Dead",
+          "from": 5
+        },
+        {
+          "name": "Nondetection",
+          "from": 5
+        },
+        "Spirit Guardians",
+        "Dispel Magic",
+        {
+          "name": "Revivify",
+          "from": 6
+        },
+        {
+          "name": "Mass Healing Word",
+          "from": 7
+        }
+      ],
+      "4": [
+        {
+          "name": "Confusion",
+          "from": 7
+        },
+        {
+          "name": "Arcane Eye",
+          "from": 7
+        },
+        {
+          "name": "Banishment",
+          "from": 8
+        },
+        {
+          "name": "Death Ward",
+          "from": 8
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 9
+        }
+      ],
+      "5": [
+        {
+          "name": "Scrying",
+          "from": 9
+        },
+        {
+          "name": "Legend Lore",
+          "from": 9
+        },
+        {
+          "name": "Flame Strike",
+          "from": 10
+        },
+        {
+          "name": "Greater Restoration",
+          "from": 11
+        },
+        {
+          "name": "Mass Cure Wounds",
+          "from": 12
+        }
+      ],
+      "6": [
+        {
+          "name": "Blade Barrier",
+          "from": 13
+        },
+        {
+          "name": "Heal",
+          "from": 14
+        }
+      ],
+      "7": [
+        {
+          "name": "Divine Word",
+          "from": 15
+        },
+        {
+          "name": "Regenerate",
+          "from": 16
+        }
+      ],
+      "8": [
+        {
+          "name": "Holy Aura",
+          "from": 17
+        }
+      ],
+      "9": [
+        {
+          "name": "Mass Heal",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Cleric skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Cleric 1: two skills; ritual casting of prepared ritual spells"
+      },
+      {
+        "name": "Turn Undead",
+        "from": 2,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Cleric 2: Channel Divinity, undead flee (rarely the fight)"
+      },
+      {
+        "name": "Blessings of Knowledge",
+        "per": {
+          "utility": "2 * skill + 2 * expertise + 2 * language"
+        },
+        "source": "Knowledge 1: two languages; proficiency in two of Arcana/History/Nature/Religion with the proficiency bonus doubled"
+      },
+      {
+        "name": "Channel Divinity: Knowledge of the Ages",
+        "from": 2,
+        "per": {
+          "utility": "social"
+        },
+        "source": "Knowledge 2: Channel Divinity, any skill or tool for 10 minutes (out of combat, one use buys a skill for a task)"
+      },
+      {
+        "name": "Channel Divinity: Read Thoughts",
+        "from": 6,
+        "lane": "action",
+        "pool": "channel",
+        "rounds": 2,
+        "per": {
+          "control": "pFail * enemyDpr * 0.3",
+          "utility": "social"
+        },
+        "source": "Knowledge 6: Wis save or the creature is read and commanded as Suggestion for 1 minute (one enemy denied about half a round for two rounds)"
+      },
+      {
+        "name": "Visions of the Past",
+        "from": 17,
+        "per": {
+          "utility": "2 * social"
+        },
+        "source": "Knowledge 17: meditate to see an object or room's past, 1 minute per use (knowledge feature)"
+      }
+    ],
+    "riders": [
+      {
+        "name": "Potent Spellcasting",
+        "from": 8,
+        "cantrip": true,
+        "add": "castMod",
+        "source": "Cleric domain 8: add the Wisdom modifier to the damage of any cleric cantrip",
+        "to": "damage"
+      }
+    ]
+  },
+  {
+    "id": "cleric-light",
+    "class": "Cleric",
+    "subclass": "Light Domain",
+    "source": "PHB",
+    "note": "Medium armor, no weapon attacks; Light is free (counted as a feature, not a listed cantrip). Skipped: none. Class: Wis 16/18/20, standard Cleric table (3-5 cantrips, prepared = level + Wis mod, domain spells free). Skipped class features (no per-round value on any axis): Destroy Undead (5), Divine Intervention (10, once a week).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 19
+        }
+      ],
+      "saves": ["wis", "cha"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Cleric",
+        "progression": "full",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1 + (level >= 6) + (level >= 18)",
+          "from": 2
+        },
+        {
+          "id": "flare",
+          "per": "long",
+          "n": "castMod",
+          "from": 1
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Sacred Flame", "Guidance", "Thaumaturgy", "Spare the Dying", "Resistance"],
+      "1": [
+        {
+          "name": "Faerie Fire",
+          "from": 1
+        },
+        {
+          "name": "Burning Hands",
+          "from": 1
+        },
+        "Healing Word",
+        "Bless",
+        "Guiding Bolt"
+      ],
+      "2": [
+        {
+          "name": "Scorching Ray",
+          "from": 3
+        },
+        {
+          "name": "Flaming Sphere",
+          "from": 3
+        },
+        "Spiritual Weapon",
+        "Hold Person",
+        "Lesser Restoration",
+        {
+          "name": "Aid",
+          "from": 4
+        }
+      ],
+      "3": [
+        {
+          "name": "Fireball",
+          "from": 5
+        },
+        {
+          "name": "Daylight",
+          "from": 5
+        },
+        "Spirit Guardians",
+        "Dispel Magic",
+        {
+          "name": "Revivify",
+          "from": 6
+        },
+        {
+          "name": "Beacon of Hope",
+          "from": 12
+        }
+      ],
+      "4": [
+        {
+          "name": "Wall of Fire",
+          "from": 7
+        },
+        {
+          "name": "Guardian of Faith",
+          "from": 7
+        },
+        "Banishment",
+        {
+          "name": "Death Ward",
+          "from": 8
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 8
+        }
+      ],
+      "5": [
+        {
+          "name": "Scrying",
+          "from": 9
+        },
+        {
+          "name": "Flame Strike",
+          "from": 9
+        },
+        "Dispel Evil and Good",
+        {
+          "name": "Greater Restoration",
+          "from": 10
+        },
+        {
+          "name": "Raise Dead",
+          "from": 14
+        }
+      ],
+      "6": [
+        "Blade Barrier",
+        {
+          "name": "Heroes' Feast",
+          "from": 16
+        }
+      ],
+      "7": [
+        "Divine Word",
+        {
+          "name": "Plane Shift",
+          "from": 17
+        }
+      ],
+      "8": ["Holy Aura"],
+      "9": [
+        {
+          "name": "Gate",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Cleric skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Cleric 1: two skills; ritual casting of prepared ritual spells"
+      },
+      {
+        "name": "Turn Undead",
+        "from": 2,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Cleric 2: Channel Divinity, undead flee (rarely the fight)"
+      },
+      {
+        "name": "Bonus cantrip: Light",
+        "per": {
+          "utility": "utilCantrip"
+        },
+        "source": "Light 1: you know the Light cantrip (free, in addition to the table)"
+      },
+      {
+        "name": "Warding Flare",
+        "lane": "reaction",
+        "pool": "flare",
+        "per": {
+          "survivability": "enemyDpr / enemyAttacks * (1 - enemyHit)"
+        },
+        "source": "Light 1: reaction, Wis modifier uses a long rest, attacker has disadvantage on one attack (saves the miss share of one attack)"
+      },
+      {
+        "name": "Improved Flare",
+        "from": 6,
+        "lane": "reaction",
+        "pool": "flare",
+        "per": {
+          "support": "enemyDpr / enemyAttacks * (1 - enemyHit)"
+        },
+        "source": "Light 6: Warding Flare also protects creatures within 30 ft, the same one attack for an ally"
+      },
+      {
+        "name": "Channel Divinity: Radiance of the Dawn",
+        "from": 2,
+        "lane": "action",
+        "pool": "channel",
+        "per": {
+          "damage": "T * (11 + level) * (0.5 + 0.5 * pFail)"
+        },
+        "source": "Light 2: action, 2d10 + cleric level radiant to hostile creatures within 30 ft, Con save for half (also dispels magical darkness)"
+      },
+      {
+        "name": "Corona of Light",
+        "from": 17,
+        "per": {
+          "damage": "0.1 * (11 + level) * T * 0.5"
+        },
+        "source": "Light 17: 60 ft light, enemies have disadvantage on saves against fire or radiant spells (about +10% on the Light domain's save spells)"
+      }
+    ],
+    "riders": [
+      {
+        "name": "Potent Spellcasting",
+        "from": 8,
+        "cantrip": true,
+        "add": "castMod",
+        "source": "Cleric domain 8: add the Wisdom modifier to the damage of any cleric cantrip",
+        "to": "damage"
+      }
+    ]
+  },
+  {
+    "id": "cleric-nature",
+    "class": "Cleric",
+    "subclass": "Nature Domain",
+    "source": "PHB",
+    "note": "Heavy armor, Shillelagh mace (d8, Wis) as the weapon. Acolyte of Nature druid cantrip is Shillelagh (counted as the weapon). Skipped: Master of Nature 17 (commanding charmed beasts and plants; folded into Charm Animals and Plants). Class: Wis 16/18/20, standard Cleric table (3-5 cantrips, prepared = level + Wis mod, domain spells free). Skipped class features (no per-round value on any axis): Destroy Undead (5), Divine Intervention (10, once a week).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["wis", "cha"],
+      "attacks": 1,
+      "weapon": {
+        "die": 4.5
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Cleric",
+        "progression": "full",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1 + (level >= 6) + (level >= 18)",
+          "from": 2
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Sacred Flame", "Guidance", "Spare the Dying", "Thaumaturgy", "Light"],
+      "1": [
+        {
+          "name": "Speak with Animals",
+          "from": 1
+        },
+        {
+          "name": "Animal Friendship",
+          "from": 1
+        },
+        "Inflict Wounds",
+        "Healing Word",
+        "Bless"
+      ],
+      "2": [
+        {
+          "name": "Spike Growth",
+          "from": 3
+        },
+        {
+          "name": "Barkskin",
+          "from": 3
+        },
+        "Spiritual Weapon",
+        "Hold Person",
+        "Lesser Restoration",
+        {
+          "name": "Aid",
+          "from": 4
+        }
+      ],
+      "3": [
+        {
+          "name": "Wind Wall",
+          "from": 5
+        },
+        {
+          "name": "Plant Growth",
+          "from": 5
+        },
+        "Spirit Guardians",
+        "Dispel Magic",
+        {
+          "name": "Revivify",
+          "from": 6
+        },
+        {
+          "name": "Mass Healing Word",
+          "from": 7
+        }
+      ],
+      "4": [
+        {
+          "name": "Grasping Vine",
+          "from": 7
+        },
+        {
+          "name": "Dominate Beast",
+          "from": 7
+        },
+        {
+          "name": "Banishment",
+          "from": 8
+        },
+        {
+          "name": "Death Ward",
+          "from": 8
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 9
+        }
+      ],
+      "5": [
+        {
+          "name": "Tree Stride",
+          "from": 9
+        },
+        {
+          "name": "Insect Plague",
+          "from": 9
+        },
+        {
+          "name": "Flame Strike",
+          "from": 10
+        },
+        {
+          "name": "Greater Restoration",
+          "from": 11
+        },
+        {
+          "name": "Mass Cure Wounds",
+          "from": 12
+        }
+      ],
+      "6": [
+        {
+          "name": "Blade Barrier",
+          "from": 13
+        },
+        {
+          "name": "Heal",
+          "from": 14
+        }
+      ],
+      "7": [
+        {
+          "name": "Divine Word",
+          "from": 15
+        },
+        {
+          "name": "Regenerate",
+          "from": 16
+        }
+      ],
+      "8": [
+        {
+          "name": "Holy Aura",
+          "from": 17
+        }
+      ],
+      "9": [
+        {
+          "name": "Mass Heal",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Cleric skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Cleric 1: two skills; ritual casting of prepared ritual spells"
+      },
+      {
+        "name": "Turn Undead",
+        "from": 2,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Cleric 2: Channel Divinity, undead flee (rarely the fight)"
+      },
+      {
+        "name": "Acolyte of Nature",
+        "per": {
+          "utility": "skill + utilCantrip"
+        },
+        "source": "Nature 1: one druid cantrip (Shillelagh is the weapon, a utility cantrip counted 0.5) and proficiency in one of Animal Handling, Nature, Survival"
+      },
+      {
+        "name": "Channel Divinity: Charm Animals and Plants",
+        "from": 2,
+        "lane": "action",
+        "pool": "channel",
+        "rounds": 2,
+        "per": {
+          "control": "(0.1 + 0.1 * (level >= 17)) * pFail * enemyTotal"
+        },
+        "source": "Nature 2: beasts and plants within 30 ft that fail a Wis save are charmed for a minute (a tenth of enemies are such; Master of Nature 17 doubles it)"
+      },
+      {
+        "name": "Dampen Elements",
+        "from": 6,
+        "lane": "reaction",
+        "per": {
+          "support": "0.06 * incoming"
+        },
+        "source": "Nature 6: reaction, resistance to acid/cold/fire/lightning/thunder damage for you or a creature within 30 ft (a tenth of damage, a third on the cleric)",
+        "cut": "0.04"
+      },
+      {
+        "name": "Divine Strike",
+        "from": 8,
+        "lane": "free",
+        "per": {
+          "damage": "hit * (4.5 + 4.5 * (level >= 14))"
+        },
+        "source": "Domain 8: once a turn, a weapon hit deals an extra 1d8 cold, fire or lightning (2d8 at 14)",
+        "needs": "attack"
+      }
+    ]
+  },
+  {
+    "id": "cleric-tempest",
+    "class": "Cleric",
+    "subclass": "Tempest Domain",
+    "source": "PHB",
+    "note": "Heavy armor, martial weapon (longsword), Str 13. Skipped: none (Stormborn 17 counted as outdoor flight). Class: Wis 16/18/20, standard Cleric table (3-5 cantrips, prepared = level + Wis mod, domain spells free). Skipped class features (no per-round value on any axis): Destroy Undead (5), Divine Intervention (10, once a week).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["wis", "cha"],
+      "attacks": 1,
+      "weapon": {
+        "die": 4.5,
+        "mod": 1
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Cleric",
+        "progression": "full",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1 + (level >= 6) + (level >= 18)",
+          "from": 2
+        },
+        {
+          "id": "wrath",
+          "per": "long",
+          "n": "castMod",
+          "from": 1
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Sacred Flame", "Guidance", "Spare the Dying", "Thaumaturgy", "Light"],
+      "1": [
+        {
+          "name": "Thunderwave",
+          "from": 1
+        },
+        {
+          "name": "Fog Cloud",
+          "from": 1
+        },
+        "Inflict Wounds",
+        "Healing Word",
+        "Bless"
+      ],
+      "2": [
+        {
+          "name": "Shatter",
+          "from": 3
+        },
+        {
+          "name": "Gust of Wind",
+          "from": 3
+        },
+        "Spiritual Weapon",
+        "Hold Person",
+        "Lesser Restoration",
+        {
+          "name": "Aid",
+          "from": 4
+        }
+      ],
+      "3": [
+        {
+          "name": "Sleet Storm",
+          "from": 5
+        },
+        {
+          "name": "Call Lightning",
+          "from": 5
+        },
+        "Spirit Guardians",
+        "Dispel Magic",
+        {
+          "name": "Revivify",
+          "from": 6
+        },
+        {
+          "name": "Beacon of Hope",
+          "from": 16
+        }
+      ],
+      "4": [
+        {
+          "name": "Ice Storm",
+          "from": 7
+        },
+        {
+          "name": "Control Water",
+          "from": 7
+        },
+        "Banishment",
+        {
+          "name": "Death Ward",
+          "from": 8
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 8
+        }
+      ],
+      "5": [
+        {
+          "name": "Insect Plague",
+          "from": 9
+        },
+        {
+          "name": "Destructive Wave",
+          "from": 9
+        },
+        "Flame Strike",
+        {
+          "name": "Greater Restoration",
+          "from": 10
+        },
+        {
+          "name": "Raise Dead",
+          "from": 17
+        }
+      ],
+      "6": [
+        "Harm",
+        {
+          "name": "Blade Barrier",
+          "from": 12
+        }
+      ],
+      "7": [
+        "Fire Storm",
+        {
+          "name": "Divine Word",
+          "from": 14
+        }
+      ],
+      "8": ["Earthquake"],
+      "9": [
+        {
+          "name": "Gate",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Cleric skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Cleric 1: two skills; ritual casting of prepared ritual spells"
+      },
+      {
+        "name": "Turn Undead",
+        "from": 2,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Cleric 2: Channel Divinity, undead flee (rarely the fight)"
+      },
+      {
+        "name": "Wrath of the Storm",
+        "lane": "reaction",
+        "pool": "wrath",
+        "per": {
+          "damage": "9 * (0.5 + 0.5 * pFail)"
+        },
+        "source": "Tempest 1: reaction when hit, 2d8 lightning or thunder to the attacker, Dex save for half, Wis modifier uses a long rest"
+      },
+      {
+        "name": "Channel Divinity: Destructive Wrath",
+        "from": 2,
+        "lane": "free",
+        "pool": "channel",
+        "per": {
+          "damage": "(3 + level) * (0.5 + 0.5 * pFail)"
+        },
+        "source": "Tempest 2: maximise the dice of one lightning or thunder roll (gain about half the die size times the dice; Thunderwave 2d8 at 2, Call Lightning 3d10 at 5, Destructive Wave later)"
+      },
+      {
+        "name": "Thunderbolt Strike",
+        "from": 6,
+        "per": {
+          "control": "0.08 * enemyDpr"
+        },
+        "source": "Tempest 6: lightning damage to a Large or smaller creature pushes it 10 ft (forced movement on the lightning spells)"
+      },
+      {
+        "name": "Divine Strike",
+        "from": 8,
+        "lane": "free",
+        "per": {
+          "damage": "hit * (4.5 + 4.5 * (level >= 14))"
+        },
+        "source": "Domain 8: once a turn, a weapon hit deals an extra 1d8 thunder (2d8 at 14)",
+        "needs": "attack"
+      },
+      {
+        "name": "Stormborn",
+        "from": 17,
+        "per": {
+          "mobility": "0.6 * fly60 / 2"
+        },
+        "source": "Tempest 17: fly speed equal to walking speed (30 ft) outdoors and not underground (60% of the time)"
+      }
+    ]
+  },
+  {
+    "id": "cleric-trickery",
+    "class": "Cleric",
+    "subclass": "Trickery Domain",
+    "source": "PHB",
+    "note": "Medium armor, no weapon (Divine Strike poison needs one; the trickster plays with Guiding Bolt and cantrips, so it is not counted). Skipped: Divine Strike 8 (no weapon attacks in this build). Class: Wis 16/18/20, standard Cleric table (3-5 cantrips, prepared = level + Wis mod, domain spells free). Skipped class features (no per-round value on any axis): Destroy Undead (5), Divine Intervention (10, once a week).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 19
+        }
+      ],
+      "saves": ["wis", "cha"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Cleric",
+        "progression": "full",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1 + (level >= 6) + (level >= 18)",
+          "from": 2
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Sacred Flame", "Guidance", "Spare the Dying", "Thaumaturgy", "Light"],
+      "1": [
+        {
+          "name": "Disguise Self",
+          "from": 1
+        },
+        {
+          "name": "Charm Person",
+          "from": 1
+        },
+        "Detect Magic",
+        "Command",
+        "Healing Word"
+      ],
+      "2": [
+        {
+          "name": "Pass without Trace",
+          "from": 3
+        },
+        {
+          "name": "Mirror Image",
+          "from": 3
+        },
+        "Silence",
+        "Spiritual Weapon",
+        "Hold Person",
+        {
+          "name": "Lesser Restoration",
+          "from": 4
+        }
+      ],
+      "3": [
+        {
+          "name": "Dispel Magic",
+          "from": 5
+        },
+        {
+          "name": "Blink",
+          "from": 5
+        },
+        "Remove Curse",
+        "Spirit Guardians",
+        {
+          "name": "Revivify",
+          "from": 6
+        },
+        {
+          "name": "Mass Healing Word",
+          "from": 7
+        }
+      ],
+      "4": [
+        {
+          "name": "Polymorph",
+          "from": 7
+        },
+        {
+          "name": "Dimension Door",
+          "from": 7
+        },
+        {
+          "name": "Banishment",
+          "from": 8
+        },
+        {
+          "name": "Death Ward",
+          "from": 8
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 9
+        }
+      ],
+      "5": [
+        {
+          "name": "Modify Memory",
+          "from": 9
+        },
+        {
+          "name": "Dominate Person",
+          "from": 9
+        },
+        {
+          "name": "Flame Strike",
+          "from": 10
+        },
+        {
+          "name": "Greater Restoration",
+          "from": 11
+        },
+        {
+          "name": "Mass Cure Wounds",
+          "from": 12
+        }
+      ],
+      "6": [
+        {
+          "name": "Blade Barrier",
+          "from": 13
+        },
+        {
+          "name": "Heal",
+          "from": 14
+        }
+      ],
+      "7": [
+        {
+          "name": "Divine Word",
+          "from": 15
+        },
+        {
+          "name": "Regenerate",
+          "from": 16
+        }
+      ],
+      "8": [
+        {
+          "name": "Holy Aura",
+          "from": 17
+        }
+      ],
+      "9": [
+        {
+          "name": "Mass Heal",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Cleric skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Cleric 1: two skills; ritual casting of prepared ritual spells"
+      },
+      {
+        "name": "Turn Undead",
+        "from": 2,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Cleric 2: Channel Divinity, undead flee (rarely the fight)"
+      },
+      {
+        "name": "Blessing of the Trickster",
+        "per": {
+          "utility": "2 * explore"
+        },
+        "source": "Trickery 1: action, a creature gains advantage on Stealth checks for an hour (stealth for the party)"
+      },
+      {
+        "name": "Channel Divinity: Invoke Duplicity",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "channel",
+        "conc": true,
+        "rounds": 3,
+        "per": {
+          "support": "allies * allyDpr * advGain * if(level >= 17, 0.9, 0.6)"
+        },
+        "source": "Trickery 2: concentration illusion for a minute; you and allies have advantage against a creature within 5 ft of it (needs the foe adjacent; improved at 17 to four duplicates)"
+      },
+      {
+        "name": "Channel Divinity: Cloak of Shadows",
+        "from": 6,
+        "lane": "action",
+        "pool": "channel",
+        "rounds": 1,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Trickery 6: action, invisible until the end of your next turn (one round of disadvantage-grade evasion; also a stealth tool)",
+        "cut": "0.5"
+      }
+    ],
+    "riders": [
+      {
+        "name": "Blessed Strikes (cantrips)",
+        "from": 8,
+        "cantrip": true,
+        "add": "4.5",
+        "source": "Cleric optional feature 8 (replaces Divine Strike): +1d8 radiant once per turn when a cantrip damages a creature",
+        "to": "damage"
+      }
+    ]
+  },
+  {
+    "id": "cleric-war",
+    "class": "Cleric",
+    "subclass": "War Domain",
+    "source": "PHB",
+    "note": "Heavy armor and martial weapons, longsword and shield, Str 13. Skipped: none (Avatar of Battle counted as weapon-damage resistance). Class: Wis 16/18/20, standard Cleric table (3-5 cantrips, prepared = level + Wis mod, domain spells free). Skipped class features (no per-round value on any axis): Destroy Undead (5), Divine Intervention (10, once a week).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["wis", "cha"],
+      "attacks": 1,
+      "weapon": {
+        "die": 4.5,
+        "mod": 1
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Cleric",
+        "progression": "full",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1 + (level >= 6) + (level >= 18)",
+          "from": 2
+        },
+        {
+          "id": "war-priest",
+          "per": "long",
+          "n": "castMod",
+          "from": 1
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Sacred Flame", "Guidance", "Spare the Dying", "Thaumaturgy", "Light"],
+      "1": [
+        {
+          "name": "Shield of Faith",
+          "from": 1
+        },
+        {
+          "name": "Divine Favor",
+          "from": 1
+        },
+        "Inflict Wounds",
+        "Healing Word",
+        "Bless"
+      ],
+      "2": [
+        {
+          "name": "Spiritual Weapon",
+          "from": 3
+        },
+        {
+          "name": "Magic Weapon",
+          "from": 3
+        },
+        "Hold Person",
+        "Lesser Restoration",
+        "Aid",
+        {
+          "name": "Silence",
+          "from": 4
+        }
+      ],
+      "3": [
+        {
+          "name": "Spirit Guardians",
+          "from": 5
+        },
+        {
+          "name": "Crusader's Mantle",
+          "from": 5
+        },
+        "Dispel Magic",
+        "Revivify",
+        {
+          "name": "Beacon of Hope",
+          "from": 8
+        },
+        {
+          "name": "Remove Curse",
+          "from": 17
+        }
+      ],
+      "4": [
+        {
+          "name": "Stoneskin",
+          "from": 7
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 7
+        },
+        "Banishment",
+        "Death Ward",
+        {
+          "name": "Guardian of Faith",
+          "from": 14
+        }
+      ],
+      "5": [
+        {
+          "name": "Hold Monster",
+          "from": 9
+        },
+        {
+          "name": "Flame Strike",
+          "from": 9
+        },
+        "Insect Plague",
+        "Greater Restoration",
+        {
+          "name": "Raise Dead",
+          "from": 16
+        }
+      ],
+      "6": ["Harm", "Blade Barrier"],
+      "7": ["Fire Storm", "Divine Word"],
+      "8": ["Earthquake"],
+      "9": [
+        {
+          "name": "Gate",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Cleric skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Cleric 1: two skills; ritual casting of prepared ritual spells"
+      },
+      {
+        "name": "Turn Undead",
+        "from": 2,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Cleric 2: Channel Divinity, undead flee (rarely the fight)"
+      },
+      {
+        "name": "War Priest",
+        "lane": "bonus",
+        "pool": "war-priest",
+        "per": {
+          "damage": "strike"
+        },
+        "source": "War 1: bonus action weapon attack, Wis modifier uses per long rest",
+        "needs": "attack"
+      },
+      {
+        "name": "Channel Divinity: Guided Strike",
+        "from": 2,
+        "lane": "free",
+        "pool": "channel",
+        "per": {
+          "damage": "(1 - hit) * 0.85 * (weaponDie + weaponFlat)"
+        },
+        "source": "War 2: +10 on an attack roll after seeing the roll (turns a miss into a hit)"
+      },
+      {
+        "name": "Channel Divinity: War God's Blessing",
+        "from": 6,
+        "lane": "reaction",
+        "pool": "channel",
+        "per": {
+          "support": "(1 - allyHit) * 0.85 * allyPerAttack / allyHit"
+        },
+        "source": "War 6: reaction, +10 to an ally's attack roll within 30 ft (turns an ally miss into a hit)"
+      },
+      {
+        "name": "Divine Strike",
+        "from": 8,
+        "lane": "free",
+        "per": {
+          "damage": "hit * (4.5 + 4.5 * (level >= 14))"
+        },
+        "source": "War 8: once a turn, a weapon hit deals an extra 1d8 of the weapon's damage type (2d8 at 14)",
+        "needs": "attack"
+      },
+      {
+        "name": "Avatar of Battle",
+        "from": 17,
+        "per": {},
+        "source": "War 17: resistance to bludgeoning, piercing and slashing damage from nonmagical attacks (a third of damage)",
+        "cut": "0.2"
+      }
+    ]
+  },
+  {
+    "id": "cleric-death",
+    "class": "Cleric",
+    "subclass": "Death Domain",
+    "source": "DMG",
+    "note": "Medium armor and martial weapons (no heavy armor), Str 13, Toll the Dead as the necromancy cantrip. Skipped: Inescapable Destruction 6 (ignoring necrotic resistance is rare), the bonus Reaper cantrip beyond Toll the Dead (Chill Touch would only replace Sacred Flame). Class: Wis 16/18/20, standard Cleric table (3-5 cantrips, prepared = level + Wis mod, domain spells free). Skipped class features (no per-round value on any axis): Destroy Undead (5), Divine Intervention (10, once a week).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 19
+        }
+      ],
+      "saves": ["wis", "cha"],
+      "attacks": 1,
+      "weapon": {
+        "die": 4.5,
+        "mod": 1
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Cleric",
+        "progression": "full",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1 + (level >= 6) + (level >= 18)",
+          "from": 2
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Sacred Flame", "Toll the Dead", "Guidance", "Spare the Dying", "Thaumaturgy"],
+      "1": [
+        {
+          "name": "Ray of Sickness",
+          "from": 1
+        },
+        {
+          "name": "False Life",
+          "from": 1
+        },
+        "Inflict Wounds",
+        "Healing Word",
+        "Bless"
+      ],
+      "2": [
+        {
+          "name": "Ray of Enfeeblement",
+          "from": 3
+        },
+        {
+          "name": "Blindness/Deafness",
+          "from": 3
+        },
+        "Spiritual Weapon",
+        "Hold Person",
+        "Lesser Restoration",
+        {
+          "name": "Aid",
+          "from": 4
+        }
+      ],
+      "3": [
+        {
+          "name": "Vampiric Touch",
+          "from": 5
+        },
+        {
+          "name": "Animate Dead",
+          "from": 5
+        },
+        "Spirit Guardians",
+        "Dispel Magic",
+        {
+          "name": "Revivify",
+          "from": 6
+        },
+        {
+          "name": "Beacon of Hope",
+          "from": 16
+        }
+      ],
+      "4": [
+        {
+          "name": "Death Ward",
+          "from": 7
+        },
+        {
+          "name": "Blight",
+          "from": 7
+        },
+        "Banishment",
+        {
+          "name": "Freedom of Movement",
+          "from": 8
+        },
+        {
+          "name": "Guardian of Faith",
+          "from": 17
+        }
+      ],
+      "5": [
+        {
+          "name": "Cloudkill",
+          "from": 9
+        },
+        {
+          "name": "Antilife Shell",
+          "from": 9
+        },
+        "Insect Plague",
+        "Flame Strike",
+        {
+          "name": "Greater Restoration",
+          "from": 10
+        }
+      ],
+      "6": [
+        "Harm",
+        {
+          "name": "Blade Barrier",
+          "from": 12
+        }
+      ],
+      "7": [
+        "Fire Storm",
+        {
+          "name": "Divine Word",
+          "from": 14
+        }
+      ],
+      "8": ["Earthquake"],
+      "9": [
+        {
+          "name": "Gate",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Cleric skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Cleric 1: two skills; ritual casting of prepared ritual spells"
+      },
+      {
+        "name": "Turn Undead",
+        "from": 2,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Cleric 2: Channel Divinity, undead flee (rarely the fight)"
+      },
+      {
+        "name": "Reaper",
+        "per": {
+          "damage": "(1 + (level >= 5) + (level >= 11) + (level >= 17)) * 6.5 * pFail * 0.5 * (T > 1)"
+        },
+        "source": "Death 1: a necromancy cantrip aimed at one creature can also hit a second within 5 ft (Toll the Dead d12 on the wounded, only when there are several enemies)"
+      },
+      {
+        "name": "Channel Divinity: Touch of Death",
+        "from": 2,
+        "lane": "free",
+        "pool": "channel",
+        "per": {
+          "damage": "hit * (5 + 2 * level)"
+        },
+        "source": "Death 2: Channel Divinity on a melee hit, extra necrotic damage 5 + twice the cleric level"
+      },
+      {
+        "name": "Divine Strike",
+        "from": 8,
+        "lane": "free",
+        "per": {
+          "damage": "hit * (4.5 + 4.5 * (level >= 14))"
+        },
+        "source": "Domain 8: once a turn, a weapon hit deals an extra 1d8 necrotic (2d8 at 14)",
+        "needs": "attack"
+      },
+      {
+        "name": "Improved Reaper",
+        "from": 17,
+        "per": {
+          "damage": "0.3 * (3 + 3) * spHit"
+        },
+        "source": "Death 17: a single-target necromancy spell of 1st to 5th level can hit two creatures (about a third of casts, the rest of the damage is in the spell list)"
+      }
+    ]
+  },
+  {
+    "id": "cleric-arcana",
+    "class": "Cleric",
+    "subclass": "Arcana Domain",
+    "source": "SCAG",
+    "note": "Medium armor, no weapon attacks. Arcane Initiate cantrips are Fire Bolt and Mage Hand (outside the table count, modeled as features); Arcane Mastery 17 adds Chain Lightning, Finger of Death, Sunburst and Meteor Swarm as free domain spells. Skipped: none. Class: Wis 16/18/20, standard Cleric table (3-5 cantrips, prepared = level + Wis mod, domain spells free). Skipped class features (no per-round value on any axis): Destroy Undead (5), Divine Intervention (10, once a week).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 19
+        }
+      ],
+      "saves": ["wis", "cha"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Cleric",
+        "progression": "full",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1 + (level >= 6) + (level >= 18)",
+          "from": 2
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Sacred Flame", "Guidance", "Spare the Dying", "Thaumaturgy", "Light"],
+      "1": [
+        {
+          "name": "Magic Missile",
+          "from": 1
+        },
+        {
+          "name": "Detect Magic",
+          "from": 1
+        },
+        "Healing Word",
+        "Bless",
+        "Guiding Bolt"
+      ],
+      "2": [
+        {
+          "name": "Nystul's Magic Aura",
+          "from": 3
+        },
+        {
+          "name": "Magic Weapon",
+          "from": 3
+        },
+        "Spiritual Weapon",
+        "Hold Person",
+        "Lesser Restoration",
+        {
+          "name": "Aid",
+          "from": 4
+        }
+      ],
+      "3": [
+        {
+          "name": "Magic Circle",
+          "from": 5
+        },
+        {
+          "name": "Dispel Magic",
+          "from": 5
+        },
+        "Spirit Guardians",
+        "Revivify",
+        {
+          "name": "Mass Healing Word",
+          "from": 6
+        },
+        {
+          "name": "Beacon of Hope",
+          "from": 16,
+          "until": 17
+        }
+      ],
+      "4": [
+        {
+          "name": "Leomund's Secret Chest",
+          "from": 7
+        },
+        {
+          "name": "Arcane Eye",
+          "from": 7
+        },
+        "Banishment",
+        {
+          "name": "Death Ward",
+          "from": 8
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 8
+        }
+      ],
+      "5": [
+        {
+          "name": "Teleportation Circle",
+          "from": 9
+        },
+        {
+          "name": "Planar Binding",
+          "from": 9
+        },
+        "Flame Strike",
+        {
+          "name": "Greater Restoration",
+          "from": 10
+        },
+        {
+          "name": "Mass Cure Wounds",
+          "from": 11
+        }
+      ],
+      "6": [
+        {
+          "name": "Blade Barrier",
+          "from": 12
+        },
+        {
+          "name": "Heal",
+          "from": 13,
+          "until": 17
+        },
+        {
+          "name": "Chain Lightning",
+          "from": 17
+        }
+      ],
+      "7": [
+        {
+          "name": "Divine Word",
+          "from": 14,
+          "until": 17
+        },
+        {
+          "name": "Finger of Death",
+          "from": 17
+        }
+      ],
+      "8": [
+        "Holy Aura",
+        {
+          "name": "Sunburst",
+          "from": 17
+        }
+      ],
+      "9": [
+        "Mass Heal",
+        {
+          "name": "Meteor Swarm",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Cleric skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Cleric 1: two skills; ritual casting of prepared ritual spells"
+      },
+      {
+        "name": "Turn Undead",
+        "from": 2,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Cleric 2: Channel Divinity, undead flee (rarely the fight)"
+      },
+      {
+        "name": "Arcane Initiate",
+        "per": {
+          "utility": "skill + utilCantrip"
+        },
+        "source": "Arcana 1: proficiency in Arcana; two wizard cantrips (Fire Bolt and Mage Hand, the second a utility cantrip)"
+      },
+      {
+        "name": "Arcane Initiate: Fire Bolt",
+        "lane": "action",
+        "per": {
+          "damage": "spHit * 5.5 * (1 + (level >= 5) + (level >= 11) + (level >= 17))"
+        },
+        "source": "Arcana 1: the wizard cantrip Fire Bolt, 1d10 scaling with level (not boosted by Potent Spellcasting)"
+      },
+      {
+        "name": "Channel Divinity: Arcane Abjuration",
+        "from": 2,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Arcana 2: Channel Divinity, a celestial, elemental, fey or fiend within 30 ft that fails a Wis save is turned (rare targets, like Turn Undead)"
+      },
+      {
+        "name": "Spell Breaker",
+        "from": 6,
+        "per": {
+          "utility": "0.5",
+          "support": "0.1 * enemyDpr"
+        },
+        "source": "Arcana 6: healing an ally can also end one spell on them of the slot level or lower (ends enemy conditions)"
+      }
+    ],
+    "riders": [
+      {
+        "name": "Potent Spellcasting",
+        "from": 8,
+        "cantrip": true,
+        "add": "castMod",
+        "source": "Cleric domain 8: add the Wisdom modifier to the damage of any cleric cantrip",
+        "to": "damage"
+      }
+    ]
+  },
+  {
+    "id": "cleric-forge",
+    "class": "Cleric",
+    "subclass": "Forge Domain",
+    "source": "XGE",
+    "note": "Heavy armor (Blessing of the Forge +1 on the armor: 19/21, Soul of the Forge +1 more at 6), mace, Str 13. Skipped: none. Class: Wis 16/18/20, standard Cleric table (3-5 cantrips, prepared = level + Wis mod, domain spells free). Skipped class features (no per-round value on any axis): Destroy Undead (5), Divine Intervention (10, once a week).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": [
+        {
+          "from": 1,
+          "value": 19
+        },
+        {
+          "from": 5,
+          "value": 21
+        },
+        {
+          "from": 6,
+          "value": 22
+        }
+      ],
+      "saves": ["wis", "cha"],
+      "attacks": 1,
+      "weapon": {
+        "die": 3.5,
+        "mod": 1
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Cleric",
+        "progression": "full",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1 + (level >= 6) + (level >= 18)",
+          "from": 2
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Sacred Flame", "Guidance", "Spare the Dying", "Thaumaturgy", "Light"],
+      "1": [
+        {
+          "name": "Searing Smite",
+          "from": 1
+        },
+        {
+          "name": "Identify",
+          "from": 1
+        },
+        "Inflict Wounds",
+        "Healing Word",
+        "Bless"
+      ],
+      "2": [
+        {
+          "name": "Magic Weapon",
+          "from": 3
+        },
+        {
+          "name": "Heat Metal",
+          "from": 3
+        },
+        "Spiritual Weapon",
+        "Hold Person",
+        "Lesser Restoration",
+        {
+          "name": "Aid",
+          "from": 4
+        }
+      ],
+      "3": [
+        {
+          "name": "Protection from Energy",
+          "from": 5
+        },
+        {
+          "name": "Elemental Weapon",
+          "from": 5
+        },
+        "Spirit Guardians",
+        "Dispel Magic",
+        {
+          "name": "Revivify",
+          "from": 6
+        },
+        {
+          "name": "Beacon of Hope",
+          "from": 17
+        }
+      ],
+      "4": [
+        {
+          "name": "Wall of Fire",
+          "from": 7
+        },
+        {
+          "name": "Fabricate",
+          "from": 7
+        },
+        "Banishment",
+        {
+          "name": "Death Ward",
+          "from": 8
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 8
+        }
+      ],
+      "5": [
+        {
+          "name": "Creation",
+          "from": 9
+        },
+        {
+          "name": "Animate Objects",
+          "from": 9
+        },
+        "Insect Plague",
+        {
+          "name": "Flame Strike",
+          "from": 10
+        },
+        {
+          "name": "Greater Restoration",
+          "from": 12
+        }
+      ],
+      "6": [
+        "Harm",
+        {
+          "name": "Blade Barrier",
+          "from": 14
+        }
+      ],
+      "7": [
+        "Fire Storm",
+        {
+          "name": "Divine Word",
+          "from": 16
+        }
+      ],
+      "8": ["Earthquake"],
+      "9": [
+        {
+          "name": "Gate",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Cleric skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Cleric 1: two skills; ritual casting of prepared ritual spells"
+      },
+      {
+        "name": "Turn Undead",
+        "from": 2,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Cleric 2: Channel Divinity, undead flee (rarely the fight)"
+      },
+      {
+        "name": "Forge proficiencies and Artisan's Blessing",
+        "from": 1,
+        "per": {
+          "utility": "tool"
+        },
+        "source": "Forge 1: heavy armor and smith's tools"
+      },
+      {
+        "name": "Channel Divinity: Artisan's Blessing",
+        "from": 2,
+        "per": {
+          "utility": "2 * craft"
+        },
+        "source": "Forge 2: an hour-long ritual crafts a metal item (weapon, armor, tools) of 100 gp value or less; crafting feature"
+      },
+      {
+        "name": "Soul of the Forge",
+        "from": 6,
+        "per": {},
+        "source": "Forge 6: resistance to fire damage (a tenth); the +1 AC is in the chassis",
+        "cut": "0.1"
+      },
+      {
+        "name": "Divine Strike",
+        "from": 8,
+        "lane": "free",
+        "per": {
+          "damage": "hit * (4.5 + 4.5 * (level >= 14))"
+        },
+        "source": "Domain 8: once a turn, a weapon hit deals an extra 1d8 fire (2d8 at 14)",
+        "needs": "attack"
+      },
+      {
+        "name": "Saint of Forge and Fire",
+        "from": 17,
+        "per": {},
+        "source": "Forge 17: immunity to fire (extra tenth over resistance) and resistance to nonmagical weapon damage in heavy armor (a third)",
+        "cut": "0.25"
+      }
+    ]
+  },
+  {
+    "id": "cleric-grave",
+    "class": "Cleric",
+    "subclass": "Grave Domain",
+    "source": "XGE",
+    "note": "Medium armor, no weapon attacks; Spare the Dying is free and a bonus action (counted as a feature). Skipped: Keeper of Souls beyond a healing estimate. Class: Wis 16/18/20, standard Cleric table (3-5 cantrips, prepared = level + Wis mod, domain spells free). Skipped class features (no per-round value on any axis): Destroy Undead (5), Divine Intervention (10, once a week).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 19
+        }
+      ],
+      "saves": ["wis", "cha"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Cleric",
+        "progression": "full",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1 + (level >= 6) + (level >= 18)",
+          "from": 2
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Sacred Flame", "Guidance", "Thaumaturgy", "Light", "Resistance"],
+      "1": [
+        {
+          "name": "False Life",
+          "from": 1
+        },
+        {
+          "name": "Bane",
+          "from": 1
+        },
+        "Healing Word",
+        "Bless",
+        "Guiding Bolt"
+      ],
+      "2": [
+        {
+          "name": "Ray of Enfeeblement",
+          "from": 3
+        },
+        {
+          "name": "Gentle Repose",
+          "from": 3
+        },
+        "Spiritual Weapon",
+        "Hold Person",
+        "Lesser Restoration",
+        {
+          "name": "Aid",
+          "from": 4
+        }
+      ],
+      "3": [
+        {
+          "name": "Vampiric Touch",
+          "from": 5
+        },
+        {
+          "name": "Revivify",
+          "from": 5
+        },
+        "Spirit Guardians",
+        "Dispel Magic",
+        {
+          "name": "Mass Healing Word",
+          "from": 6
+        },
+        {
+          "name": "Beacon of Hope",
+          "from": 16
+        }
+      ],
+      "4": [
+        {
+          "name": "Death Ward",
+          "from": 7
+        },
+        {
+          "name": "Blight",
+          "from": 7
+        },
+        "Banishment",
+        {
+          "name": "Freedom of Movement",
+          "from": 8
+        },
+        {
+          "name": "Guardian of Faith",
+          "from": 18
+        }
+      ],
+      "5": [
+        {
+          "name": "Raise Dead",
+          "from": 9
+        },
+        {
+          "name": "Antilife Shell",
+          "from": 9
+        },
+        "Flame Strike",
+        "Greater Restoration",
+        {
+          "name": "Mass Cure Wounds",
+          "from": 10
+        }
+      ],
+      "6": [
+        "Blade Barrier",
+        {
+          "name": "Heal",
+          "from": 12
+        }
+      ],
+      "7": [
+        "Divine Word",
+        {
+          "name": "Regenerate",
+          "from": 14
+        }
+      ],
+      "8": ["Holy Aura"],
+      "9": ["Mass Heal"]
+    },
+    "features": [
+      {
+        "name": "Cleric skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Cleric 1: two skills; ritual casting of prepared ritual spells"
+      },
+      {
+        "name": "Turn Undead",
+        "from": 2,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Cleric 2: Channel Divinity, undead flee (rarely the fight)"
+      },
+      {
+        "name": "Circle of Mortality",
+        "per": {
+          "support": "0.5",
+          "utility": "utilCantrip"
+        },
+        "source": "Grave 1: Spare the Dying free as a bonus action at 30 ft; healing spells on a creature at 0 hp use maximum dice (small extra healing)"
+      },
+      {
+        "name": "Eyes of the Grave",
+        "per": {
+          "utility": "0.5 * explore"
+        },
+        "source": "Grave 1: detect undead within 60 ft, proficiency bonus uses per long rest"
+      },
+      {
+        "name": "Channel Divinity: Path to the Grave",
+        "from": 2,
+        "lane": "action",
+        "pool": "channel",
+        "per": {
+          "support": "allyPerAttack * 1.5"
+        },
+        "source": "Grave 2: the next hit on the cursed creature (you or an ally) does vulnerable (double) damage to all of that attack's damage"
+      },
+      {
+        "name": "Sentinel at Death's Door",
+        "from": 6,
+        "per": {
+          "survivability": "0.03 * enemyDpr",
+          "support": "0.06 * enemyDpr"
+        },
+        "source": "Grave 6: reaction, a critical hit on you or a creature within 30 ft becomes a normal hit, Wis modifier uses (a critical hit costs about half a hit more, 5% of attacks)"
+      },
+      {
+        "name": "Keeper of Souls",
+        "from": 17,
+        "per": {
+          "support": "0.8 * (level + 2) * 0.3"
+        },
+        "source": "Grave 17: when an enemy dies within 60 ft, heal you or an ally by its Hit Dice (about one kill per three rounds)"
+      }
+    ],
+    "riders": [
+      {
+        "name": "Potent Spellcasting",
+        "from": 8,
+        "cantrip": true,
+        "add": "castMod",
+        "source": "Cleric domain 8: add the Wisdom modifier to the damage of any cleric cantrip",
+        "to": "damage"
+      }
+    ]
+  },
+  {
+    "id": "cleric-order",
+    "class": "Cleric",
+    "subclass": "Order Domain",
+    "source": "TCE",
+    "note": "Heavy armor, mace, Str 13. Skipped: none. Class: Wis 16/18/20, standard Cleric table (3-5 cantrips, prepared = level + Wis mod, domain spells free). Skipped class features (no per-round value on any axis): Destroy Undead (5), Divine Intervention (10, once a week).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["wis", "cha"],
+      "attacks": 1,
+      "weapon": {
+        "die": 3.5,
+        "mod": 1
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Cleric",
+        "progression": "full",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1 + (level >= 6) + (level >= 18)",
+          "from": 2
+        },
+        {
+          "id": "law",
+          "per": "long",
+          "n": "castMod",
+          "from": 6
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Sacred Flame", "Guidance", "Spare the Dying", "Thaumaturgy", "Light"],
+      "1": [
+        {
+          "name": "Heroism",
+          "from": 1
+        },
+        {
+          "name": "Command",
+          "from": 1
+        },
+        "Healing Word",
+        "Bless",
+        "Guiding Bolt"
+      ],
+      "2": [
+        {
+          "name": "Zone of Truth",
+          "from": 3
+        },
+        {
+          "name": "Hold Person",
+          "from": 3
+        },
+        "Spiritual Weapon",
+        "Lesser Restoration",
+        "Aid",
+        {
+          "name": "Silence",
+          "from": 16
+        }
+      ],
+      "3": [
+        {
+          "name": "Slow",
+          "from": 5
+        },
+        {
+          "name": "Mass Healing Word",
+          "from": 5
+        },
+        "Spirit Guardians",
+        "Dispel Magic",
+        "Revivify",
+        {
+          "name": "Beacon of Hope",
+          "from": 18
+        }
+      ],
+      "4": [
+        {
+          "name": "Locate Creature",
+          "from": 7
+        },
+        {
+          "name": "Compulsion",
+          "from": 7
+        },
+        "Banishment",
+        "Death Ward",
+        {
+          "name": "Freedom of Movement",
+          "from": 8
+        }
+      ],
+      "5": [
+        {
+          "name": "Dominate Person",
+          "from": 9
+        },
+        {
+          "name": "Commune",
+          "from": 9
+        },
+        "Flame Strike",
+        "Greater Restoration",
+        {
+          "name": "Mass Cure Wounds",
+          "from": 10
+        }
+      ],
+      "6": [
+        "Blade Barrier",
+        {
+          "name": "Heal",
+          "from": 12
+        }
+      ],
+      "7": [
+        "Divine Word",
+        {
+          "name": "Regenerate",
+          "from": 14
+        }
+      ],
+      "8": ["Holy Aura"],
+      "9": ["Mass Heal"]
+    },
+    "features": [
+      {
+        "name": "Cleric skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Cleric 1: two skills; ritual casting of prepared ritual spells"
+      },
+      {
+        "name": "Turn Undead",
+        "from": 2,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Cleric 2: Channel Divinity, undead flee (rarely the fight)"
+      },
+      {
+        "name": "Order proficiencies",
+        "per": {
+          "utility": "skill"
+        },
+        "source": "Order 1: heavy armor, Intimidation or Persuasion proficiency"
+      },
+      {
+        "name": "Voice of Authority",
+        "per": {
+          "support": "0.5 * allyPerAttack"
+        },
+        "source": "Order 1: a spell cast on an ally with a slot lets that ally make a weapon attack as a reaction (half of the casts target an ally)"
+      },
+      {
+        "name": "Channel Divinity: Order's Demand",
+        "from": 2,
+        "lane": "action",
+        "pool": "channel",
+        "per": {
+          "control": "pFail * enemyTotal * 0.25"
+        },
+        "source": "Order 2: creatures within 30 ft that fail a Wis save are charmed until the end of your next turn or until hurt, and may drop what they hold (a quarter round denied: the charm breaks on damage)"
+      },
+      {
+        "name": "Embodiment of the Law",
+        "from": 6,
+        "lane": "bonus",
+        "pool": "law",
+        "rounds": 2,
+        "per": {
+          "control": "pFail * enemyDpr * 0.3"
+        },
+        "source": "Order 6: an enchantment spell cast as a bonus action, Wis modifier uses per long rest (a second control spell in the round)"
+      },
+      {
+        "name": "Divine Strike",
+        "from": 8,
+        "lane": "free",
+        "per": {
+          "damage": "hit * (4.5 + 4.5 * (level >= 14))"
+        },
+        "source": "Domain 8: once a turn, a weapon hit deals an extra 1d8 psychic (2d8 at 14)",
+        "needs": "attack"
+      },
+      {
+        "name": "Order's Wrath",
+        "from": 17,
+        "per": {
+          "damage": "hit * 9 * 0.7"
+        },
+        "source": "Order 17: curse a creature you Divine Strike; the next ally hit adds 2d8 psychic (most turns)"
+      }
+    ]
+  },
+  {
+    "id": "cleric-peace",
+    "class": "Cleric",
+    "subclass": "Peace Domain",
+    "source": "TCE",
+    "note": "Medium armor, no weapon attacks. Skipped: none. Class: Wis 16/18/20, standard Cleric table (3-5 cantrips, prepared = level + Wis mod, domain spells free). Skipped class features (no per-round value on any axis): Destroy Undead (5), Divine Intervention (10, once a week).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 19
+        }
+      ],
+      "saves": ["wis", "cha"]
+    },
+    "resources": {
+      "casting": {
+        "class": "Cleric",
+        "progression": "full",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1 + (level >= 6) + (level >= 18)",
+          "from": 2
+        },
+        {
+          "id": "bond",
+          "per": "long",
+          "n": "prof",
+          "from": 1
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Sacred Flame", "Guidance", "Spare the Dying", "Thaumaturgy", "Light"],
+      "1": [
+        {
+          "name": "Sanctuary",
+          "from": 1
+        },
+        {
+          "name": "Heroism",
+          "from": 1
+        },
+        "Healing Word",
+        "Bless",
+        "Guiding Bolt"
+      ],
+      "2": [
+        {
+          "name": "Warding Bond",
+          "from": 3
+        },
+        {
+          "name": "Aid",
+          "from": 3
+        },
+        "Prayer of Healing",
+        "Spiritual Weapon",
+        "Hold Person",
+        {
+          "name": "Lesser Restoration",
+          "from": 4
+        }
+      ],
+      "3": [
+        {
+          "name": "Sending",
+          "from": 5
+        },
+        {
+          "name": "Beacon of Hope",
+          "from": 5
+        },
+        "Spirit Guardians",
+        "Dispel Magic",
+        {
+          "name": "Revivify",
+          "from": 6
+        },
+        {
+          "name": "Mass Healing Word",
+          "from": 7
+        }
+      ],
+      "4": [
+        {
+          "name": "Otiluke's Resilient Sphere",
+          "from": 7
+        },
+        {
+          "name": "Aura of Purity",
+          "from": 7
+        },
+        {
+          "name": "Banishment",
+          "from": 8
+        },
+        {
+          "name": "Death Ward",
+          "from": 8
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 9
+        }
+      ],
+      "5": [
+        {
+          "name": "Rary's Telepathic Bond",
+          "from": 9
+        },
+        {
+          "name": "Greater Restoration",
+          "from": 9
+        },
+        {
+          "name": "Flame Strike",
+          "from": 10
+        },
+        {
+          "name": "Mass Cure Wounds",
+          "from": 11
+        },
+        {
+          "name": "Raise Dead",
+          "from": 18
+        }
+      ],
+      "6": [
+        {
+          "name": "Blade Barrier",
+          "from": 12
+        },
+        {
+          "name": "Heal",
+          "from": 13
+        }
+      ],
+      "7": [
+        {
+          "name": "Divine Word",
+          "from": 14
+        },
+        {
+          "name": "Regenerate",
+          "from": 15
+        }
+      ],
+      "8": [
+        {
+          "name": "Holy Aura",
+          "from": 16
+        }
+      ],
+      "9": ["Mass Heal"]
+    },
+    "features": [
+      {
+        "name": "Cleric skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Cleric 1: two skills; ritual casting of prepared ritual spells"
+      },
+      {
+        "name": "Turn Undead",
+        "from": 2,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Cleric 2: Channel Divinity, undead flee (rarely the fight)"
+      },
+      {
+        "name": "Implement of Peace",
+        "per": {
+          "utility": "skill"
+        },
+        "source": "Peace 1: Insight, Performance or Persuasion proficiency"
+      },
+      {
+        "name": "Emboldening Bond",
+        "lane": "action",
+        "pool": "bond",
+        "rounds": 3,
+        "per": {
+          "support": "0.5 * min(allies, 3) * allyDpr * (2.5 / 20 / allyHit)"
+        },
+        "source": "Peace 1: up to prof bonus creatures within 30 ft of each other add 1d4 to attack rolls, ability checks and saves for 10 minutes, prof uses per long rest (Bless-like, no concentration; x0.5 because the bonded creatures must stay within 30 ft of each other)",
+        "cut": "0.25 * (2.5 / 20)"
+      },
+      {
+        "name": "Channel Divinity: Balm of Peace",
+        "from": 2,
+        "lane": "action",
+        "pool": "channel",
+        "per": {
+          "support": "1.5 * (7 + castMod) * 0.8",
+          "mobility": "ignore"
+        },
+        "source": "Peace 2: move up to your speed without opportunity attacks, heal 2d6 + Wis to each creature you pass (one and a half allies: it needs them within reach of the path)"
+      },
+      {
+        "name": "Protective Bond",
+        "from": 6,
+        "lane": "reaction",
+        "per": {
+          "mobility": "0.5 * teleport30 / 2"
+        },
+        "source": "Peace 6: a bonded creature within 30 ft teleports to take another bonded creature's damage (5 ft teleport, damage shared to the tougher ally)"
+      },
+      {
+        "name": "Expansive Bond",
+        "from": 17,
+        "lane": "reaction",
+        "per": {
+          "support": "0.15 * enemyDpr"
+        },
+        "source": "Peace 17: bond range 60 ft, and the creature taking the damage has resistance (halves a transferred hit)"
+      }
+    ],
+    "riders": [
+      {
+        "name": "Potent Spellcasting",
+        "from": 8,
+        "cantrip": true,
+        "add": "castMod",
+        "source": "Cleric domain 8: add the Wisdom modifier to the damage of any cleric cantrip",
+        "to": "damage"
+      }
+    ]
+  },
+  {
+    "id": "cleric-twilight",
+    "class": "Cleric",
+    "subclass": "Twilight Domain",
+    "source": "TCE",
+    "note": "Heavy armor and martial weapons, longsword, Str 13. Skipped: none. Class: Wis 16/18/20, standard Cleric table (3-5 cantrips, prepared = level + Wis mod, domain spells free). Skipped class features (no per-round value on any axis): Destroy Undead (5), Divine Intervention (10, once a week).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": [
+        {
+          "from": 1,
+          "value": 18
+        },
+        {
+          "from": 5,
+          "value": 20
+        }
+      ],
+      "saves": ["wis", "cha"],
+      "attacks": 1,
+      "weapon": {
+        "die": 4.5,
+        "mod": 1
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Cleric",
+        "progression": "full",
+        "ability": "wis"
+      },
+      "pools": [
+        {
+          "id": "channel",
+          "per": "short",
+          "n": "1 + (level >= 6) + (level >= 18)",
+          "from": 2
+        },
+        {
+          "id": "steps",
+          "per": "long",
+          "n": "prof",
+          "from": 6
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Sacred Flame", "Guidance", "Spare the Dying", "Thaumaturgy", "Light"],
+      "1": [
+        {
+          "name": "Sleep",
+          "from": 1
+        },
+        {
+          "name": "Faerie Fire",
+          "from": 1
+        },
+        "Healing Word",
+        "Bless",
+        "Guiding Bolt"
+      ],
+      "2": [
+        {
+          "name": "See Invisibility",
+          "from": 3
+        },
+        {
+          "name": "Moonbeam",
+          "from": 3
+        },
+        "Spiritual Weapon",
+        "Hold Person",
+        "Lesser Restoration",
+        {
+          "name": "Aid",
+          "from": 4
+        }
+      ],
+      "3": [
+        {
+          "name": "Leomund's Tiny Hut",
+          "from": 5
+        },
+        {
+          "name": "Aura of Vitality",
+          "from": 5
+        },
+        "Spirit Guardians",
+        "Dispel Magic",
+        {
+          "name": "Revivify",
+          "from": 6
+        },
+        {
+          "name": "Mass Healing Word",
+          "from": 7
+        }
+      ],
+      "4": [
+        {
+          "name": "Greater Invisibility",
+          "from": 7
+        },
+        {
+          "name": "Aura of Life",
+          "from": 7
+        },
+        {
+          "name": "Banishment",
+          "from": 8
+        },
+        {
+          "name": "Death Ward",
+          "from": 8
+        },
+        {
+          "name": "Freedom of Movement",
+          "from": 9
+        }
+      ],
+      "5": [
+        {
+          "name": "Mislead",
+          "from": 9
+        },
+        {
+          "name": "Circle of Power",
+          "from": 9
+        },
+        {
+          "name": "Flame Strike",
+          "from": 10
+        },
+        {
+          "name": "Greater Restoration",
+          "from": 11
+        },
+        {
+          "name": "Mass Cure Wounds",
+          "from": 12
+        }
+      ],
+      "6": [
+        {
+          "name": "Blade Barrier",
+          "from": 13
+        },
+        {
+          "name": "Heal",
+          "from": 14
+        }
+      ],
+      "7": [
+        {
+          "name": "Divine Word",
+          "from": 15
+        },
+        {
+          "name": "Regenerate",
+          "from": 16
+        }
+      ],
+      "8": [
+        {
+          "name": "Holy Aura",
+          "from": 17
+        }
+      ],
+      "9": [
+        {
+          "name": "Mass Heal",
+          "from": 18
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Cleric skills and ritual casting",
+        "per": {
+          "utility": "2 * skill + ritual"
+        },
+        "source": "Cleric 1: two skills; ritual casting of prepared ritual spells"
+      },
+      {
+        "name": "Turn Undead",
+        "from": 2,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Cleric 2: Channel Divinity, undead flee (rarely the fight)"
+      },
+      {
+        "name": "Eyes of Night",
+        "per": {
+          "utility": "2 * explore"
+        },
+        "source": "Twilight 1: darkvision 300 ft, shared with Wis modifier allies for an hour (exploration; shared senses)"
+      },
+      {
+        "name": "Vigilant Blessing",
+        "per": {
+          "support": "0.1 * allyDpr"
+        },
+        "source": "Twilight 1: action, a creature has advantage on its next initiative roll (allies act first, a round-one gain)"
+      },
+      {
+        "name": "Channel Divinity: Twilight Sanctuary",
+        "from": 2,
+        "lane": "action",
+        "pool": "channel",
+        "rounds": 3,
+        "per": {
+          "support": "min(0.3 * allies * (3.5 + level) * 0.8, 0.25 * enemyTotal) + (level >= 17) * 2 * acValue * allies * 0.5",
+          "survivability": "(3.5 + level) * 0.8"
+        },
+        "source": "Twilight 2: 30 ft sphere for 1 minute, each creature ending its turn gains 1d6 + level temporary hit points (or ends charm/fright); 17: half cover (+2 AC) inside",
+        "cut": "(level >= 17) * 2 * acCut"
+      },
+      {
+        "name": "Steps of Night",
+        "from": 6,
+        "per": {
+          "mobility": "0.6 * fly60 / 2"
+        },
+        "source": "Twilight 6: bonus action fly speed equal to walking speed (30 ft) in dim light or darkness, prof uses (needs dim light: 60% of the time)"
+      },
+      {
+        "name": "Divine Strike",
+        "from": 8,
+        "lane": "free",
+        "per": {
+          "damage": "hit * (4.5 + 4.5 * (level >= 14))"
+        },
+        "source": "Domain 8: once a turn, a weapon hit deals an extra 1d8 radiant (2d8 at 14)",
+        "needs": "attack"
+      }
+    ]
+  }
+]

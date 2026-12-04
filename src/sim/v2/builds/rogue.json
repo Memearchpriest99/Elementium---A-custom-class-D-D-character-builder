@@ -1,0 +1,1587 @@
+[
+  {
+    "id": "rogue-arcane-trickster",
+    "class": "Rogue",
+    "subclass": "Arcane Trickster",
+    "source": "PHB",
+    "note": "Dexterity 16/18/20, studded leather, rapier, no fighting style, no feats; Sneak Attack in 90% of rounds. Skipped: Steady Aim (optional feature, trades the bonus action and movement), Stroke of Luck (level 20). Third-caster Intelligence 14 (castMod 2). Spells known follow the Arcane Trickster table (3 at 3, 4 at 4, 5 at 7, 6 at 8, 7 at 10, 8 at 11, 9 at 13, 10 at 14, 11 at 16) and the enchantment-or-illusion rule at 3, 4, 7, 10, 11, 13 and 16 (any school at 8 and 14); cantrips 3 (4 at 10). Spell Thief is valued once a day.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["dex", "int"],
+      "attacks": 1,
+      "weapon": {
+        "die": 4.5
+      }
+    },
+    "resources": {
+      "casting": {
+        "class": "Wizard",
+        "progression": "third",
+        "ability": "int",
+        "cantrips": [
+          {
+            "from": 3,
+            "value": 3
+          },
+          {
+            "from": 10,
+            "value": 4
+          }
+        ]
+      },
+      "pools": [
+        {
+          "id": "spell-thief",
+          "per": "long",
+          "n": "1",
+          "from": 17
+        }
+      ]
+    },
+    "spells": {
+      "0": ["Mage Hand", "Minor Illusion", "Fire Bolt", "Prestidigitation"],
+      "1": [
+        {
+          "name": "Disguise Self",
+          "from": 3
+        },
+        {
+          "name": "Sleep",
+          "from": 3
+        },
+        {
+          "name": "Find Familiar",
+          "from": 3
+        },
+        {
+          "name": "Charm Person",
+          "from": 4
+        },
+        {
+          "name": "Shield",
+          "from": 8
+        }
+      ],
+      "2": [
+        {
+          "name": "Invisibility",
+          "from": 7
+        },
+        {
+          "name": "Mirror Image",
+          "from": 10
+        },
+        {
+          "name": "Suggestion",
+          "from": 11
+        }
+      ],
+      "3": [
+        {
+          "name": "Hypnotic Pattern",
+          "from": 13
+        },
+        {
+          "name": "Counterspell",
+          "from": 14
+        },
+        {
+          "name": "Fear",
+          "from": 16
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Sneak Attack",
+        "per": {
+          "damage": "0.9 * (hit + crit) * (3.5 * ceil(level / 2))"
+        },
+        "source": "Rogue 1: once a turn +ceil(level / 2) d6 on a hit with advantage or an ally within 5 ft of the target (available in 90% of rounds), dice double on a crit"
+      },
+      {
+        "name": "Cunning Action",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore",
+          "utility": "explore"
+        },
+        "source": "Rogue 2: bonus action Dash (a full move more), Disengage (no opportunity attacks) or Hide (stealth)"
+      },
+      {
+        "name": "Cunning Action: Hide or Steady Aim (advantage)",
+        "from": 2,
+        "lane": "bonus",
+        "per": {
+          "damage": "0.3 * ((strikeAdv - strike) + 0.9 * ((hitAdv + critAdv) - (hit + crit)) * (3.5 * ceil(level / 2)))"
+        },
+        "source": "Rogue 2 (Cunning Action Hide) and the optional Steady Aim (3): bonus action, attack with advantage (hidden behind cover or standing still); cover or a still turn in about 30% of rounds, so the advantage is worth 0.3 of its full gain"
+      },
+      {
+        "name": "Uncanny Dodge",
+        "from": 5,
+        "lane": "reaction",
+        "per": {
+          "survivability": "0.5 * min(1, hitsTaken) * enemyDpr / enemyAttacks"
+        },
+        "source": "Rogue 5: reaction, halve the damage of one attack that hits you"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Rogue 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Reliable Talent",
+        "from": 11,
+        "per": {
+          "utility": "social"
+        },
+        "source": "Rogue 11: a d20 of 9 or lower counts as 10 on proficient checks"
+      },
+      {
+        "name": "Blindsense",
+        "from": 14,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Rogue 14: aware of hidden or invisible creatures within 10 ft"
+      },
+      {
+        "name": "Slippery Mind",
+        "from": 15,
+        "per": {},
+        "source": "Rogue 15: Wisdom saving throw proficiency (one of six saves, saves are a quarter of incoming)",
+        "cut": "0.25 * (prof / 20 / 6 / saveFail)"
+      },
+      {
+        "name": "Elusive",
+        "from": 18,
+        "per": {},
+        "source": "Rogue 18: no attack roll has advantage against you (enemy advantage is rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Rogue skills, expertise and cant",
+        "per": {
+          "utility": "4 * skill + tool + language + 2 * expertise + (level >= 6) * 2 * expertise"
+        },
+        "source": "Rogue 1 and 6: four skills from the class list, thieves' tools, thieves' cant, expertise in two proficiencies (four at 6)"
+      },
+      {
+        "name": "Mage Hand Legerdemain",
+        "from": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Arcane Trickster 3: invisible mage hand that stows, retrieves and picks locks at range, controlled with Cunning Action"
+      },
+      {
+        "name": "Magical Ambush",
+        "from": 9,
+        "per": {
+          "control": "0.25 * 0.3 * enemyDpr"
+        },
+        "source": "Arcane Trickster 9: a creature has disadvantage on its save against your spell if you are hidden (about 30% of casts; disadvantage is worth about 25% more failures)"
+      },
+      {
+        "name": "Versatile Trickster",
+        "from": 13,
+        "lane": "bonus",
+        "per": {
+          "damage": "0.6 * ((strikeAdv - strike) + 0.9 * ((hitAdv + critAdv) - (hit + crit)) * (3.5 * ceil(level / 2)))"
+        },
+        "source": "Arcane Trickster 13: bonus action, advantage on attacks against a creature near your mage hand until the end of the turn"
+      },
+      {
+        "name": "Spell Thief",
+        "from": 17,
+        "lane": "reaction",
+        "pool": "spell-thief",
+        "per": {
+          "utility": "1"
+        },
+        "source": "Arcane Trickster 17: reaction, a creature casting a spell on you makes a save or the spell fails against you and you steal it (once a day)",
+        "cut": "0.5"
+      }
+    ]
+  },
+  {
+    "id": "rogue-assassin",
+    "class": "Rogue",
+    "subclass": "Assassin",
+    "source": "PHB",
+    "note": "Dexterity 16/18/20, studded leather, rapier, no fighting style, no feats; Sneak Attack in 90% of rounds. Skipped: Steady Aim (optional feature, trades the bonus action and movement), Stroke of Luck (level 20). Assassinate acts in the first round of each fight (advantage; a critical hit when the target is surprised, assumed in 30% of fights). Death Strike uses a Dexterity DC (chassis.castMod = the Dexterity modifier).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["dex", "int"],
+      "attacks": 1,
+      "weapon": {
+        "die": 4.5
+      },
+      "castMod": [
+        {
+          "from": 1,
+          "value": 3
+        },
+        {
+          "from": 4,
+          "value": 4
+        },
+        {
+          "from": 8,
+          "value": 5
+        }
+      ]
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "ambush",
+          "per": "encounter",
+          "n": "1",
+          "from": 3
+        },
+        {
+          "id": "deathstrike",
+          "per": "encounter",
+          "n": "1",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Sneak Attack",
+        "per": {
+          "damage": "0.9 * (hit + crit) * (3.5 * ceil(level / 2))"
+        },
+        "source": "Rogue 1: once a turn +ceil(level / 2) d6 on a hit with advantage or an ally within 5 ft of the target (available in 90% of rounds), dice double on a crit"
+      },
+      {
+        "name": "Cunning Action",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore",
+          "utility": "explore"
+        },
+        "source": "Rogue 2: bonus action Dash (a full move more), Disengage (no opportunity attacks) or Hide (stealth)"
+      },
+      {
+        "name": "Cunning Action: Hide or Steady Aim (advantage)",
+        "from": 2,
+        "lane": "bonus",
+        "per": {
+          "damage": "0.3 * ((strikeAdv - strike) + 0.9 * ((hitAdv + critAdv) - (hit + crit)) * (3.5 * ceil(level / 2)))"
+        },
+        "source": "Rogue 2 (Cunning Action Hide) and the optional Steady Aim (3): bonus action, attack with advantage (hidden behind cover or standing still); cover or a still turn in about 30% of rounds, so the advantage is worth 0.3 of its full gain"
+      },
+      {
+        "name": "Uncanny Dodge",
+        "from": 5,
+        "lane": "reaction",
+        "per": {
+          "survivability": "0.5 * min(1, hitsTaken) * enemyDpr / enemyAttacks"
+        },
+        "source": "Rogue 5: reaction, halve the damage of one attack that hits you"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Rogue 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Reliable Talent",
+        "from": 11,
+        "per": {
+          "utility": "social"
+        },
+        "source": "Rogue 11: a d20 of 9 or lower counts as 10 on proficient checks"
+      },
+      {
+        "name": "Blindsense",
+        "from": 14,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Rogue 14: aware of hidden or invisible creatures within 10 ft"
+      },
+      {
+        "name": "Slippery Mind",
+        "from": 15,
+        "per": {},
+        "source": "Rogue 15: Wisdom saving throw proficiency (one of six saves, saves are a quarter of incoming)",
+        "cut": "0.25 * (prof / 20 / 6 / saveFail)"
+      },
+      {
+        "name": "Elusive",
+        "from": 18,
+        "per": {},
+        "source": "Rogue 18: no attack roll has advantage against you (enemy advantage is rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Rogue skills, expertise and cant",
+        "per": {
+          "utility": "4 * skill + tool + language + 2 * expertise + (level >= 6) * 2 * expertise"
+        },
+        "source": "Rogue 1 and 6: four skills from the class list, thieves' tools, thieves' cant, expertise in two proficiencies (four at 6)"
+      },
+      {
+        "name": "Assassinate",
+        "from": 3,
+        "pool": "ambush",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "(strikeAdv - strike) + 0.9 * ((hitAdv + critAdv) - (hit + crit)) * (3.5 * ceil(level / 2)) + 0.3 * hitAdv * (weaponDie + (3.5 * ceil(level / 2)))"
+        },
+        "source": "Assassin 3: advantage against creatures that have not acted; hits on surprised creatures are critical (first round of each fight)"
+      },
+      {
+        "name": "Assassin proficiencies",
+        "from": 3,
+        "per": {
+          "utility": "2 * tool"
+        },
+        "source": "Assassin 3: disguise kit and poisoner's kit"
+      },
+      {
+        "name": "Infiltration Expertise",
+        "from": 9,
+        "per": {
+          "utility": "2 * social"
+        },
+        "source": "Assassin 9: unfailing false identities"
+      },
+      {
+        "name": "Impostor",
+        "from": 13,
+        "per": {
+          "utility": "2 * social"
+        },
+        "source": "Assassin 13: mimic speech, writing and behaviour, advantage on Deception to avoid detection"
+      },
+      {
+        "name": "Death Strike",
+        "from": 17,
+        "pool": "deathstrike",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "0.3 * pFail * hitAdv * (2 * weaponDie + weaponFlat + 2 * (3.5 * ceil(level / 2)))"
+        },
+        "source": "Assassin 17: a hit on a surprised creature, Con save (DC 8 + Dex + prof) or double damage (surprise in 30% of fights)"
+      }
+    ]
+  },
+  {
+    "id": "rogue-thief",
+    "class": "Rogue",
+    "subclass": "Thief",
+    "source": "PHB",
+    "note": "Dexterity 16/18/20, studded leather, rapier, no fighting style, no feats; Sneak Attack in 90% of rounds. Skipped: Steady Aim (optional feature, trades the bonus action and movement), Stroke of Luck (level 20). Fast Hands valued as lock, trap and object utility; Second-Story Work as climbing and jumping mobility. Use Magic Device counted as crafting (magic items themselves are excluded). Thief's Reflexes: a whole extra turn (Attack action plus Sneak Attack) once per fight.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["dex", "int"],
+      "attacks": 1,
+      "weapon": {
+        "die": 4.5
+      }
+    },
+    "resources": {
+      "pools": []
+    },
+    "features": [
+      {
+        "name": "Sneak Attack",
+        "per": {
+          "damage": "0.9 * (hit + crit) * (3.5 * ceil(level / 2))"
+        },
+        "source": "Rogue 1: once a turn +ceil(level / 2) d6 on a hit with advantage or an ally within 5 ft of the target (available in 90% of rounds), dice double on a crit"
+      },
+      {
+        "name": "Cunning Action",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore",
+          "utility": "explore"
+        },
+        "source": "Rogue 2: bonus action Dash (a full move more), Disengage (no opportunity attacks) or Hide (stealth)"
+      },
+      {
+        "name": "Cunning Action: Hide or Steady Aim (advantage)",
+        "from": 2,
+        "lane": "bonus",
+        "per": {
+          "damage": "0.3 * ((strikeAdv - strike) + 0.9 * ((hitAdv + critAdv) - (hit + crit)) * (3.5 * ceil(level / 2)))"
+        },
+        "source": "Rogue 2 (Cunning Action Hide) and the optional Steady Aim (3): bonus action, attack with advantage (hidden behind cover or standing still); cover or a still turn in about 30% of rounds, so the advantage is worth 0.3 of its full gain"
+      },
+      {
+        "name": "Uncanny Dodge",
+        "from": 5,
+        "lane": "reaction",
+        "per": {
+          "survivability": "0.5 * min(1, hitsTaken) * enemyDpr / enemyAttacks"
+        },
+        "source": "Rogue 5: reaction, halve the damage of one attack that hits you"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Rogue 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Reliable Talent",
+        "from": 11,
+        "per": {
+          "utility": "social"
+        },
+        "source": "Rogue 11: a d20 of 9 or lower counts as 10 on proficient checks"
+      },
+      {
+        "name": "Blindsense",
+        "from": 14,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Rogue 14: aware of hidden or invisible creatures within 10 ft"
+      },
+      {
+        "name": "Slippery Mind",
+        "from": 15,
+        "per": {},
+        "source": "Rogue 15: Wisdom saving throw proficiency (one of six saves, saves are a quarter of incoming)",
+        "cut": "0.25 * (prof / 20 / 6 / saveFail)"
+      },
+      {
+        "name": "Elusive",
+        "from": 18,
+        "per": {},
+        "source": "Rogue 18: no attack roll has advantage against you (enemy advantage is rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Rogue skills, expertise and cant",
+        "per": {
+          "utility": "4 * skill + tool + language + 2 * expertise + (level >= 6) * 2 * expertise"
+        },
+        "source": "Rogue 1 and 6: four skills from the class list, thieves' tools, thieves' cant, expertise in two proficiencies (four at 6)"
+      },
+      {
+        "name": "Fast Hands",
+        "from": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Thief 3: Cunning Action may be Sleight of Hand, thieves' tools (traps, locks) or Use an Object"
+      },
+      {
+        "name": "Second-Story Work",
+        "from": 3,
+        "per": {
+          "mobility": "0.75"
+        },
+        "source": "Thief 3: climbing costs no extra movement (0.5), running jump +Dex ft (0.25)"
+      },
+      {
+        "name": "Supreme Sneak",
+        "from": 9,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Thief 9: advantage on Stealth when moving at most half speed"
+      },
+      {
+        "name": "Use Magic Device",
+        "from": 13,
+        "per": {
+          "utility": "craft"
+        },
+        "source": "Thief 13: ignore class, race and level requirements of magic items"
+      },
+      {
+        "name": "Thief's Reflexes",
+        "from": 17,
+        "lane": "extra",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "action + 0.9 * (hit + crit) * (3.5 * ceil(level / 2))"
+        },
+        "source": "Thief 17: a second turn in the first round of combat (Attack action and a Sneak Attack)"
+      }
+    ]
+  },
+  {
+    "id": "rogue-inquisitive",
+    "class": "Rogue",
+    "subclass": "Inquisitive",
+    "source": "XGE",
+    "note": "Dexterity 16/18/20, studded leather, rapier, no fighting style, no feats; Sneak Attack in 90% of rounds. Skipped: Steady Aim (optional feature, trades the bonus action and movement), Stroke of Luck (level 20). Insightful Fighting makes Sneak Attack available in every round (90% to 100%).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["dex", "int"],
+      "attacks": 1,
+      "weapon": {
+        "die": 4.5
+      }
+    },
+    "resources": {
+      "pools": []
+    },
+    "features": [
+      {
+        "name": "Sneak Attack",
+        "per": {
+          "damage": "0.9 * (hit + crit) * (3.5 * ceil(level / 2))"
+        },
+        "source": "Rogue 1: once a turn +ceil(level / 2) d6 on a hit with advantage or an ally within 5 ft of the target (available in 90% of rounds), dice double on a crit"
+      },
+      {
+        "name": "Cunning Action",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore",
+          "utility": "explore"
+        },
+        "source": "Rogue 2: bonus action Dash (a full move more), Disengage (no opportunity attacks) or Hide (stealth)"
+      },
+      {
+        "name": "Cunning Action: Hide or Steady Aim (advantage)",
+        "from": 2,
+        "lane": "bonus",
+        "per": {
+          "damage": "0.3 * ((strikeAdv - strike) + 0.9 * ((hitAdv + critAdv) - (hit + crit)) * (3.5 * ceil(level / 2)))"
+        },
+        "source": "Rogue 2 (Cunning Action Hide) and the optional Steady Aim (3): bonus action, attack with advantage (hidden behind cover or standing still); cover or a still turn in about 30% of rounds, so the advantage is worth 0.3 of its full gain"
+      },
+      {
+        "name": "Uncanny Dodge",
+        "from": 5,
+        "lane": "reaction",
+        "per": {
+          "survivability": "0.5 * min(1, hitsTaken) * enemyDpr / enemyAttacks"
+        },
+        "source": "Rogue 5: reaction, halve the damage of one attack that hits you"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Rogue 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Reliable Talent",
+        "from": 11,
+        "per": {
+          "utility": "social"
+        },
+        "source": "Rogue 11: a d20 of 9 or lower counts as 10 on proficient checks"
+      },
+      {
+        "name": "Blindsense",
+        "from": 14,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Rogue 14: aware of hidden or invisible creatures within 10 ft"
+      },
+      {
+        "name": "Slippery Mind",
+        "from": 15,
+        "per": {},
+        "source": "Rogue 15: Wisdom saving throw proficiency (one of six saves, saves are a quarter of incoming)",
+        "cut": "0.25 * (prof / 20 / 6 / saveFail)"
+      },
+      {
+        "name": "Elusive",
+        "from": 18,
+        "per": {},
+        "source": "Rogue 18: no attack roll has advantage against you (enemy advantage is rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Rogue skills, expertise and cant",
+        "per": {
+          "utility": "4 * skill + tool + language + 2 * expertise + (level >= 6) * 2 * expertise"
+        },
+        "source": "Rogue 1 and 6: four skills from the class list, thieves' tools, thieves' cant, expertise in two proficiencies (four at 6)"
+      },
+      {
+        "name": "Ear for Deceit",
+        "from": 3,
+        "per": {
+          "utility": "social"
+        },
+        "source": "Inquisitive 3: a d20 of 7 or lower counts as 8 on Insight checks against lies"
+      },
+      {
+        "name": "Eye for Detail",
+        "from": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Inquisitive 3: bonus action Perception or Investigation check"
+      },
+      {
+        "name": "Insightful Fighting",
+        "from": 3,
+        "per": {
+          "damage": "0.1 * (hit + crit) * (3.5 * ceil(level / 2))"
+        },
+        "source": "Inquisitive 3: bonus action Insight check, Sneak Attack without advantage for a minute (raises availability from 90% to 100%)"
+      },
+      {
+        "name": "Steady Eye",
+        "from": 9,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Inquisitive 9: advantage on Perception and Investigation when moving at most half speed"
+      },
+      {
+        "name": "Unerring Eye",
+        "from": 13,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Inquisitive 13: action, sense illusions and shapechangers within 30 ft, Wisdom modifier times a day"
+      },
+      {
+        "name": "Eye for Weakness",
+        "from": 17,
+        "per": {
+          "damage": "0.9 * (hit + crit) * 10.5"
+        },
+        "source": "Inquisitive 17: +3d6 Sneak Attack damage while Insightful Fighting applies"
+      }
+    ]
+  },
+  {
+    "id": "rogue-mastermind",
+    "class": "Rogue",
+    "subclass": "Mastermind",
+    "source": "XGE",
+    "note": "Dexterity 16/18/20, studded leather, rapier, no fighting style, no feats; Sneak Attack in 90% of rounds. Skipped: Steady Aim (optional feature, trades the bonus action and movement), Stroke of Luck (level 20). Help as a bonus action is valued as one ally attack with advantage each round (allyPerAttack x advGain).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["dex", "int"],
+      "attacks": 1,
+      "weapon": {
+        "die": 4.5
+      }
+    },
+    "resources": {
+      "pools": []
+    },
+    "features": [
+      {
+        "name": "Sneak Attack",
+        "per": {
+          "damage": "0.9 * (hit + crit) * (3.5 * ceil(level / 2))"
+        },
+        "source": "Rogue 1: once a turn +ceil(level / 2) d6 on a hit with advantage or an ally within 5 ft of the target (available in 90% of rounds), dice double on a crit"
+      },
+      {
+        "name": "Cunning Action",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore",
+          "utility": "explore"
+        },
+        "source": "Rogue 2: bonus action Dash (a full move more), Disengage (no opportunity attacks) or Hide (stealth)"
+      },
+      {
+        "name": "Cunning Action: Hide or Steady Aim (advantage)",
+        "from": 2,
+        "lane": "bonus",
+        "per": {
+          "damage": "0.3 * ((strikeAdv - strike) + 0.9 * ((hitAdv + critAdv) - (hit + crit)) * (3.5 * ceil(level / 2)))"
+        },
+        "source": "Rogue 2 (Cunning Action Hide) and the optional Steady Aim (3): bonus action, attack with advantage (hidden behind cover or standing still); cover or a still turn in about 30% of rounds, so the advantage is worth 0.3 of its full gain"
+      },
+      {
+        "name": "Uncanny Dodge",
+        "from": 5,
+        "lane": "reaction",
+        "per": {
+          "survivability": "0.5 * min(1, hitsTaken) * enemyDpr / enemyAttacks"
+        },
+        "source": "Rogue 5: reaction, halve the damage of one attack that hits you"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Rogue 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Reliable Talent",
+        "from": 11,
+        "per": {
+          "utility": "social"
+        },
+        "source": "Rogue 11: a d20 of 9 or lower counts as 10 on proficient checks"
+      },
+      {
+        "name": "Blindsense",
+        "from": 14,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Rogue 14: aware of hidden or invisible creatures within 10 ft"
+      },
+      {
+        "name": "Slippery Mind",
+        "from": 15,
+        "per": {},
+        "source": "Rogue 15: Wisdom saving throw proficiency (one of six saves, saves are a quarter of incoming)",
+        "cut": "0.25 * (prof / 20 / 6 / saveFail)"
+      },
+      {
+        "name": "Elusive",
+        "from": 18,
+        "per": {},
+        "source": "Rogue 18: no attack roll has advantage against you (enemy advantage is rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Rogue skills, expertise and cant",
+        "per": {
+          "utility": "4 * skill + tool + language + 2 * expertise + (level >= 6) * 2 * expertise"
+        },
+        "source": "Rogue 1 and 6: four skills from the class list, thieves' tools, thieves' cant, expertise in two proficiencies (four at 6)"
+      },
+      {
+        "name": "Master of Intrigue",
+        "from": 3,
+        "per": {
+          "utility": "3 * tool + 2 * language + social"
+        },
+        "source": "Mastermind 3: disguise kit, forgery kit, a gaming set, two languages, mimic accents"
+      },
+      {
+        "name": "Master of Tactics",
+        "from": 3,
+        "lane": "bonus",
+        "per": {
+          "support": "allyPerAttack * advGain"
+        },
+        "source": "Mastermind 3: Help as a bonus action from 30 ft: one ally attack with advantage"
+      },
+      {
+        "name": "Insightful Manipulator",
+        "from": 9,
+        "per": {
+          "utility": "social"
+        },
+        "source": "Mastermind 9: learn a creature's relative Int, Wis, Cha or levels after a minute"
+      },
+      {
+        "name": "Misdirection",
+        "from": 13,
+        "lane": "reaction",
+        "per": {
+          "survivability": "0.4 * min(1, hitsTaken) * enemyDpr / enemyAttacks"
+        },
+        "source": "Mastermind 13: reaction, an attack on you hits the creature granting you cover instead (a whole hit, a creature granting cover within 5 ft in about 40% of rounds)"
+      },
+      {
+        "name": "Soul of Deceit",
+        "from": 17,
+        "per": {
+          "utility": "2 * social"
+        },
+        "source": "Mastermind 17: thoughts cannot be read, magic cannot detect lies"
+      }
+    ]
+  },
+  {
+    "id": "rogue-scout",
+    "class": "Rogue",
+    "subclass": "Scout",
+    "source": "XGE",
+    "note": "Dexterity 16/18/20, studded leather, rapier, no fighting style, no feats; Sneak Attack in 90% of rounds. Skipped: Steady Aim (optional feature, trades the bonus action and movement), Stroke of Luck (level 20). Superior Mobility is in the chassis speed (40 ft from 9). Skirmisher is a reaction shared with Uncanny Dodge, so it only shows where it beats it.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["dex", "int"],
+      "attacks": 1,
+      "weapon": {
+        "die": 4.5
+      },
+      "speed": [
+        {
+          "from": 1,
+          "value": 30
+        },
+        {
+          "from": 9,
+          "value": 40
+        }
+      ]
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "ambushmaster",
+          "per": "encounter",
+          "n": "1",
+          "from": 13
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Sneak Attack",
+        "per": {
+          "damage": "0.9 * (hit + crit) * (3.5 * ceil(level / 2))"
+        },
+        "source": "Rogue 1: once a turn +ceil(level / 2) d6 on a hit with advantage or an ally within 5 ft of the target (available in 90% of rounds), dice double on a crit"
+      },
+      {
+        "name": "Cunning Action",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore",
+          "utility": "explore"
+        },
+        "source": "Rogue 2: bonus action Dash (a full move more), Disengage (no opportunity attacks) or Hide (stealth)"
+      },
+      {
+        "name": "Cunning Action: Hide or Steady Aim (advantage)",
+        "from": 2,
+        "lane": "bonus",
+        "per": {
+          "damage": "0.3 * ((strikeAdv - strike) + 0.9 * ((hitAdv + critAdv) - (hit + crit)) * (3.5 * ceil(level / 2)))"
+        },
+        "source": "Rogue 2 (Cunning Action Hide) and the optional Steady Aim (3): bonus action, attack with advantage (hidden behind cover or standing still); cover or a still turn in about 30% of rounds, so the advantage is worth 0.3 of its full gain"
+      },
+      {
+        "name": "Uncanny Dodge",
+        "from": 5,
+        "lane": "reaction",
+        "per": {
+          "survivability": "0.5 * min(1, hitsTaken) * enemyDpr / enemyAttacks"
+        },
+        "source": "Rogue 5: reaction, halve the damage of one attack that hits you"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Rogue 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Reliable Talent",
+        "from": 11,
+        "per": {
+          "utility": "social"
+        },
+        "source": "Rogue 11: a d20 of 9 or lower counts as 10 on proficient checks"
+      },
+      {
+        "name": "Blindsense",
+        "from": 14,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Rogue 14: aware of hidden or invisible creatures within 10 ft"
+      },
+      {
+        "name": "Slippery Mind",
+        "from": 15,
+        "per": {},
+        "source": "Rogue 15: Wisdom saving throw proficiency (one of six saves, saves are a quarter of incoming)",
+        "cut": "0.25 * (prof / 20 / 6 / saveFail)"
+      },
+      {
+        "name": "Elusive",
+        "from": 18,
+        "per": {},
+        "source": "Rogue 18: no attack roll has advantage against you (enemy advantage is rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Rogue skills, expertise and cant",
+        "per": {
+          "utility": "4 * skill + tool + language + 2 * expertise + (level >= 6) * 2 * expertise"
+        },
+        "source": "Rogue 1 and 6: four skills from the class list, thieves' tools, thieves' cant, expertise in two proficiencies (four at 6)"
+      },
+      {
+        "name": "Skirmisher",
+        "from": 3,
+        "lane": "reaction",
+        "per": {
+          "mobility": "0.5 * speed / 10"
+        },
+        "source": "Scout 3: reaction, move up to half your speed without opportunity attacks when an enemy ends its turn within 5 ft (the enemy walks back and still attacks, so little damage is avoided; Disengage is already counted in Cunning Action)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Survivalist",
+        "from": 3,
+        "per": {
+          "utility": "2 * skill + 2 * expertise"
+        },
+        "source": "Scout 3: Nature and Survival, with expertise"
+      },
+      {
+        "name": "Ambush Master",
+        "from": 13,
+        "pool": "ambushmaster",
+        "maxPerFight": 1,
+        "per": {
+          "support": "allies * allyDpr * advGain"
+        },
+        "source": "Scout 13: advantage on initiative; the first creature you hit in round 1 is attacked with advantage by everyone until your next turn"
+      },
+      {
+        "name": "Sudden Strike",
+        "from": 17,
+        "lane": "bonus",
+        "per": {
+          "damage": "strike + if(T > 1, 0.9, 0.15) * (hit + crit) * (3.5 * ceil(level / 2))"
+        },
+        "source": "Scout 17: bonus action attack after the Attack action, with a second Sneak Attack on another target (half the time)"
+      }
+    ]
+  },
+  {
+    "id": "rogue-swashbuckler",
+    "class": "Rogue",
+    "subclass": "Swashbuckler",
+    "source": "XGE",
+    "note": "Dexterity 16/18/20, studded leather, rapier, no fighting style, no feats; Sneak Attack in 90% of rounds. Skipped: Steady Aim (optional feature, trades the bonus action and movement), Stroke of Luck (level 20). Rakish Audacity's initiative bonus is skipped (initiative is not an axis); its Sneak Attack rule raises availability from 90% to 100%.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["dex", "int"],
+      "attacks": 1,
+      "weapon": {
+        "die": 4.5
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "duelist",
+          "per": "short",
+          "n": "1",
+          "from": 17
+        },
+        {
+          "id": "panache",
+          "per": "encounter",
+          "n": "1",
+          "from": 9
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Sneak Attack",
+        "per": {
+          "damage": "0.9 * (hit + crit) * (3.5 * ceil(level / 2))"
+        },
+        "source": "Rogue 1: once a turn +ceil(level / 2) d6 on a hit with advantage or an ally within 5 ft of the target (available in 90% of rounds), dice double on a crit"
+      },
+      {
+        "name": "Cunning Action",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore",
+          "utility": "explore"
+        },
+        "source": "Rogue 2: bonus action Dash (a full move more), Disengage (no opportunity attacks) or Hide (stealth)"
+      },
+      {
+        "name": "Cunning Action: Hide or Steady Aim (advantage)",
+        "from": 2,
+        "lane": "bonus",
+        "per": {
+          "damage": "0.3 * ((strikeAdv - strike) + 0.9 * ((hitAdv + critAdv) - (hit + crit)) * (3.5 * ceil(level / 2)))"
+        },
+        "source": "Rogue 2 (Cunning Action Hide) and the optional Steady Aim (3): bonus action, attack with advantage (hidden behind cover or standing still); cover or a still turn in about 30% of rounds, so the advantage is worth 0.3 of its full gain"
+      },
+      {
+        "name": "Uncanny Dodge",
+        "from": 5,
+        "lane": "reaction",
+        "per": {
+          "survivability": "0.5 * min(1, hitsTaken) * enemyDpr / enemyAttacks"
+        },
+        "source": "Rogue 5: reaction, halve the damage of one attack that hits you"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Rogue 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Reliable Talent",
+        "from": 11,
+        "per": {
+          "utility": "social"
+        },
+        "source": "Rogue 11: a d20 of 9 or lower counts as 10 on proficient checks"
+      },
+      {
+        "name": "Blindsense",
+        "from": 14,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Rogue 14: aware of hidden or invisible creatures within 10 ft"
+      },
+      {
+        "name": "Slippery Mind",
+        "from": 15,
+        "per": {},
+        "source": "Rogue 15: Wisdom saving throw proficiency (one of six saves, saves are a quarter of incoming)",
+        "cut": "0.25 * (prof / 20 / 6 / saveFail)"
+      },
+      {
+        "name": "Elusive",
+        "from": 18,
+        "per": {},
+        "source": "Rogue 18: no attack roll has advantage against you (enemy advantage is rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Rogue skills, expertise and cant",
+        "per": {
+          "utility": "4 * skill + tool + language + 2 * expertise + (level >= 6) * 2 * expertise"
+        },
+        "source": "Rogue 1 and 6: four skills from the class list, thieves' tools, thieves' cant, expertise in two proficiencies (four at 6)"
+      },
+      {
+        "name": "Fancy Footwork",
+        "from": 3,
+        "per": {
+          "mobility": "0.5 * ignore"
+        },
+        "source": "Swashbuckler 3: a creature you attack in melee cannot make opportunity attacks against you (frees the bonus action Disengage: half a point)"
+      },
+      {
+        "name": "Rakish Audacity",
+        "from": 3,
+        "per": {
+          "damage": "0.1 * (hit + crit) * (3.5 * ceil(level / 2))"
+        },
+        "source": "Swashbuckler 3: Sneak Attack when alone with the target within 5 ft, no advantage needed"
+      },
+      {
+        "name": "Panache",
+        "from": 9,
+        "lane": "action",
+        "pool": "panache",
+        "maxPerFight": 1,
+        "rounds": 3,
+        "per": {
+          "control": "0.7 * 0.25 * 0.5 * enemyDpr"
+        },
+        "source": "Swashbuckler 9: action, Persuasion against Insight (70%): a hostile creature has disadvantage against others and no opportunity attacks against others for a minute"
+      },
+      {
+        "name": "Elegant Maneuver",
+        "from": 13,
+        "per": {
+          "mobility": "0.5",
+          "utility": "0.5"
+        },
+        "source": "Swashbuckler 13: bonus action, advantage on the next Acrobatics or Athletics check"
+      },
+      {
+        "name": "Master Duelist",
+        "from": 17,
+        "pool": "duelist",
+        "per": {
+          "damage": "(1 - hit) * hitAdv * (weaponDie + weaponFlat + 0.9 * (3.5 * ceil(level / 2)))"
+        },
+        "source": "Swashbuckler 17: reroll a missed attack with advantage, once a short rest"
+      }
+    ]
+  },
+  {
+    "id": "rogue-phantom",
+    "class": "Rogue",
+    "subclass": "Phantom",
+    "source": "TCE",
+    "note": "Dexterity 16/18/20, studded leather, rapier, no fighting style, no feats; Sneak Attack in 90% of rounds. Skipped: Steady Aim (optional feature, trades the bonus action and movement), Stroke of Luck (level 20). Wails from the Grave pool: proficiency bonus uses, plus about three more a day from soul trinkets (from 9). Ghost Walk: once a long rest plus two trinkets; Death's Friend doubles the Wails damage.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["dex", "int"],
+      "attacks": 1,
+      "weapon": {
+        "die": 4.5
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "wails",
+          "per": "long",
+          "n": "prof + (level >= 9) * 3",
+          "from": 3
+        },
+        {
+          "id": "ghost",
+          "per": "long",
+          "n": "3",
+          "from": 13
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Sneak Attack",
+        "per": {
+          "damage": "0.9 * (hit + crit) * (3.5 * ceil(level / 2))"
+        },
+        "source": "Rogue 1: once a turn +ceil(level / 2) d6 on a hit with advantage or an ally within 5 ft of the target (available in 90% of rounds), dice double on a crit"
+      },
+      {
+        "name": "Cunning Action",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore",
+          "utility": "explore"
+        },
+        "source": "Rogue 2: bonus action Dash (a full move more), Disengage (no opportunity attacks) or Hide (stealth)"
+      },
+      {
+        "name": "Cunning Action: Hide or Steady Aim (advantage)",
+        "from": 2,
+        "lane": "bonus",
+        "per": {
+          "damage": "0.3 * ((strikeAdv - strike) + 0.9 * ((hitAdv + critAdv) - (hit + crit)) * (3.5 * ceil(level / 2)))"
+        },
+        "source": "Rogue 2 (Cunning Action Hide) and the optional Steady Aim (3): bonus action, attack with advantage (hidden behind cover or standing still); cover or a still turn in about 30% of rounds, so the advantage is worth 0.3 of its full gain"
+      },
+      {
+        "name": "Uncanny Dodge",
+        "from": 5,
+        "lane": "reaction",
+        "per": {
+          "survivability": "0.5 * min(1, hitsTaken) * enemyDpr / enemyAttacks"
+        },
+        "source": "Rogue 5: reaction, halve the damage of one attack that hits you"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Rogue 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Reliable Talent",
+        "from": 11,
+        "per": {
+          "utility": "social"
+        },
+        "source": "Rogue 11: a d20 of 9 or lower counts as 10 on proficient checks"
+      },
+      {
+        "name": "Blindsense",
+        "from": 14,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Rogue 14: aware of hidden or invisible creatures within 10 ft"
+      },
+      {
+        "name": "Slippery Mind",
+        "from": 15,
+        "per": {},
+        "source": "Rogue 15: Wisdom saving throw proficiency (one of six saves, saves are a quarter of incoming)",
+        "cut": "0.25 * (prof / 20 / 6 / saveFail)"
+      },
+      {
+        "name": "Elusive",
+        "from": 18,
+        "per": {},
+        "source": "Rogue 18: no attack roll has advantage against you (enemy advantage is rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Rogue skills, expertise and cant",
+        "per": {
+          "utility": "4 * skill + tool + language + 2 * expertise + (level >= 6) * 2 * expertise"
+        },
+        "source": "Rogue 1 and 6: four skills from the class list, thieves' tools, thieves' cant, expertise in two proficiencies (four at 6)"
+      },
+      {
+        "name": "Whispers of the Dead",
+        "from": 3,
+        "per": {
+          "utility": "skill"
+        },
+        "source": "Phantom 3: after a rest gain one skill or tool proficiency you lack"
+      },
+      {
+        "name": "Wails from the Grave",
+        "from": 3,
+        "pool": "wails",
+        "per": {
+          "damage": "ceil(ceil(level / 2) / 2) * 3.5 * (if(T > 1, 0.9, 0.2) + (level >= 17))"
+        },
+        "source": "Phantom 3: after Sneak Attack damage, a second creature within 30 ft takes half the sneak dice of necrotic damage (no roll to hit); at 17 the first creature takes it too"
+      },
+      {
+        "name": "Tokens of the Departed",
+        "from": 9,
+        "per": {
+          "utility": "social"
+        },
+        "source": "Phantom 9: soul trinkets give advantage on death and Constitution saves, and the spirit answers a question",
+        "cut": "0.03"
+      },
+      {
+        "name": "Ghost Walk",
+        "from": 13,
+        "lane": "bonus",
+        "pool": "ghost",
+        "rounds": 3,
+        "maxPerFight": 1,
+        "per": {
+          "mobility": "0.5"
+        },
+        "source": "Phantom 13: bonus action, 10 minutes of spectral form: fly 10 ft, attack rolls against you have disadvantage, move through creatures",
+        "cut": "(1 - enemyHit)"
+      }
+    ]
+  },
+  {
+    "id": "rogue-soulknife",
+    "class": "Rogue",
+    "subclass": "Soulknife",
+    "source": "TCE",
+    "note": "Dexterity 16/18/20, studded leather, rapier, no fighting style, no feats; Sneak Attack in 90% of rounds. Skipped: Steady Aim (optional feature, trades the bonus action and movement), Stroke of Luck (level 20). Psychic Blades (d6 psychic, finesse, thrown) replace the rapier, with the d4 bonus-action blade after the Attack action. Psionic dice: 2 x proficiency bonus a day plus three bonus-action recoveries. Rend Mind uses a Dexterity DC (chassis.castMod = the Dexterity modifier).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["dex", "int"],
+      "attacks": 1,
+      "weapon": {
+        "die": [
+          {
+            "from": 1,
+            "value": 4.5
+          },
+          {
+            "from": 3,
+            "value": 3.5
+          }
+        ]
+      },
+      "castMod": [
+        {
+          "from": 1,
+          "value": 3
+        },
+        {
+          "from": 4,
+          "value": 4
+        },
+        {
+          "from": 8,
+          "value": 5
+        }
+      ]
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "psi",
+          "per": "long",
+          "n": "2 * prof + 3",
+          "from": 3
+        },
+        {
+          "id": "rend",
+          "per": "long",
+          "n": "2",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Sneak Attack",
+        "per": {
+          "damage": "0.9 * (hit + crit) * (3.5 * ceil(level / 2))"
+        },
+        "source": "Rogue 1: once a turn +ceil(level / 2) d6 on a hit with advantage or an ally within 5 ft of the target (available in 90% of rounds), dice double on a crit"
+      },
+      {
+        "name": "Cunning Action",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore",
+          "utility": "explore"
+        },
+        "source": "Rogue 2: bonus action Dash (a full move more), Disengage (no opportunity attacks) or Hide (stealth)"
+      },
+      {
+        "name": "Cunning Action: Hide or Steady Aim (advantage)",
+        "from": 2,
+        "lane": "bonus",
+        "per": {
+          "damage": "0.3 * ((strikeAdv - strike) + 0.9 * ((hitAdv + critAdv) - (hit + crit)) * (3.5 * ceil(level / 2)))"
+        },
+        "source": "Rogue 2 (Cunning Action Hide) and the optional Steady Aim (3): bonus action, attack with advantage (hidden behind cover or standing still); cover or a still turn in about 30% of rounds, so the advantage is worth 0.3 of its full gain"
+      },
+      {
+        "name": "Uncanny Dodge",
+        "from": 5,
+        "lane": "reaction",
+        "per": {
+          "survivability": "0.5 * min(1, hitsTaken) * enemyDpr / enemyAttacks"
+        },
+        "source": "Rogue 5: reaction, halve the damage of one attack that hits you"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Rogue 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Reliable Talent",
+        "from": 11,
+        "per": {
+          "utility": "social"
+        },
+        "source": "Rogue 11: a d20 of 9 or lower counts as 10 on proficient checks"
+      },
+      {
+        "name": "Blindsense",
+        "from": 14,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Rogue 14: aware of hidden or invisible creatures within 10 ft"
+      },
+      {
+        "name": "Slippery Mind",
+        "from": 15,
+        "per": {},
+        "source": "Rogue 15: Wisdom saving throw proficiency (one of six saves, saves are a quarter of incoming)",
+        "cut": "0.25 * (prof / 20 / 6 / saveFail)"
+      },
+      {
+        "name": "Elusive",
+        "from": 18,
+        "per": {},
+        "source": "Rogue 18: no attack roll has advantage against you (enemy advantage is rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Rogue skills, expertise and cant",
+        "per": {
+          "utility": "4 * skill + tool + language + 2 * expertise + (level >= 6) * 2 * expertise"
+        },
+        "source": "Rogue 1 and 6: four skills from the class list, thieves' tools, thieves' cant, expertise in two proficiencies (four at 6)"
+      },
+      {
+        "name": "Psychic Blades (second blade)",
+        "from": 3,
+        "lane": "bonus",
+        "per": {
+          "damage": "hit * (2.5 + weaponFlat) + crit * 2.5"
+        },
+        "source": "Soulknife 3: bonus action, a second psychic blade (d4 + Dex) after the Attack action"
+      },
+      {
+        "name": "Psi-Bolstered Knack and Psychic Whispers",
+        "from": 3,
+        "per": {
+          "utility": "0.5 * social + social"
+        },
+        "source": "Soulknife 3: add a psionic die to a failed proficient check; telepathy for proficiency bonus creatures"
+      },
+      {
+        "name": "Homing Strikes",
+        "from": 9,
+        "pool": "psi",
+        "per": {
+          "damage": "1.8 * min(1 - hit, 0.05 * if(level >= 17, 6.5, if(level >= 11, 5.5, if(level >= 5, 4.5, 3.5)))) * (weaponDie + weaponFlat + 0.4 * (3.5 * ceil(level / 2)))"
+        },
+        "source": "Soulknife 9: add a psionic die to a missed blade attack roll (two blades a round; converts misses by 5% a point)"
+      },
+      {
+        "name": "Psychic Teleportation",
+        "from": 9,
+        "per": {
+          "mobility": "if(level >= 17, 6.5, if(level >= 11, 5.5, if(level >= 5, 4.5, 3.5)))"
+        },
+        "source": "Soulknife 9: bonus action, teleport 10 ft times a psionic die (one use a fight: 10 x die average / 10 points)"
+      },
+      {
+        "name": "Psychic Veil",
+        "from": 13,
+        "per": {
+          "utility": "2 * explore"
+        },
+        "source": "Soulknife 13: action, invisible for an hour, once a long rest or for a die"
+      },
+      {
+        "name": "Rend Mind",
+        "from": 17,
+        "pool": "rend",
+        "maxPerFight": 1,
+        "rounds": 2,
+        "per": {
+          "control": "hit * pFail * (enemyDpr + allies * allyDpr * (advGain + 0.15) * 0.5)"
+        },
+        "source": "Soulknife 17: Sneak Attack with the blades, Wis save or stunned for a minute (about two rounds with the repeat save), once a long rest or for 3 dice"
+      }
+    ]
+  }
+]

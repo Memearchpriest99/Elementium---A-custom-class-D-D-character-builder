@@ -1,0 +1,306 @@
+{
+  "images": {
+    "elf": {
+      "file": "elf.jpg",
+      "source": "assets/high elf.jpeg",
+      "crop": [
+        865,
+        416,
+        750,
+        1000
+      ]
+    },
+    "gith": {
+      "file": "gith.jpg",
+      "source": "assets/gith.jpeg",
+      "crop": [
+        0,
+        0,
+        480,
+        640
+      ]
+    },
+    "custom-lineage": {
+      "file": "custom-lineage.jpg",
+      "source": "assets/custom lineage.jpeg",
+      "crop": [
+        790,
+        0,
+        1152,
+        1536
+      ]
+    },
+    "aarakocra": {
+      "file": "aarakocra.jpg"
+    },
+    "aasimar": {
+      "file": "aasimar.jpg"
+    },
+    "autognome": {
+      "file": "autognome.jpg"
+    },
+    "bugbear": {
+      "file": "bugbear.jpg"
+    },
+    "bullywug": {
+      "file": "bullywug.jpg"
+    },
+    "centaur": {
+      "file": "centaur.jpg"
+    },
+    "changeling": {
+      "file": "changeling.jpg"
+    },
+    "deep-gnome": {
+      "file": "deep-gnome.jpg"
+    },
+    "dhampir": {
+      "file": "dhampir.jpg"
+    },
+    "dragonborn-chromatic": {
+      "file": "dragonborn-chromatic.jpg"
+    },
+    "dragonborn-gem": {
+      "file": "dragonborn-gem.jpg"
+    },
+    "dragonborn-metallic": {
+      "file": "dragonborn-metallic.jpg"
+    },
+    "duergar": {
+      "file": "duergar.jpg"
+    },
+    "dwarf": {
+      "file": "dwarf.jpg"
+    },
+    "fairy": {
+      "file": "fairy.jpg"
+    },
+    "firbolg": {
+      "file": "firbolg.jpg"
+    },
+    "genasi": {
+      "file": "genasi.jpg"
+    },
+    "giff": {
+      "file": "giff.jpg"
+    },
+    "gnoll": {
+      "file": "gnoll.jpg"
+    },
+    "gnome": {
+      "file": "gnome.jpg"
+    },
+    "gnome-deep": {
+      "file": "gnome-deep.jpg"
+    },
+    "goblin": {
+      "file": "goblin.jpg"
+    },
+    "goblin-dankwood": {
+      "file": "goblin-dankwood.jpg"
+    },
+    "goliath": {
+      "file": "goliath.jpg"
+    },
+    "grimlock": {
+      "file": "grimlock.jpg"
+    },
+    "grung": {
+      "file": "grung.jpg"
+    },
+    "hadozee": {
+      "file": "hadozee.jpg"
+    },
+    "half-orc": {
+      "file": "half-orc.jpg"
+    },
+    "halfling": {
+      "file": "halfling.jpg"
+    },
+    "harengon": {
+      "file": "harengon.jpg"
+    },
+    "hexblood": {
+      "file": "hexblood.jpg"
+    },
+    "hobgoblin": {
+      "file": "hobgoblin.jpg"
+    },
+    "human": {
+      "file": "human.jpg"
+    },
+    "kalashtar": {
+      "file": "kalashtar.jpg"
+    },
+    "kender": {
+      "file": "kender.jpg"
+    },
+    "kenku": {
+      "file": "kenku.jpg"
+    },
+    "kobold": {
+      "file": "kobold.jpg"
+    },
+    "kuo-toa": {
+      "file": "kuo-toa.jpg"
+    },
+    "leonin": {
+      "file": "leonin.jpg"
+    },
+    "locathah": {
+      "file": "locathah.jpg"
+    },
+    "loxodon": {
+      "file": "loxodon.jpg"
+    },
+    "merfolk": {
+      "file": "merfolk.jpg"
+    },
+    "minotaur": {
+      "file": "minotaur.jpg"
+    },
+    "orc": {
+      "file": "orc.jpg"
+    },
+    "owlin": {
+      "file": "owlin.jpg"
+    },
+    "plasmoid": {
+      "file": "plasmoid.jpg"
+    },
+    "reborn": {
+      "file": "reborn.jpg"
+    },
+    "satyr": {
+      "file": "satyr.jpg"
+    },
+    "shifter": {
+      "file": "shifter.jpg"
+    },
+    "simic-hybrid": {
+      "file": "simic-hybrid.jpg"
+    },
+    "skeleton": {
+      "file": "skeleton.jpg"
+    },
+    "tabaxi": {
+      "file": "tabaxi.jpg"
+    },
+    "thri-kreen": {
+      "file": "thri-kreen.jpg"
+    },
+    "tiefling": {
+      "file": "tiefling.jpg"
+    },
+    "tortle": {
+      "file": "tortle.jpg"
+    },
+    "triton": {
+      "file": "triton.jpg"
+    },
+    "troglodyte": {
+      "file": "troglodyte.jpg"
+    },
+    "vedalken": {
+      "file": "vedalken.jpg"
+    },
+    "verdan": {
+      "file": "verdan.jpg"
+    },
+    "warforged": {
+      "file": "warforged.jpg"
+    },
+    "yuan-ti": {
+      "file": "yuan-ti.jpg"
+    },
+    "yuan-ti-pureblood": {
+      "file": "yuan-ti-pureblood.jpg"
+    },
+    "zombie": {
+      "file": "zombie.jpg"
+    },
+    "dragonborn": {
+      "file": "dragonborn.jpg"
+    },
+    "lizardfolk": {
+      "file": "lizardfolk.jpg"
+    }
+  },
+  "races": {
+    "Elf": "elf",
+    "Eladrin": "elf",
+    "Shadar-Kai": "elf",
+    "Astral Elf": "elf",
+    "Sea Elf": "elf",
+    "Half-Elf": "elf",
+    "Gith": "gith",
+    "Githyanki": "gith",
+    "Githzerai": "gith",
+    "Custom Lineage": "custom-lineage",
+    "Aarakocra": "aarakocra",
+    "Aasimar": "aasimar",
+    "Autognome": "autognome",
+    "Bugbear": "bugbear",
+    "Bullywug": "bullywug",
+    "Centaur": "centaur",
+    "Changeling": "changeling",
+    "Deep Gnome": "deep-gnome",
+    "Dhampir": "dhampir",
+    "Dragonborn (Chromatic)": "dragonborn-chromatic",
+    "Dragonborn (Gem)": "dragonborn-gem",
+    "Dragonborn (Metallic)": "dragonborn-metallic",
+    "Duergar": "duergar",
+    "Dwarf": "dwarf",
+    "Fairy": "fairy",
+    "Firbolg": "firbolg",
+    "Genasi": "genasi",
+    "Giff": "giff",
+    "Gnoll": "gnoll",
+    "Gnome": "gnome",
+    "Gnome (Deep)": "gnome-deep",
+    "Goblin": "goblin",
+    "Goblin (Dankwood)": "goblin-dankwood",
+    "Goliath": "goliath",
+    "Grimlock": "grimlock",
+    "Grung": "grung",
+    "Hadozee": "hadozee",
+    "Half-Orc": "half-orc",
+    "Halfling": "halfling",
+    "Harengon": "harengon",
+    "Hexblood": "hexblood",
+    "Hobgoblin": "hobgoblin",
+    "Human": "human",
+    "Kalashtar": "kalashtar",
+    "Kender": "kender",
+    "Kenku": "kenku",
+    "Kobold": "kobold",
+    "Kuo-Toa": "kuo-toa",
+    "Leonin": "leonin",
+    "Locathah": "locathah",
+    "Loxodon": "loxodon",
+    "Merfolk": "merfolk",
+    "Minotaur": "minotaur",
+    "Orc": "orc",
+    "Owlin": "owlin",
+    "Plasmoid": "plasmoid",
+    "Reborn": "reborn",
+    "Satyr": "satyr",
+    "Shifter": "shifter",
+    "Simic Hybrid": "simic-hybrid",
+    "Skeleton": "skeleton",
+    "Tabaxi": "tabaxi",
+    "Thri-kreen": "thri-kreen",
+    "Tiefling": "tiefling",
+    "Tortle": "tortle",
+    "Triton": "triton",
+    "Troglodyte": "troglodyte",
+    "Vedalken": "vedalken",
+    "Verdan": "verdan",
+    "Warforged": "warforged",
+    "Yuan-Ti": "yuan-ti",
+    "Yuan-ti Pureblood": "yuan-ti-pureblood",
+    "Zombie": "zombie",
+    "Dragonborn": "dragonborn",
+    "Lizardfolk": "lizardfolk"
+  }
+}

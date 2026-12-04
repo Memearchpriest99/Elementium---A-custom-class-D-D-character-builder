@@ -1,0 +1,17 @@
+node_modules/
+dist/
+src-tauri/target/
+/scratch_out.txt
+
+# installed agent skills (not part of the project)
+/.agents/
+/skills-lock.json
+/.claude/skills/
+
+# agent worktrees (Claude Code)
+/.claude/worktrees/
+
+# Local image generation weights and outputs
+*.safetensors
+*.ckpt
+scripts/imagegen/out/

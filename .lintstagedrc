@@ -1,0 +1,4 @@
+{
+  "{src,scripts}/**/*.{ts,tsx,css}": "prettier --write",
+  "{vite.config.ts,eslint.config.js}": "prettier --write"
+}

@@ -1,0 +1,3027 @@
+[
+  {
+    "id": "monk-open-hand",
+    "class": "Monk",
+    "subclass": "Way of the Open Hand",
+    "source": "PHB",
+    "note": "Anchor build: unarmed strikes, Dexterity 16 then 18 then 20, Wisdom 14; matches the legacy monk() damage (Martial Arts bonus strike, every ki point on Flurry of Blows). Shared class extras (Stillness of Mind, Purity of Body, Diamond Soul, Timeless Body, Empty Body, walls and water) added on top; Quivering Palm is valued as control (the anchor damage test must not move). Skipped: Ki-Empowered Strikes, Dedicated Weapon, Focused Aim, Quickened Healing (worth nothing on any axis).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["str", "dex"],
+      "speed": [
+        {
+          "from": 1,
+          "value": 30
+        },
+        {
+          "from": 2,
+          "value": 40
+        },
+        {
+          "from": 6,
+          "value": 45
+        },
+        {
+          "from": 10,
+          "value": 50
+        },
+        {
+          "from": 14,
+          "value": 55
+        },
+        {
+          "from": 18,
+          "value": 60
+        }
+      ],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": [
+          {
+            "from": 1,
+            "value": 2.5
+          },
+          {
+            "from": 5,
+            "value": 3.5
+          },
+          {
+            "from": 11,
+            "value": 4.5
+          },
+          {
+            "from": 17,
+            "value": 5.5
+          }
+        ]
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "ki",
+          "per": "short",
+          "n": "level",
+          "from": 2
+        },
+        {
+          "id": "wholeness",
+          "per": "long",
+          "n": "1",
+          "from": 6
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Martial Arts bonus strike",
+        "lane": "bonus",
+        "per": {
+          "damage": "strike"
+        },
+        "source": "Monk 1: after the Attack action with an unarmed strike or monk weapon, one unarmed strike as a bonus action"
+      },
+      {
+        "name": "Flurry of Blows",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "poolShare": {
+          "damage": 8
+        },
+        "per": {
+          "damage": "2 * strike"
+        },
+        "source": "Monk 2: 1 ki, two unarmed strikes as a bonus action"
+      },
+      {
+        "name": "Patient Defense",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "per": {},
+        "source": "Monk 2: 1 ki, Dodge as a bonus action (attacks against you have disadvantage)",
+        "cut": "(1 - enemyHit)"
+      },
+      {
+        "name": "Deflect Missiles",
+        "from": 3,
+        "lane": "reaction",
+        "per": {
+          "survivability": "(1 / 3) * min(1, hitsTaken) * min(5.5 + mod + level, enemyDpr / enemyAttacks)"
+        },
+        "source": "Monk 3: reaction, reduce ranged weapon damage by 1d10 + Dex + monk level (a third of attacks are ranged)"
+      },
+      {
+        "name": "Stunning Strike",
+        "from": 5,
+        "pool": "ki",
+        "cost": 1.5,
+        "poolShare": {
+          "control": 2
+        },
+        "per": {
+          "control": "(1 - (1 - hit * pFail) * (1 - hit * pFail)) * (enemyDpr + allies * allyDpr * (advGain + 0.15) * 0.5)"
+        },
+        "source": "Monk 5: 1 ki on a hit, Con save or stunned until the end of your next turn (the enemy loses a round, allies have advantage)"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Step of the Wind",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore"
+        },
+        "source": "Monk 2: 1 ki, Dash (a full move more) or Disengage (no opportunity attacks) as a bonus action"
+      },
+      {
+        "name": "Slow Fall",
+        "from": 4,
+        "per": {
+          "mobility": "0.5",
+          "utility": "0.5"
+        },
+        "source": "Monk 4: reaction, reduce falling damage by 5 x monk level"
+      },
+      {
+        "name": "Monk skills and tool",
+        "per": {
+          "utility": "2 * skill + tool"
+        },
+        "source": "Monk 1: two skills from the class list, one tool or instrument"
+      },
+      {
+        "name": "Tongue of the Sun and Moon",
+        "from": 13,
+        "per": {
+          "utility": "2 * social"
+        },
+        "source": "Monk 13: understand all spoken languages, be understood by any creature that knows a language"
+      },
+      {
+        "name": "Unarmored Movement (walls and water)",
+        "from": 9,
+        "per": {
+          "mobility": "1"
+        },
+        "source": "Monk 9: move along vertical surfaces and across liquids on your turn (climb and water counted as 1 point)"
+      },
+      {
+        "name": "Stillness of Mind",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: action, end a charmed or frightened effect on yourself (rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Purity of Body",
+        "from": 10,
+        "per": {},
+        "source": "Monk 10: immune to disease and poison (half of the tenth of incoming that one named damage type is worth)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Diamond Soul",
+        "from": 14,
+        "per": {},
+        "source": "Monk 14: proficiency in all saves (four more of six, saves are a quarter of incoming) and 1 ki to reroll a failed save",
+        "cut": "(0.25 * (4 * prof / 20 / 6 / saveFail)) + (0.03)"
+      },
+      {
+        "name": "Timeless Body",
+        "from": 15,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Monk 15: no aging frailty, no need for food or water"
+      },
+      {
+        "name": "Empty Body",
+        "from": 18,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 4,
+        "maxPerFight": 1,
+        "rounds": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Monk 18: action, 4 ki, invisible and resistance to all damage but force for 1 minute (a third of incoming); astral projection for utility",
+        "cut": "1 / 3"
+      },
+      {
+        "name": "Open Hand Technique",
+        "from": 3,
+        "lane": "bonus",
+        "pool": "ki",
+        "per": {
+          "control": "pFail * 0.25 * enemyDpr * (1 + (level >= 5))"
+        },
+        "source": "Open Hand 3: each Flurry hit may knock prone (Dex save), push 15 ft or deny reactions"
+      },
+      {
+        "name": "Wholeness of Body",
+        "from": 6,
+        "lane": "action",
+        "pool": "wholeness",
+        "per": {
+          "survivability": "3 * level * 0.8"
+        },
+        "source": "Open Hand 6: action, regain 3 x monk level hit points, once per long rest"
+      },
+      {
+        "name": "Tranquility",
+        "from": 11,
+        "per": {},
+        "source": "Open Hand 11: sanctuary on yourself after each long rest; it ends when you attack, so only the opening round (about a tenth of rounds) benefits",
+        "cut": "pFail * 0.1"
+      },
+      {
+        "name": "Quivering Palm",
+        "from": 17,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 3,
+        "maxPerFight": 1,
+        "per": {
+          "control": "pFail * enemyDpr * 1.5"
+        },
+        "source": "Open Hand 17: 3 ki on a hit, then an action to end it: Con save or 0 hit points (10d10 necrotic on a save). Valued as removing one enemy for two rounds, bosses and legendary resistance discounted"
+      }
+    ]
+  },
+  {
+    "id": "monk-shadow",
+    "class": "Monk",
+    "subclass": "Way of Shadow",
+    "source": "PHB",
+    "note": "Dexterity monk, Wisdom 14. Shadow Arts spells valued as features (ki, not slots). Shadow Step teleport counted at half availability (needs dim light); its advantage is not added to damage because the bonus action replaces Flurry.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["str", "dex"],
+      "speed": [
+        {
+          "from": 1,
+          "value": 30
+        },
+        {
+          "from": 2,
+          "value": 40
+        },
+        {
+          "from": 6,
+          "value": 45
+        },
+        {
+          "from": 10,
+          "value": 50
+        },
+        {
+          "from": 14,
+          "value": 55
+        },
+        {
+          "from": 18,
+          "value": 60
+        }
+      ],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": [
+          {
+            "from": 1,
+            "value": 2.5
+          },
+          {
+            "from": 5,
+            "value": 3.5
+          },
+          {
+            "from": 11,
+            "value": 4.5
+          },
+          {
+            "from": 17,
+            "value": 5.5
+          }
+        ]
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "ki",
+          "per": "short",
+          "n": "level",
+          "from": 2
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Martial Arts bonus strike",
+        "lane": "bonus",
+        "per": {
+          "damage": "strike"
+        },
+        "source": "Monk 1: after the Attack action with an unarmed strike or monk weapon, one unarmed strike as a bonus action"
+      },
+      {
+        "name": "Flurry of Blows",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "poolShare": {
+          "damage": 8
+        },
+        "per": {
+          "damage": "2 * strike"
+        },
+        "source": "Monk 2: 1 ki, two unarmed strikes as a bonus action"
+      },
+      {
+        "name": "Patient Defense",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "per": {},
+        "source": "Monk 2: 1 ki, Dodge as a bonus action (attacks against you have disadvantage)",
+        "cut": "(1 - enemyHit)"
+      },
+      {
+        "name": "Deflect Missiles",
+        "from": 3,
+        "lane": "reaction",
+        "per": {
+          "survivability": "(1 / 3) * min(1, hitsTaken) * min(5.5 + mod + level, enemyDpr / enemyAttacks)"
+        },
+        "source": "Monk 3: reaction, reduce ranged weapon damage by 1d10 + Dex + monk level (a third of attacks are ranged)"
+      },
+      {
+        "name": "Stunning Strike",
+        "from": 5,
+        "pool": "ki",
+        "cost": 1.5,
+        "poolShare": {
+          "control": 2
+        },
+        "per": {
+          "control": "(1 - (1 - hit * pFail) * (1 - hit * pFail)) * (enemyDpr + allies * allyDpr * (advGain + 0.15) * 0.5)"
+        },
+        "source": "Monk 5: 1 ki on a hit, Con save or stunned until the end of your next turn (the enemy loses a round, allies have advantage)"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Step of the Wind",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore"
+        },
+        "source": "Monk 2: 1 ki, Dash (a full move more) or Disengage (no opportunity attacks) as a bonus action"
+      },
+      {
+        "name": "Slow Fall",
+        "from": 4,
+        "per": {
+          "mobility": "0.5",
+          "utility": "0.5"
+        },
+        "source": "Monk 4: reaction, reduce falling damage by 5 x monk level"
+      },
+      {
+        "name": "Monk skills and tool",
+        "per": {
+          "utility": "2 * skill + tool"
+        },
+        "source": "Monk 1: two skills from the class list, one tool or instrument"
+      },
+      {
+        "name": "Tongue of the Sun and Moon",
+        "from": 13,
+        "per": {
+          "utility": "2 * social"
+        },
+        "source": "Monk 13: understand all spoken languages, be understood by any creature that knows a language"
+      },
+      {
+        "name": "Unarmored Movement (walls and water)",
+        "from": 9,
+        "per": {
+          "mobility": "1"
+        },
+        "source": "Monk 9: move along vertical surfaces and across liquids on your turn (climb and water counted as 1 point)"
+      },
+      {
+        "name": "Stillness of Mind",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: action, end a charmed or frightened effect on yourself (rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Purity of Body",
+        "from": 10,
+        "per": {},
+        "source": "Monk 10: immune to disease and poison (half of the tenth of incoming that one named damage type is worth)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Diamond Soul",
+        "from": 14,
+        "per": {},
+        "source": "Monk 14: proficiency in all saves (four more of six, saves are a quarter of incoming) and 1 ki to reroll a failed save",
+        "cut": "(0.25 * (4 * prof / 20 / 6 / saveFail)) + (0.03)"
+      },
+      {
+        "name": "Timeless Body",
+        "from": 15,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Monk 15: no aging frailty, no need for food or water"
+      },
+      {
+        "name": "Empty Body",
+        "from": 18,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 4,
+        "maxPerFight": 1,
+        "rounds": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Monk 18: action, 4 ki, invisible and resistance to all damage but force for 1 minute (a third of incoming); astral projection for utility",
+        "cut": "1 / 3"
+      },
+      {
+        "name": "Shadow Arts: Darkness",
+        "from": 3,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 2,
+        "conc": true,
+        "rounds": 3,
+        "per": {
+          "control": "0.12 * enemyTotal"
+        },
+        "source": "Shadow 3: action, 2 ki, cast darkness (obscurement 0.12 of enemy damage per round, concentration)"
+      },
+      {
+        "name": "Shadow Arts: utility spells and Minor Illusion",
+        "from": 3,
+        "per": {
+          "utility": "4.5 * explore + utilCantrip"
+        },
+        "source": "Shadow 3: 2 ki each for pass without trace (2), darkvision (1), silence (1), darkness (0.5), and the minor illusion cantrip (0.5)"
+      },
+      {
+        "name": "Shadow Step",
+        "from": 6,
+        "per": {
+          "mobility": "2 * teleport30 * 0.5"
+        },
+        "source": "Shadow 6: bonus action, teleport 60 ft between dim or dark spaces (60 ft once a fight at half availability), advantage on the first melee attack"
+      },
+      {
+        "name": "Cloak of Shadows",
+        "from": 11,
+        "per": {
+          "utility": "2 * explore"
+        },
+        "source": "Shadow 11: action, invisible in dim light or darkness until you attack or cast"
+      },
+      {
+        "name": "Opportunist",
+        "from": 17,
+        "lane": "reaction",
+        "per": {
+          "damage": "0.7 * strike"
+        },
+        "source": "Shadow 17: reaction, one melee attack when an enemy within 5 ft is hit by another creature (available in about 70% of rounds)"
+      }
+    ]
+  },
+  {
+    "id": "monk-four-elements",
+    "class": "Monk",
+    "subclass": "Way of the Four Elements",
+    "source": "PHB",
+    "note": "Dexterity monk, Wisdom 14. Disciplines are ki-paid features, not slots: Fist of Unbroken Air (3), Water Whip (6), Flames of the Phoenix (11), Wave of Rolling Earth (17), plus Elemental Attunement; from 5 each discipline spends one more ki (two at 9, three at 17) for one extra die (Disciple of the Elements, Spells and Ki Points table).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["str", "dex"],
+      "speed": [
+        {
+          "from": 1,
+          "value": 30
+        },
+        {
+          "from": 2,
+          "value": 40
+        },
+        {
+          "from": 6,
+          "value": 45
+        },
+        {
+          "from": 10,
+          "value": 50
+        },
+        {
+          "from": 14,
+          "value": 55
+        },
+        {
+          "from": 18,
+          "value": 60
+        }
+      ],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": [
+          {
+            "from": 1,
+            "value": 2.5
+          },
+          {
+            "from": 5,
+            "value": 3.5
+          },
+          {
+            "from": 11,
+            "value": 4.5
+          },
+          {
+            "from": 17,
+            "value": 5.5
+          }
+        ]
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "ki",
+          "per": "short",
+          "n": "level",
+          "from": 2
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Martial Arts bonus strike",
+        "lane": "bonus",
+        "per": {
+          "damage": "strike"
+        },
+        "source": "Monk 1: after the Attack action with an unarmed strike or monk weapon, one unarmed strike as a bonus action"
+      },
+      {
+        "name": "Flurry of Blows",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "poolShare": {
+          "damage": 8
+        },
+        "per": {
+          "damage": "2 * strike"
+        },
+        "source": "Monk 2: 1 ki, two unarmed strikes as a bonus action"
+      },
+      {
+        "name": "Patient Defense",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "per": {},
+        "source": "Monk 2: 1 ki, Dodge as a bonus action (attacks against you have disadvantage)",
+        "cut": "(1 - enemyHit)"
+      },
+      {
+        "name": "Deflect Missiles",
+        "from": 3,
+        "lane": "reaction",
+        "per": {
+          "survivability": "(1 / 3) * min(1, hitsTaken) * min(5.5 + mod + level, enemyDpr / enemyAttacks)"
+        },
+        "source": "Monk 3: reaction, reduce ranged weapon damage by 1d10 + Dex + monk level (a third of attacks are ranged)"
+      },
+      {
+        "name": "Stunning Strike",
+        "from": 5,
+        "pool": "ki",
+        "cost": 1.5,
+        "poolShare": {
+          "control": 2
+        },
+        "per": {
+          "control": "(1 - (1 - hit * pFail) * (1 - hit * pFail)) * (enemyDpr + allies * allyDpr * (advGain + 0.15) * 0.5)"
+        },
+        "source": "Monk 5: 1 ki on a hit, Con save or stunned until the end of your next turn (the enemy loses a round, allies have advantage)"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Step of the Wind",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore"
+        },
+        "source": "Monk 2: 1 ki, Dash (a full move more) or Disengage (no opportunity attacks) as a bonus action"
+      },
+      {
+        "name": "Slow Fall",
+        "from": 4,
+        "per": {
+          "mobility": "0.5",
+          "utility": "0.5"
+        },
+        "source": "Monk 4: reaction, reduce falling damage by 5 x monk level"
+      },
+      {
+        "name": "Monk skills and tool",
+        "per": {
+          "utility": "2 * skill + tool"
+        },
+        "source": "Monk 1: two skills from the class list, one tool or instrument"
+      },
+      {
+        "name": "Tongue of the Sun and Moon",
+        "from": 13,
+        "per": {
+          "utility": "2 * social"
+        },
+        "source": "Monk 13: understand all spoken languages, be understood by any creature that knows a language"
+      },
+      {
+        "name": "Unarmored Movement (walls and water)",
+        "from": 9,
+        "per": {
+          "mobility": "1"
+        },
+        "source": "Monk 9: move along vertical surfaces and across liquids on your turn (climb and water counted as 1 point)"
+      },
+      {
+        "name": "Stillness of Mind",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: action, end a charmed or frightened effect on yourself (rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Purity of Body",
+        "from": 10,
+        "per": {},
+        "source": "Monk 10: immune to disease and poison (half of the tenth of incoming that one named damage type is worth)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Diamond Soul",
+        "from": 14,
+        "per": {},
+        "source": "Monk 14: proficiency in all saves (four more of six, saves are a quarter of incoming) and 1 ki to reroll a failed save",
+        "cut": "(0.25 * (4 * prof / 20 / 6 / saveFail)) + (0.03)"
+      },
+      {
+        "name": "Timeless Body",
+        "from": 15,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Monk 15: no aging frailty, no need for food or water"
+      },
+      {
+        "name": "Empty Body",
+        "from": 18,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 4,
+        "maxPerFight": 1,
+        "rounds": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Monk 18: action, 4 ki, invisible and resistance to all damage but force for 1 minute (a third of incoming); astral projection for utility",
+        "cut": "1 / 3"
+      },
+      {
+        "name": "Elemental Attunement",
+        "from": 3,
+        "per": {
+          "utility": "utilCantrip"
+        },
+        "source": "Four Elements 3: minor elemental effects, like a cantrip"
+      },
+      {
+        "name": "Fist of Unbroken Air",
+        "from": 3,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 2,
+        "until": 4,
+        "maxPerFight": 1,
+        "per": {
+          "damage": "3 * 5.5 * (pFail + 0.5 * (1 - pFail))"
+        },
+        "source": "Four Elements 3 discipline: 2 ki, Str save or 3d10 bludgeoning (half on a success), pushed 20 ft and prone on a failure; +1d10 per extra ki (5th level on). Push and prone are not valued as control: a ki point is worth ten times more in Stunning Strike, and the engine would spend the pool on the discipline first"
+      },
+      {
+        "name": "Fist of Unbroken Air",
+        "from": 5,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 3,
+        "until": 8,
+        "maxPerFight": 1,
+        "per": {
+          "damage": "4 * 5.5 * (pFail + 0.5 * (1 - pFail))"
+        },
+        "source": "Four Elements 3 discipline: 2 ki, Str save or 3d10 bludgeoning (half on a success), pushed 20 ft and prone on a failure; +1d10 per extra ki (5th level on). Push and prone are not valued as control: a ki point is worth ten times more in Stunning Strike, and the engine would spend the pool on the discipline first"
+      },
+      {
+        "name": "Fist of Unbroken Air",
+        "from": 9,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 4,
+        "until": 16,
+        "maxPerFight": 1,
+        "per": {
+          "damage": "5 * 5.5 * (pFail + 0.5 * (1 - pFail))"
+        },
+        "source": "Four Elements 3 discipline: 2 ki, Str save or 3d10 bludgeoning (half on a success), pushed 20 ft and prone on a failure; +1d10 per extra ki (5th level on). Push and prone are not valued as control: a ki point is worth ten times more in Stunning Strike, and the engine would spend the pool on the discipline first"
+      },
+      {
+        "name": "Fist of Unbroken Air",
+        "from": 17,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 5,
+        "until": 20,
+        "maxPerFight": 1,
+        "per": {
+          "damage": "6 * 5.5 * (pFail + 0.5 * (1 - pFail))"
+        },
+        "source": "Four Elements 3 discipline: 2 ki, Str save or 3d10 bludgeoning (half on a success), pushed 20 ft and prone on a failure; +1d10 per extra ki (5th level on). Push and prone are not valued as control: a ki point is worth ten times more in Stunning Strike, and the engine would spend the pool on the discipline first"
+      },
+      {
+        "name": "Water Whip",
+        "from": 6,
+        "lane": "bonus",
+        "pool": "ki",
+        "cost": 3,
+        "until": 8,
+        "maxPerFight": 1,
+        "per": {
+          "damage": "4 * 5.5 * (pFail + 0.5 * (1 - pFail))"
+        },
+        "source": "Four Elements 6 discipline: 2 ki as a bonus action, Dex save or 3d10 bludgeoning (half on a success), prone or pulled 25 ft on a failure; +1d10 per extra ki (control not valued, as for Fist of Unbroken Air)"
+      },
+      {
+        "name": "Water Whip",
+        "from": 9,
+        "lane": "bonus",
+        "pool": "ki",
+        "cost": 4,
+        "until": 16,
+        "maxPerFight": 1,
+        "per": {
+          "damage": "5 * 5.5 * (pFail + 0.5 * (1 - pFail))"
+        },
+        "source": "Four Elements 6 discipline: 2 ki as a bonus action, Dex save or 3d10 bludgeoning (half on a success), prone or pulled 25 ft on a failure; +1d10 per extra ki (control not valued, as for Fist of Unbroken Air)"
+      },
+      {
+        "name": "Water Whip",
+        "from": 17,
+        "lane": "bonus",
+        "pool": "ki",
+        "cost": 5,
+        "until": 20,
+        "maxPerFight": 1,
+        "per": {
+          "damage": "6 * 5.5 * (pFail + 0.5 * (1 - pFail))"
+        },
+        "source": "Four Elements 6 discipline: 2 ki as a bonus action, Dex save or 3d10 bludgeoning (half on a success), prone or pulled 25 ft on a failure; +1d10 per extra ki (control not valued, as for Fist of Unbroken Air)"
+      },
+      {
+        "name": "Flames of the Phoenix",
+        "from": 11,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 4,
+        "until": 16,
+        "maxPerFight": 1,
+        "per": {
+          "damage": "T * 8 * 3.5 * (pFail + 0.5 * (1 - pFail))"
+        },
+        "source": "Four Elements 11 discipline: 4 ki, fireball (8d6 fire, Dex save for half, 20 ft radius), +1d6 per extra ki"
+      },
+      {
+        "name": "Flames of the Phoenix",
+        "from": 17,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 5,
+        "until": 20,
+        "maxPerFight": 1,
+        "per": {
+          "damage": "T * 9 * 3.5 * (pFail + 0.5 * (1 - pFail))"
+        },
+        "source": "Four Elements 11 discipline: 4 ki, fireball (8d6 fire, Dex save for half, 20 ft radius), +1d6 per extra ki"
+      },
+      {
+        "name": "Wave of Rolling Earth",
+        "from": 17,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 6,
+        "conc": true,
+        "rounds": 3,
+        "per": {
+          "control": "0.25 * enemyTotal"
+        },
+        "source": "Four Elements 17 discipline: 6 ki, wall of stone (splits the enemy line), concentration"
+      }
+    ]
+  },
+  {
+    "id": "monk-long-death",
+    "class": "Monk",
+    "subclass": "Way of the Long Death",
+    "source": "SCAG",
+    "note": "Dexterity monk, Wisdom 14. Hour of Reaping valued as frightening one enemy turn (0.3 of its damage) twice a fight at most.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["str", "dex"],
+      "speed": [
+        {
+          "from": 1,
+          "value": 30
+        },
+        {
+          "from": 2,
+          "value": 40
+        },
+        {
+          "from": 6,
+          "value": 45
+        },
+        {
+          "from": 10,
+          "value": 50
+        },
+        {
+          "from": 14,
+          "value": 55
+        },
+        {
+          "from": 18,
+          "value": 60
+        }
+      ],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": [
+          {
+            "from": 1,
+            "value": 2.5
+          },
+          {
+            "from": 5,
+            "value": 3.5
+          },
+          {
+            "from": 11,
+            "value": 4.5
+          },
+          {
+            "from": 17,
+            "value": 5.5
+          }
+        ]
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "ki",
+          "per": "short",
+          "n": "level",
+          "from": 2
+        },
+        {
+          "id": "reaping",
+          "per": "encounter",
+          "n": "2",
+          "from": 6
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Martial Arts bonus strike",
+        "lane": "bonus",
+        "per": {
+          "damage": "strike"
+        },
+        "source": "Monk 1: after the Attack action with an unarmed strike or monk weapon, one unarmed strike as a bonus action"
+      },
+      {
+        "name": "Flurry of Blows",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "poolShare": {
+          "damage": 8
+        },
+        "per": {
+          "damage": "2 * strike"
+        },
+        "source": "Monk 2: 1 ki, two unarmed strikes as a bonus action"
+      },
+      {
+        "name": "Patient Defense",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "per": {},
+        "source": "Monk 2: 1 ki, Dodge as a bonus action (attacks against you have disadvantage)",
+        "cut": "(1 - enemyHit)"
+      },
+      {
+        "name": "Deflect Missiles",
+        "from": 3,
+        "lane": "reaction",
+        "per": {
+          "survivability": "(1 / 3) * min(1, hitsTaken) * min(5.5 + mod + level, enemyDpr / enemyAttacks)"
+        },
+        "source": "Monk 3: reaction, reduce ranged weapon damage by 1d10 + Dex + monk level (a third of attacks are ranged)"
+      },
+      {
+        "name": "Stunning Strike",
+        "from": 5,
+        "pool": "ki",
+        "cost": 1.5,
+        "poolShare": {
+          "control": 2
+        },
+        "per": {
+          "control": "(1 - (1 - hit * pFail) * (1 - hit * pFail)) * (enemyDpr + allies * allyDpr * (advGain + 0.15) * 0.5)"
+        },
+        "source": "Monk 5: 1 ki on a hit, Con save or stunned until the end of your next turn (the enemy loses a round, allies have advantage)"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Step of the Wind",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore"
+        },
+        "source": "Monk 2: 1 ki, Dash (a full move more) or Disengage (no opportunity attacks) as a bonus action"
+      },
+      {
+        "name": "Slow Fall",
+        "from": 4,
+        "per": {
+          "mobility": "0.5",
+          "utility": "0.5"
+        },
+        "source": "Monk 4: reaction, reduce falling damage by 5 x monk level"
+      },
+      {
+        "name": "Monk skills and tool",
+        "per": {
+          "utility": "2 * skill + tool"
+        },
+        "source": "Monk 1: two skills from the class list, one tool or instrument"
+      },
+      {
+        "name": "Tongue of the Sun and Moon",
+        "from": 13,
+        "per": {
+          "utility": "2 * social"
+        },
+        "source": "Monk 13: understand all spoken languages, be understood by any creature that knows a language"
+      },
+      {
+        "name": "Unarmored Movement (walls and water)",
+        "from": 9,
+        "per": {
+          "mobility": "1"
+        },
+        "source": "Monk 9: move along vertical surfaces and across liquids on your turn (climb and water counted as 1 point)"
+      },
+      {
+        "name": "Stillness of Mind",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: action, end a charmed or frightened effect on yourself (rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Purity of Body",
+        "from": 10,
+        "per": {},
+        "source": "Monk 10: immune to disease and poison (half of the tenth of incoming that one named damage type is worth)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Diamond Soul",
+        "from": 14,
+        "per": {},
+        "source": "Monk 14: proficiency in all saves (four more of six, saves are a quarter of incoming) and 1 ki to reroll a failed save",
+        "cut": "(0.25 * (4 * prof / 20 / 6 / saveFail)) + (0.03)"
+      },
+      {
+        "name": "Timeless Body",
+        "from": 15,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Monk 15: no aging frailty, no need for food or water"
+      },
+      {
+        "name": "Empty Body",
+        "from": 18,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 4,
+        "maxPerFight": 1,
+        "rounds": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Monk 18: action, 4 ki, invisible and resistance to all damage but force for 1 minute (a third of incoming); astral projection for utility",
+        "cut": "1 / 3"
+      },
+      {
+        "name": "Touch of Death",
+        "from": 3,
+        "per": {
+          "survivability": "0.7 * (castMod + level) / fightRounds"
+        },
+        "source": "Long Death 3: temporary hit points of Wis + monk level when you drop a creature to 0 (about one kill a fight, 70% in melee), spread over the next fight"
+      },
+      {
+        "name": "Hour of Reaping",
+        "from": 6,
+        "lane": "action",
+        "pool": "reaping",
+        "maxPerFight": 2,
+        "per": {
+          "control": "T * pFail * enemyDpr * 0.3"
+        },
+        "source": "Long Death 6: action, creatures within 30 ft: Wis save or frightened until the end of your next turn (0.3 of one enemy turn each)"
+      },
+      {
+        "name": "Mastery of Death",
+        "from": 11,
+        "pool": "ki",
+        "cost": 0.1,
+        "maxPerFight": 1,
+        "per": {
+          "survivability": "0.12 * hp"
+        },
+        "source": "Long Death 11: 1 ki, drop to 1 hit point instead of 0 (a tenth of fights, worth about 12% of the hit point pool)"
+      },
+      {
+        "name": "Touch of the Long Death",
+        "from": 17,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 5,
+        "per": {
+          "damage": "55 * (pFail + 0.5 * (1 - pFail))"
+        },
+        "source": "Long Death 17: action, up to 10 ki, 2d10 necrotic per ki, Con save for half (5 ki)"
+      }
+    ]
+  },
+  {
+    "id": "monk-drunken-master",
+    "class": "Monk",
+    "subclass": "Way of the Drunken Master",
+    "source": "XGE",
+    "note": "Dexterity monk, Wisdom 14. Redirect Attack and Intoxicated Frenzy depend on a second enemy within 5 ft and different targets, so they are discounted when the benchmark is one enemy.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["str", "dex"],
+      "speed": [
+        {
+          "from": 1,
+          "value": 30
+        },
+        {
+          "from": 2,
+          "value": 40
+        },
+        {
+          "from": 6,
+          "value": 45
+        },
+        {
+          "from": 10,
+          "value": 50
+        },
+        {
+          "from": 14,
+          "value": 55
+        },
+        {
+          "from": 18,
+          "value": 60
+        }
+      ],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": [
+          {
+            "from": 1,
+            "value": 2.5
+          },
+          {
+            "from": 5,
+            "value": 3.5
+          },
+          {
+            "from": 11,
+            "value": 4.5
+          },
+          {
+            "from": 17,
+            "value": 5.5
+          }
+        ]
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "ki",
+          "per": "short",
+          "n": "level",
+          "from": 2
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Martial Arts bonus strike",
+        "lane": "bonus",
+        "per": {
+          "damage": "strike"
+        },
+        "source": "Monk 1: after the Attack action with an unarmed strike or monk weapon, one unarmed strike as a bonus action"
+      },
+      {
+        "name": "Flurry of Blows",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "poolShare": {
+          "damage": 8
+        },
+        "per": {
+          "damage": "2 * strike"
+        },
+        "source": "Monk 2: 1 ki, two unarmed strikes as a bonus action"
+      },
+      {
+        "name": "Patient Defense",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "per": {},
+        "source": "Monk 2: 1 ki, Dodge as a bonus action (attacks against you have disadvantage)",
+        "cut": "(1 - enemyHit)"
+      },
+      {
+        "name": "Deflect Missiles",
+        "from": 3,
+        "lane": "reaction",
+        "per": {
+          "survivability": "(1 / 3) * min(1, hitsTaken) * min(5.5 + mod + level, enemyDpr / enemyAttacks)"
+        },
+        "source": "Monk 3: reaction, reduce ranged weapon damage by 1d10 + Dex + monk level (a third of attacks are ranged)"
+      },
+      {
+        "name": "Stunning Strike",
+        "from": 5,
+        "pool": "ki",
+        "cost": 1.5,
+        "poolShare": {
+          "control": 2
+        },
+        "per": {
+          "control": "(1 - (1 - hit * pFail) * (1 - hit * pFail)) * (enemyDpr + allies * allyDpr * (advGain + 0.15) * 0.5)"
+        },
+        "source": "Monk 5: 1 ki on a hit, Con save or stunned until the end of your next turn (the enemy loses a round, allies have advantage)"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Step of the Wind",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore"
+        },
+        "source": "Monk 2: 1 ki, Dash (a full move more) or Disengage (no opportunity attacks) as a bonus action"
+      },
+      {
+        "name": "Slow Fall",
+        "from": 4,
+        "per": {
+          "mobility": "0.5",
+          "utility": "0.5"
+        },
+        "source": "Monk 4: reaction, reduce falling damage by 5 x monk level"
+      },
+      {
+        "name": "Monk skills and tool",
+        "per": {
+          "utility": "2 * skill + tool"
+        },
+        "source": "Monk 1: two skills from the class list, one tool or instrument"
+      },
+      {
+        "name": "Tongue of the Sun and Moon",
+        "from": 13,
+        "per": {
+          "utility": "2 * social"
+        },
+        "source": "Monk 13: understand all spoken languages, be understood by any creature that knows a language"
+      },
+      {
+        "name": "Unarmored Movement (walls and water)",
+        "from": 9,
+        "per": {
+          "mobility": "1"
+        },
+        "source": "Monk 9: move along vertical surfaces and across liquids on your turn (climb and water counted as 1 point)"
+      },
+      {
+        "name": "Stillness of Mind",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: action, end a charmed or frightened effect on yourself (rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Purity of Body",
+        "from": 10,
+        "per": {},
+        "source": "Monk 10: immune to disease and poison (half of the tenth of incoming that one named damage type is worth)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Diamond Soul",
+        "from": 14,
+        "per": {},
+        "source": "Monk 14: proficiency in all saves (four more of six, saves are a quarter of incoming) and 1 ki to reroll a failed save",
+        "cut": "(0.25 * (4 * prof / 20 / 6 / saveFail)) + (0.03)"
+      },
+      {
+        "name": "Timeless Body",
+        "from": 15,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Monk 15: no aging frailty, no need for food or water"
+      },
+      {
+        "name": "Empty Body",
+        "from": 18,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 4,
+        "maxPerFight": 1,
+        "rounds": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Monk 18: action, 4 ki, invisible and resistance to all damage but force for 1 minute (a third of incoming); astral projection for utility",
+        "cut": "1 / 3"
+      },
+      {
+        "name": "Bonus Proficiencies",
+        "from": 3,
+        "per": {
+          "utility": "skill + tool"
+        },
+        "source": "Drunken Master 3: Performance and brewer's supplies"
+      },
+      {
+        "name": "Drunken Technique",
+        "from": 3,
+        "per": {
+          "mobility": "1 + ignore"
+        },
+        "source": "Drunken Master 3: Flurry of Blows also gives Disengage and +10 ft speed this turn"
+      },
+      {
+        "name": "Leap to Your Feet",
+        "from": 6,
+        "per": {
+          "mobility": "0.25"
+        },
+        "source": "Drunken Master 6: stand from prone for 5 ft of movement"
+      },
+      {
+        "name": "Redirect Attack",
+        "from": 6,
+        "lane": "reaction",
+        "pool": "ki",
+        "cost": 0.5,
+        "per": {
+          "damage": "if(T > 1, 0.6, 0.2) * (1 - enemyHit * enemyHit) * enemyDpr / enemyAttacks"
+        },
+        "source": "Drunken Master 6: 1 ki reaction, a melee attack that misses you hits another creature within 5 ft (needs a second enemy: 0.2 of rounds, 0.6 against a group)"
+      },
+      {
+        "name": "Drunkard's Luck",
+        "from": 11,
+        "pool": "ki",
+        "cost": 0.4,
+        "per": {
+          "damage": "0.2 * attacks * (hitAdv - hit) * (weaponDie + weaponFlat)"
+        },
+        "source": "Drunken Master 11: 2 ki to cancel disadvantage on a roll (about one round in five, 0.4 ki expected per round)"
+      },
+      {
+        "name": "Intoxicated Frenzy",
+        "from": 17,
+        "lane": "bonus",
+        "pool": "ki",
+        "per": {
+          "damage": "if(T > 1, 5, 2) * strike"
+        },
+        "source": "Drunken Master 17: Flurry of Blows up to five attacks, each at a different creature (two against one enemy)"
+      }
+    ]
+  },
+  {
+    "id": "monk-kensei",
+    "class": "Monk",
+    "subclass": "Way of the Kensei",
+    "source": "XGE",
+    "note": "Dexterity monk, Wisdom 14, longsword (d8) as the kensei melee weapon in the Attack action; bonus strikes and Flurry are unarmed with the Martial Arts die (the longsword beats the d4/d6 until level 11, equals the d8 and loses to the d10 at 17). Kensei's Shot is ranged only, so it is valued at half availability. Skipped: One with the Blade magic weapons (no magic items), extra kensei weapon types.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["str", "dex"],
+      "speed": [
+        {
+          "from": 1,
+          "value": 30
+        },
+        {
+          "from": 2,
+          "value": 40
+        },
+        {
+          "from": 6,
+          "value": 45
+        },
+        {
+          "from": 10,
+          "value": 50
+        },
+        {
+          "from": 14,
+          "value": 55
+        },
+        {
+          "from": 18,
+          "value": 60
+        }
+      ],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": [
+          {
+            "from": 1,
+            "value": 2.5
+          },
+          {
+            "from": 3,
+            "value": 4.5
+          },
+          {
+            "from": 17,
+            "value": 5.5
+          }
+        ]
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "ki",
+          "per": "short",
+          "n": "level",
+          "from": 2
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Martial Arts bonus strike",
+        "lane": "bonus",
+        "per": {
+          "damage": "(hit * (if(level >= 17, 5.5, if(level >= 11, 4.5, if(level >= 5, 3.5, 2.5))) + weaponFlat) + crit * if(level >= 17, 5.5, if(level >= 11, 4.5, if(level >= 5, 3.5, 2.5))))"
+        },
+        "source": "Monk 1: after the Attack action with an unarmed strike or monk weapon, one unarmed strike as a bonus action"
+      },
+      {
+        "name": "Flurry of Blows",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "poolShare": {
+          "damage": 8
+        },
+        "per": {
+          "damage": "2 * (hit * (if(level >= 17, 5.5, if(level >= 11, 4.5, if(level >= 5, 3.5, 2.5))) + weaponFlat) + crit * if(level >= 17, 5.5, if(level >= 11, 4.5, if(level >= 5, 3.5, 2.5))))"
+        },
+        "source": "Monk 2: 1 ki, two unarmed strikes as a bonus action"
+      },
+      {
+        "name": "Patient Defense",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "per": {},
+        "source": "Monk 2: 1 ki, Dodge as a bonus action (attacks against you have disadvantage)",
+        "cut": "(1 - enemyHit)"
+      },
+      {
+        "name": "Deflect Missiles",
+        "from": 3,
+        "lane": "reaction",
+        "per": {
+          "survivability": "(1 / 3) * min(1, hitsTaken) * min(5.5 + mod + level, enemyDpr / enemyAttacks)"
+        },
+        "source": "Monk 3: reaction, reduce ranged weapon damage by 1d10 + Dex + monk level (a third of attacks are ranged)"
+      },
+      {
+        "name": "Stunning Strike",
+        "from": 5,
+        "pool": "ki",
+        "cost": 1.5,
+        "poolShare": {
+          "control": 2
+        },
+        "per": {
+          "control": "(1 - (1 - hit * pFail) * (1 - hit * pFail)) * (enemyDpr + allies * allyDpr * (advGain + 0.15) * 0.5)"
+        },
+        "source": "Monk 5: 1 ki on a hit, Con save or stunned until the end of your next turn (the enemy loses a round, allies have advantage)"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Step of the Wind",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore"
+        },
+        "source": "Monk 2: 1 ki, Dash (a full move more) or Disengage (no opportunity attacks) as a bonus action"
+      },
+      {
+        "name": "Slow Fall",
+        "from": 4,
+        "per": {
+          "mobility": "0.5",
+          "utility": "0.5"
+        },
+        "source": "Monk 4: reaction, reduce falling damage by 5 x monk level"
+      },
+      {
+        "name": "Monk skills and tool",
+        "per": {
+          "utility": "2 * skill + tool"
+        },
+        "source": "Monk 1: two skills from the class list, one tool or instrument"
+      },
+      {
+        "name": "Tongue of the Sun and Moon",
+        "from": 13,
+        "per": {
+          "utility": "2 * social"
+        },
+        "source": "Monk 13: understand all spoken languages, be understood by any creature that knows a language"
+      },
+      {
+        "name": "Unarmored Movement (walls and water)",
+        "from": 9,
+        "per": {
+          "mobility": "1"
+        },
+        "source": "Monk 9: move along vertical surfaces and across liquids on your turn (climb and water counted as 1 point)"
+      },
+      {
+        "name": "Stillness of Mind",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: action, end a charmed or frightened effect on yourself (rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Purity of Body",
+        "from": 10,
+        "per": {},
+        "source": "Monk 10: immune to disease and poison (half of the tenth of incoming that one named damage type is worth)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Diamond Soul",
+        "from": 14,
+        "per": {},
+        "source": "Monk 14: proficiency in all saves (four more of six, saves are a quarter of incoming) and 1 ki to reroll a failed save",
+        "cut": "(0.25 * (4 * prof / 20 / 6 / saveFail)) + (0.03)"
+      },
+      {
+        "name": "Timeless Body",
+        "from": 15,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Monk 15: no aging frailty, no need for food or water"
+      },
+      {
+        "name": "Empty Body",
+        "from": 18,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 4,
+        "maxPerFight": 1,
+        "rounds": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Monk 18: action, 4 ki, invisible and resistance to all damage but force for 1 minute (a third of incoming); astral projection for utility",
+        "cut": "1 / 3"
+      },
+      {
+        "name": "Agile Parry",
+        "from": 5,
+        "per": {},
+        "source": "Kensei 3: +2 AC until your next turn when an unarmed strike is part of the Attack action while holding a kensei weapon (one Extra Attack strike is unarmed from level 5)",
+        "cut": "2 * acCut"
+      },
+      {
+        "name": "Kensei's Shot",
+        "from": 3,
+        "lane": "bonus",
+        "per": {
+          "damage": "0.5 * attacks * (hit + crit) * 2.5"
+        },
+        "source": "Kensei 3: bonus action, ranged kensei weapon hits deal +1d4 this turn (half availability: ranged turns only)"
+      },
+      {
+        "name": "Way of the Brush",
+        "from": 3,
+        "per": {
+          "utility": "tool"
+        },
+        "source": "Kensei 3: calligrapher's or painter's supplies"
+      },
+      {
+        "name": "Deft Strike",
+        "from": 6,
+        "pool": "ki",
+        "per": {
+          "damage": "hit * if(level >= 17, 5.5, if(level >= 11, 4.5, if(level >= 5, 3.5, 2.5))) + crit * if(level >= 17, 5.5, if(level >= 11, 4.5, if(level >= 5, 3.5, 2.5)))"
+        },
+        "source": "Kensei 6: 1 ki, a hit with a kensei weapon deals +1 Martial Arts die, once a turn"
+      },
+      {
+        "name": "Sharpen the Blade",
+        "from": 11,
+        "lane": "bonus",
+        "pool": "ki",
+        "cost": 3,
+        "rounds": 3,
+        "per": {
+          "damage": "attacks * (3 * min(0.95, hit + 0.15) + 0.15 * (weaponDie + weaponFlat))"
+        },
+        "source": "Kensei 11: bonus action, up to 3 ki, +3 to attack and damage rolls with one kensei weapon for 1 minute"
+      },
+      {
+        "name": "Unerring Accuracy",
+        "from": 17,
+        "per": {
+          "damage": "(1 - hit * hit * hit) * hit * (weaponDie + weaponFlat)"
+        },
+        "source": "Kensei 17: reroll one missed monk weapon attack each turn (any of the three or four attacks of the turn: Attack action and Flurry strikes are monk weapon attacks)"
+      }
+    ]
+  },
+  {
+    "id": "monk-sun-soul",
+    "class": "Monk",
+    "subclass": "Way of the Sun Soul",
+    "source": "XGE",
+    "note": "Dexterity monk, Wisdom 14. Radiant Sun Bolt is a ranged unarmed-strike equivalent (same d4/d6/d8/d10 and Dexterity), so it adds no damage over the generated Attack action and the Flurry of Blows bonus action; its range is valued as a small survivability gain. Searing Arc Strike spends 3 ki at 6, 4 at 11, 5 at 17 (half the monk level is the cap).",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["str", "dex"],
+      "speed": [
+        {
+          "from": 1,
+          "value": 30
+        },
+        {
+          "from": 2,
+          "value": 40
+        },
+        {
+          "from": 6,
+          "value": 45
+        },
+        {
+          "from": 10,
+          "value": 50
+        },
+        {
+          "from": 14,
+          "value": 55
+        },
+        {
+          "from": 18,
+          "value": 60
+        }
+      ],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": [
+          {
+            "from": 1,
+            "value": 2.5
+          },
+          {
+            "from": 5,
+            "value": 3.5
+          },
+          {
+            "from": 11,
+            "value": 4.5
+          },
+          {
+            "from": 17,
+            "value": 5.5
+          }
+        ]
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "ki",
+          "per": "short",
+          "n": "level",
+          "from": 2
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Martial Arts bonus strike",
+        "lane": "bonus",
+        "per": {
+          "damage": "strike"
+        },
+        "source": "Monk 1: after the Attack action with an unarmed strike or monk weapon, one unarmed strike as a bonus action"
+      },
+      {
+        "name": "Flurry of Blows",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "poolShare": {
+          "damage": 8
+        },
+        "per": {
+          "damage": "2 * strike"
+        },
+        "source": "Monk 2: 1 ki, two unarmed strikes as a bonus action"
+      },
+      {
+        "name": "Patient Defense",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "per": {},
+        "source": "Monk 2: 1 ki, Dodge as a bonus action (attacks against you have disadvantage)",
+        "cut": "(1 - enemyHit)"
+      },
+      {
+        "name": "Deflect Missiles",
+        "from": 3,
+        "lane": "reaction",
+        "per": {
+          "survivability": "(1 / 3) * min(1, hitsTaken) * min(5.5 + mod + level, enemyDpr / enemyAttacks)"
+        },
+        "source": "Monk 3: reaction, reduce ranged weapon damage by 1d10 + Dex + monk level (a third of attacks are ranged)"
+      },
+      {
+        "name": "Stunning Strike",
+        "from": 5,
+        "pool": "ki",
+        "cost": 1.5,
+        "poolShare": {
+          "control": 2
+        },
+        "per": {
+          "control": "(1 - (1 - hit * pFail) * (1 - hit * pFail)) * (enemyDpr + allies * allyDpr * (advGain + 0.15) * 0.5)"
+        },
+        "source": "Monk 5: 1 ki on a hit, Con save or stunned until the end of your next turn (the enemy loses a round, allies have advantage)"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Step of the Wind",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore"
+        },
+        "source": "Monk 2: 1 ki, Dash (a full move more) or Disengage (no opportunity attacks) as a bonus action"
+      },
+      {
+        "name": "Slow Fall",
+        "from": 4,
+        "per": {
+          "mobility": "0.5",
+          "utility": "0.5"
+        },
+        "source": "Monk 4: reaction, reduce falling damage by 5 x monk level"
+      },
+      {
+        "name": "Monk skills and tool",
+        "per": {
+          "utility": "2 * skill + tool"
+        },
+        "source": "Monk 1: two skills from the class list, one tool or instrument"
+      },
+      {
+        "name": "Tongue of the Sun and Moon",
+        "from": 13,
+        "per": {
+          "utility": "2 * social"
+        },
+        "source": "Monk 13: understand all spoken languages, be understood by any creature that knows a language"
+      },
+      {
+        "name": "Unarmored Movement (walls and water)",
+        "from": 9,
+        "per": {
+          "mobility": "1"
+        },
+        "source": "Monk 9: move along vertical surfaces and across liquids on your turn (climb and water counted as 1 point)"
+      },
+      {
+        "name": "Stillness of Mind",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: action, end a charmed or frightened effect on yourself (rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Purity of Body",
+        "from": 10,
+        "per": {},
+        "source": "Monk 10: immune to disease and poison (half of the tenth of incoming that one named damage type is worth)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Diamond Soul",
+        "from": 14,
+        "per": {},
+        "source": "Monk 14: proficiency in all saves (four more of six, saves are a quarter of incoming) and 1 ki to reroll a failed save",
+        "cut": "(0.25 * (4 * prof / 20 / 6 / saveFail)) + (0.03)"
+      },
+      {
+        "name": "Timeless Body",
+        "from": 15,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Monk 15: no aging frailty, no need for food or water"
+      },
+      {
+        "name": "Empty Body",
+        "from": 18,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 4,
+        "maxPerFight": 1,
+        "rounds": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Monk 18: action, 4 ki, invisible and resistance to all damage but force for 1 minute (a third of incoming); astral projection for utility",
+        "cut": "1 / 3"
+      },
+      {
+        "name": "Radiant Sun Bolt",
+        "from": 3,
+        "per": {},
+        "source": "Sun Soul 3: 30 ft ranged spell attack with Martial Arts die + Dex (same damage as an unarmed strike; range lets you stay out of melee about one round in twenty)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Searing Arc Strike",
+        "from": 6,
+        "lane": "bonus",
+        "pool": "ki",
+        "cost": 3,
+        "until": 10,
+        "per": {
+          "damage": "T * 4 * 3.5 * (pFail + 0.5 * (1 - pFail))"
+        },
+        "source": "Sun Soul 6: after the Attack action, 2 ki cast burning hands as a bonus action (3d6 fire, Dex half), +1 spell level per extra ki"
+      },
+      {
+        "name": "Searing Arc Strike",
+        "from": 11,
+        "lane": "bonus",
+        "pool": "ki",
+        "cost": 4,
+        "until": 16,
+        "per": {
+          "damage": "T * 5 * 3.5 * (pFail + 0.5 * (1 - pFail))"
+        },
+        "source": "Sun Soul 6: after the Attack action, 2 ki cast burning hands as a bonus action (3d6 fire, Dex half), +1 spell level per extra ki"
+      },
+      {
+        "name": "Searing Arc Strike",
+        "from": 17,
+        "lane": "bonus",
+        "pool": "ki",
+        "cost": 5,
+        "until": 20,
+        "per": {
+          "damage": "T * 6 * 3.5 * (pFail + 0.5 * (1 - pFail))"
+        },
+        "source": "Sun Soul 6: after the Attack action, 2 ki cast burning hands as a bonus action (3d6 fire, Dex half), +1 spell level per extra ki"
+      },
+      {
+        "name": "Searing Sunburst",
+        "from": 11,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 3,
+        "until": 20,
+        "per": {
+          "damage": "T * 8 * 3.5 * pFail"
+        },
+        "source": "Sun Soul 11: action, 20 ft radius at 150 ft, Con save or 2d6 radiant, +2d6 per ki up to 3 (8d6 for 3 ki)"
+      },
+      {
+        "name": "Sun Shield",
+        "from": 17,
+        "lane": "reaction",
+        "per": {
+          "damage": "0.7 * min(1, hitsTaken) * (5 + castMod)"
+        },
+        "source": "Sun Soul 17: reaction, 5 + Wis radiant damage to a creature that hits you in melee (a third of the hits are ranged or from spells)"
+      }
+    ]
+  },
+  {
+    "id": "monk-mercy",
+    "class": "Monk",
+    "subclass": "Way of Mercy",
+    "source": "TCE",
+    "note": "Dexterity monk, Wisdom 14 (castMod 2 in Hand of Healing and Hand of Harm). Healing is worth 0.8 per point as for every healer. From 11 Hand of Harm is free inside Flurry of Blows (cost 0.3 ki for the turns without a Flurry). Hand of Ultimate Mercy: one revive a day, valued once.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["str", "dex"],
+      "speed": [
+        {
+          "from": 1,
+          "value": 30
+        },
+        {
+          "from": 2,
+          "value": 40
+        },
+        {
+          "from": 6,
+          "value": 45
+        },
+        {
+          "from": 10,
+          "value": 50
+        },
+        {
+          "from": 14,
+          "value": 55
+        },
+        {
+          "from": 18,
+          "value": 60
+        }
+      ],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": [
+          {
+            "from": 1,
+            "value": 2.5
+          },
+          {
+            "from": 5,
+            "value": 3.5
+          },
+          {
+            "from": 11,
+            "value": 4.5
+          },
+          {
+            "from": 17,
+            "value": 5.5
+          }
+        ]
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "ki",
+          "per": "short",
+          "n": "level",
+          "from": 2
+        },
+        {
+          "id": "mercy",
+          "per": "long",
+          "n": "1",
+          "from": 17
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Martial Arts bonus strike",
+        "lane": "bonus",
+        "per": {
+          "damage": "strike"
+        },
+        "source": "Monk 1: after the Attack action with an unarmed strike or monk weapon, one unarmed strike as a bonus action"
+      },
+      {
+        "name": "Flurry of Blows",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "poolShare": {
+          "damage": 8
+        },
+        "per": {
+          "damage": "2 * strike"
+        },
+        "source": "Monk 2: 1 ki, two unarmed strikes as a bonus action"
+      },
+      {
+        "name": "Patient Defense",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "per": {},
+        "source": "Monk 2: 1 ki, Dodge as a bonus action (attacks against you have disadvantage)",
+        "cut": "(1 - enemyHit)"
+      },
+      {
+        "name": "Deflect Missiles",
+        "from": 3,
+        "lane": "reaction",
+        "per": {
+          "survivability": "(1 / 3) * min(1, hitsTaken) * min(5.5 + mod + level, enemyDpr / enemyAttacks)"
+        },
+        "source": "Monk 3: reaction, reduce ranged weapon damage by 1d10 + Dex + monk level (a third of attacks are ranged)"
+      },
+      {
+        "name": "Stunning Strike",
+        "from": 5,
+        "pool": "ki",
+        "cost": 1.5,
+        "poolShare": {
+          "control": 2
+        },
+        "per": {
+          "control": "(1 - (1 - hit * pFail) * (1 - hit * pFail)) * (enemyDpr + allies * allyDpr * (advGain + 0.15) * 0.5)"
+        },
+        "source": "Monk 5: 1 ki on a hit, Con save or stunned until the end of your next turn (the enemy loses a round, allies have advantage)"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Step of the Wind",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore"
+        },
+        "source": "Monk 2: 1 ki, Dash (a full move more) or Disengage (no opportunity attacks) as a bonus action"
+      },
+      {
+        "name": "Slow Fall",
+        "from": 4,
+        "per": {
+          "mobility": "0.5",
+          "utility": "0.5"
+        },
+        "source": "Monk 4: reaction, reduce falling damage by 5 x monk level"
+      },
+      {
+        "name": "Monk skills and tool",
+        "per": {
+          "utility": "2 * skill + tool"
+        },
+        "source": "Monk 1: two skills from the class list, one tool or instrument"
+      },
+      {
+        "name": "Tongue of the Sun and Moon",
+        "from": 13,
+        "per": {
+          "utility": "2 * social"
+        },
+        "source": "Monk 13: understand all spoken languages, be understood by any creature that knows a language"
+      },
+      {
+        "name": "Unarmored Movement (walls and water)",
+        "from": 9,
+        "per": {
+          "mobility": "1"
+        },
+        "source": "Monk 9: move along vertical surfaces and across liquids on your turn (climb and water counted as 1 point)"
+      },
+      {
+        "name": "Stillness of Mind",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: action, end a charmed or frightened effect on yourself (rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Purity of Body",
+        "from": 10,
+        "per": {},
+        "source": "Monk 10: immune to disease and poison (half of the tenth of incoming that one named damage type is worth)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Diamond Soul",
+        "from": 14,
+        "per": {},
+        "source": "Monk 14: proficiency in all saves (four more of six, saves are a quarter of incoming) and 1 ki to reroll a failed save",
+        "cut": "(0.25 * (4 * prof / 20 / 6 / saveFail)) + (0.03)"
+      },
+      {
+        "name": "Timeless Body",
+        "from": 15,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Monk 15: no aging frailty, no need for food or water"
+      },
+      {
+        "name": "Empty Body",
+        "from": 18,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 4,
+        "maxPerFight": 1,
+        "rounds": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Monk 18: action, 4 ki, invisible and resistance to all damage but force for 1 minute (a third of incoming); astral projection for utility",
+        "cut": "1 / 3"
+      },
+      {
+        "name": "Implements of Mercy",
+        "from": 3,
+        "per": {
+          "utility": "2 * skill + tool"
+        },
+        "source": "Mercy 3: Insight and Medicine, herbalism kit"
+      },
+      {
+        "name": "Hand of Healing",
+        "from": 3,
+        "lane": "action",
+        "pool": "ki",
+        "per": {
+          "support": "0.8 * (if(level >= 17, 5.5, if(level >= 11, 4.5, if(level >= 5, 3.5, 2.5))) + castMod)"
+        },
+        "source": "Mercy 3: action, 1 ki, touch heals Martial Arts die + Wis"
+      },
+      {
+        "name": "Hand of Healing in Flurry",
+        "from": 3,
+        "lane": "bonus",
+        "pool": "ki",
+        "until": 10,
+        "per": {
+          "support": "0.8 * (if(level >= 17, 5.5, if(level >= 11, 4.5, if(level >= 5, 3.5, 2.5))) + castMod)"
+        },
+        "source": "Mercy 3: a Flurry of Blows strike may be replaced by Hand of Healing without the healing ki (one heal per Flurry)"
+      },
+      {
+        "name": "Flurry of Healing and Harm",
+        "from": 11,
+        "lane": "bonus",
+        "pool": "ki",
+        "per": {
+          "support": "0.8 * 2 * (if(level >= 17, 5.5, if(level >= 11, 4.5, if(level >= 5, 3.5, 2.5))) + castMod)"
+        },
+        "source": "Mercy 11: each Flurry strike may be a free Hand of Healing (two heals for 1 ki)"
+      },
+      {
+        "name": "Hand of Harm",
+        "from": 3,
+        "pool": "ki",
+        "until": 10,
+        "per": {
+          "damage": "hit * (if(level >= 17, 5.5, if(level >= 11, 4.5, if(level >= 5, 3.5, 2.5))) + castMod) + crit * if(level >= 17, 5.5, if(level >= 11, 4.5, if(level >= 5, 3.5, 2.5)))",
+          "control": "(level >= 6) * hit * 0.25 * enemyDpr"
+        },
+        "source": "Mercy 3: 1 ki on a hit, +Martial Arts die + Wis necrotic once a turn; Physician's Touch (6) also poisons the target until your next turn (disadvantage, 0.25 of its damage)"
+      },
+      {
+        "name": "Hand of Harm in Flurry",
+        "from": 11,
+        "pool": "ki",
+        "cost": 0.3,
+        "per": {
+          "damage": "hit * (if(level >= 17, 5.5, if(level >= 11, 4.5, if(level >= 5, 3.5, 2.5))) + castMod) + crit * if(level >= 17, 5.5, if(level >= 11, 4.5, if(level >= 5, 3.5, 2.5)))",
+          "control": "hit * 0.25 * enemyDpr"
+        },
+        "source": "Mercy 11: Hand of Harm costs no ki on a Flurry strike (cost 0.3 ki for turns without a Flurry)"
+      },
+      {
+        "name": "Physician's Touch (cure)",
+        "from": 6,
+        "per": {
+          "support": "0.1 * allyDpr"
+        },
+        "source": "Mercy 6: Hand of Healing also ends a disease or blinded, deafened, paralyzed, poisoned or stunned (a tenth of an ally round)"
+      },
+      {
+        "name": "Hand of Ultimate Mercy",
+        "from": 17,
+        "lane": "action",
+        "pool": "mercy",
+        "per": {
+          "support": "0.8 * (22 + castMod) + allyDpr * 3"
+        },
+        "source": "Mercy 17: action, 5 ki, raise a creature dead under 24 hours with 4d10 + Wis hit points, once a long rest (the ally's next three rounds counted)"
+      }
+    ]
+  },
+  {
+    "id": "monk-astral-self",
+    "class": "Monk",
+    "subclass": "Way of the Astral Self",
+    "source": "TCE",
+    "note": "Wisdom monk: Wisdom 16/18/20 and Dexterity 14 (arms strike with Wisdom, AC 10 + Dex 2 + Wis = 15/16/17). Ki save DCs use Wisdom (chassis.castMod = the Wisdom modifier). Arms are summoned before the fight: 1 ki per two fights; their burst is spread over three rounds. Forms of the astral self (cosmetic), Astral Sight at 6 counted as exploration.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "wis",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["str", "dex"],
+      "speed": [
+        {
+          "from": 1,
+          "value": 30
+        },
+        {
+          "from": 2,
+          "value": 40
+        },
+        {
+          "from": 6,
+          "value": 45
+        },
+        {
+          "from": 10,
+          "value": 50
+        },
+        {
+          "from": 14,
+          "value": 55
+        },
+        {
+          "from": 18,
+          "value": 60
+        }
+      ],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": [
+          {
+            "from": 1,
+            "value": 2.5
+          },
+          {
+            "from": 5,
+            "value": 3.5
+          },
+          {
+            "from": 11,
+            "value": 4.5
+          },
+          {
+            "from": 17,
+            "value": 5.5
+          }
+        ]
+      },
+      "castMod": [
+        {
+          "from": 1,
+          "value": 3
+        },
+        {
+          "from": 4,
+          "value": 4
+        },
+        {
+          "from": 8,
+          "value": 5
+        }
+      ]
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "ki",
+          "per": "short",
+          "n": "level",
+          "from": 2
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Martial Arts bonus strike",
+        "lane": "bonus",
+        "per": {
+          "damage": "strike"
+        },
+        "source": "Monk 1: after the Attack action with an unarmed strike or monk weapon, one unarmed strike as a bonus action"
+      },
+      {
+        "name": "Flurry of Blows",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "poolShare": {
+          "damage": 8
+        },
+        "per": {
+          "damage": "2 * strike"
+        },
+        "source": "Monk 2: 1 ki, two unarmed strikes as a bonus action"
+      },
+      {
+        "name": "Patient Defense",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "per": {},
+        "source": "Monk 2: 1 ki, Dodge as a bonus action (attacks against you have disadvantage)",
+        "cut": "(1 - enemyHit)"
+      },
+      {
+        "name": "Deflect Missiles",
+        "from": 3,
+        "lane": "reaction",
+        "per": {
+          "survivability": "(1 / 3) * min(1, hitsTaken) * min(5.5 + 2 + level, enemyDpr / enemyAttacks)"
+        },
+        "source": "Monk 3: reaction, reduce ranged weapon damage by 1d10 + Dex + monk level (a third of attacks are ranged)"
+      },
+      {
+        "name": "Stunning Strike",
+        "from": 5,
+        "pool": "ki",
+        "cost": 1.5,
+        "poolShare": {
+          "control": 2
+        },
+        "per": {
+          "control": "(1 - (1 - hit * pFail) * (1 - hit * pFail)) * (enemyDpr + allies * allyDpr * (advGain + 0.15) * 0.5)"
+        },
+        "source": "Monk 5: 1 ki on a hit, Con save or stunned until the end of your next turn (the enemy loses a round, allies have advantage)"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Step of the Wind",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore"
+        },
+        "source": "Monk 2: 1 ki, Dash (a full move more) or Disengage (no opportunity attacks) as a bonus action"
+      },
+      {
+        "name": "Slow Fall",
+        "from": 4,
+        "per": {
+          "mobility": "0.5",
+          "utility": "0.5"
+        },
+        "source": "Monk 4: reaction, reduce falling damage by 5 x monk level"
+      },
+      {
+        "name": "Monk skills and tool",
+        "per": {
+          "utility": "2 * skill + tool"
+        },
+        "source": "Monk 1: two skills from the class list, one tool or instrument"
+      },
+      {
+        "name": "Tongue of the Sun and Moon",
+        "from": 13,
+        "per": {
+          "utility": "2 * social"
+        },
+        "source": "Monk 13: understand all spoken languages, be understood by any creature that knows a language"
+      },
+      {
+        "name": "Unarmored Movement (walls and water)",
+        "from": 9,
+        "per": {
+          "mobility": "1"
+        },
+        "source": "Monk 9: move along vertical surfaces and across liquids on your turn (climb and water counted as 1 point)"
+      },
+      {
+        "name": "Stillness of Mind",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: action, end a charmed or frightened effect on yourself (rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Purity of Body",
+        "from": 10,
+        "per": {},
+        "source": "Monk 10: immune to disease and poison (half of the tenth of incoming that one named damage type is worth)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Diamond Soul",
+        "from": 14,
+        "per": {},
+        "source": "Monk 14: proficiency in all saves (four more of six, saves are a quarter of incoming) and 1 ki to reroll a failed save",
+        "cut": "(0.25 * (4 * prof / 20 / 6 / saveFail)) + (0.03)"
+      },
+      {
+        "name": "Timeless Body",
+        "from": 15,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Monk 15: no aging frailty, no need for food or water"
+      },
+      {
+        "name": "Empty Body",
+        "from": 18,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 4,
+        "maxPerFight": 1,
+        "rounds": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Monk 18: action, 4 ki, invisible and resistance to all damage but force for 1 minute (a third of incoming); astral projection for utility",
+        "cut": "1 / 3"
+      },
+      {
+        "name": "Arms of the Astral Self",
+        "from": 3,
+        "pool": "ki",
+        "cost": 0.5,
+        "rounds": 3,
+        "maxPerFight": 1,
+        "per": {
+          "damage": "T * 2 * if(level >= 17, 5.5, if(level >= 11, 4.5, if(level >= 5, 3.5, 2.5))) * pFail / 3"
+        },
+        "source": "Astral Self 3: 1 ki, creatures within 10 ft: Dex save or two Martial Arts dice of force (burst spread over three rounds); arms strike with Wisdom with 5 ft more reach"
+      },
+      {
+        "name": "Visage of the Astral Self",
+        "from": 6,
+        "per": {
+          "utility": "explore + 1.5 * social"
+        },
+        "source": "Astral Self 6: 120 ft darkvision, advantage on Insight and Intimidation, directed speech"
+      },
+      {
+        "name": "Deflect Energy",
+        "from": 11,
+        "lane": "reaction",
+        "per": {
+          "survivability": "0.25 * min(1, hitsTaken) * min(5.5 + mod, enemyDpr / enemyAttacks)"
+        },
+        "source": "Astral Self 11: reaction, reduce acid, cold, fire, force, lightning or thunder damage by 1d10 + Wis (a quarter of hits)"
+      },
+      {
+        "name": "Empowered Arms",
+        "from": 11,
+        "per": {
+          "damage": "hit * if(level >= 17, 5.5, if(level >= 11, 4.5, if(level >= 5, 3.5, 2.5))) + crit * if(level >= 17, 5.5, if(level >= 11, 4.5, if(level >= 5, 3.5, 2.5)))"
+        },
+        "source": "Astral Self 11: once a turn a hit with the arms deals +1 Martial Arts die"
+      },
+      {
+        "name": "Awakened Astral Self",
+        "from": 17,
+        "pool": "ki",
+        "cost": 2.5,
+        "rounds": 3,
+        "maxPerFight": 1,
+        "per": {
+          "damage": "strike"
+        },
+        "source": "Astral Self 17: bonus action, 5 ki (every second fight), +2 AC and a third attack when all attacks are made with the arms",
+        "cut": "2 * acCut"
+      }
+    ]
+  },
+  {
+    "id": "monk-ascendant-dragon",
+    "class": "Monk",
+    "subclass": "Way of the Ascendant Dragon",
+    "source": "FTD",
+    "note": "Dexterity monk, Wisdom 14. Breath of the Dragon replaces one attack (pool proficiency bonus + 2 a day: the two extra stand for 2 ki top-ups) and counts only when it beats that attack. Aspect of the Wyrm modelled as Frightful Presence (the Resistance option is not added: one choice). Skipped: Draconic Strike (damage type switch), Draconic Presence reroll.",
+    "chassis": {
+      "hitDie": 8,
+      "mainAbility": "dex",
+      "ac": [
+        {
+          "from": 1,
+          "value": 15
+        },
+        {
+          "from": 4,
+          "value": 16
+        },
+        {
+          "from": 8,
+          "value": 17
+        }
+      ],
+      "saves": ["str", "dex"],
+      "speed": [
+        {
+          "from": 1,
+          "value": 30
+        },
+        {
+          "from": 2,
+          "value": 40
+        },
+        {
+          "from": 6,
+          "value": 45
+        },
+        {
+          "from": 10,
+          "value": 50
+        },
+        {
+          "from": 14,
+          "value": 55
+        },
+        {
+          "from": 18,
+          "value": 60
+        }
+      ],
+      "attacks": [
+        {
+          "from": 1,
+          "value": 1
+        },
+        {
+          "from": 5,
+          "value": 2
+        }
+      ],
+      "weapon": {
+        "die": [
+          {
+            "from": 1,
+            "value": 2.5
+          },
+          {
+            "from": 5,
+            "value": 3.5
+          },
+          {
+            "from": 11,
+            "value": 4.5
+          },
+          {
+            "from": 17,
+            "value": 5.5
+          }
+        ]
+      }
+    },
+    "resources": {
+      "pools": [
+        {
+          "id": "ki",
+          "per": "short",
+          "n": "level",
+          "from": 2
+        },
+        {
+          "id": "breath",
+          "per": "long",
+          "n": "prof + 2",
+          "from": 3
+        },
+        {
+          "id": "wings",
+          "per": "long",
+          "n": "prof",
+          "from": 6
+        },
+        {
+          "id": "aspect",
+          "per": "long",
+          "n": "3",
+          "from": 11
+        }
+      ]
+    },
+    "features": [
+      {
+        "name": "Martial Arts bonus strike",
+        "lane": "bonus",
+        "per": {
+          "damage": "strike"
+        },
+        "source": "Monk 1: after the Attack action with an unarmed strike or monk weapon, one unarmed strike as a bonus action"
+      },
+      {
+        "name": "Flurry of Blows",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "poolShare": {
+          "damage": 8
+        },
+        "per": {
+          "damage": "2 * strike"
+        },
+        "source": "Monk 2: 1 ki, two unarmed strikes as a bonus action"
+      },
+      {
+        "name": "Patient Defense",
+        "from": 2,
+        "lane": "bonus",
+        "pool": "ki",
+        "per": {},
+        "source": "Monk 2: 1 ki, Dodge as a bonus action (attacks against you have disadvantage)",
+        "cut": "(1 - enemyHit)"
+      },
+      {
+        "name": "Deflect Missiles",
+        "from": 3,
+        "lane": "reaction",
+        "per": {
+          "survivability": "(1 / 3) * min(1, hitsTaken) * min(5.5 + mod + level, enemyDpr / enemyAttacks)"
+        },
+        "source": "Monk 3: reaction, reduce ranged weapon damage by 1d10 + Dex + monk level (a third of attacks are ranged)"
+      },
+      {
+        "name": "Stunning Strike",
+        "from": 5,
+        "pool": "ki",
+        "cost": 1.5,
+        "poolShare": {
+          "control": 2
+        },
+        "per": {
+          "control": "(1 - (1 - hit * pFail) * (1 - hit * pFail)) * (enemyDpr + allies * allyDpr * (advGain + 0.15) * 0.5)"
+        },
+        "source": "Monk 5: 1 ki on a hit, Con save or stunned until the end of your next turn (the enemy loses a round, allies have advantage)"
+      },
+      {
+        "name": "Evasion",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: Dex saves for half become no damage on a success and half on a failure (a quarter of damage is saves, 40% of those Dex)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Step of the Wind",
+        "from": 2,
+        "per": {
+          "mobility": "speed / 10 + ignore"
+        },
+        "source": "Monk 2: 1 ki, Dash (a full move more) or Disengage (no opportunity attacks) as a bonus action"
+      },
+      {
+        "name": "Slow Fall",
+        "from": 4,
+        "per": {
+          "mobility": "0.5",
+          "utility": "0.5"
+        },
+        "source": "Monk 4: reaction, reduce falling damage by 5 x monk level"
+      },
+      {
+        "name": "Monk skills and tool",
+        "per": {
+          "utility": "2 * skill + tool"
+        },
+        "source": "Monk 1: two skills from the class list, one tool or instrument"
+      },
+      {
+        "name": "Tongue of the Sun and Moon",
+        "from": 13,
+        "per": {
+          "utility": "2 * social"
+        },
+        "source": "Monk 13: understand all spoken languages, be understood by any creature that knows a language"
+      },
+      {
+        "name": "Unarmored Movement (walls and water)",
+        "from": 9,
+        "per": {
+          "mobility": "1"
+        },
+        "source": "Monk 9: move along vertical surfaces and across liquids on your turn (climb and water counted as 1 point)"
+      },
+      {
+        "name": "Stillness of Mind",
+        "from": 7,
+        "per": {},
+        "source": "Monk 7: action, end a charmed or frightened effect on yourself (rare: 3% of incoming)",
+        "cut": "0.03"
+      },
+      {
+        "name": "Purity of Body",
+        "from": 10,
+        "per": {},
+        "source": "Monk 10: immune to disease and poison (half of the tenth of incoming that one named damage type is worth)",
+        "cut": "0.05"
+      },
+      {
+        "name": "Diamond Soul",
+        "from": 14,
+        "per": {},
+        "source": "Monk 14: proficiency in all saves (four more of six, saves are a quarter of incoming) and 1 ki to reroll a failed save",
+        "cut": "(0.25 * (4 * prof / 20 / 6 / saveFail)) + (0.03)"
+      },
+      {
+        "name": "Timeless Body",
+        "from": 15,
+        "per": {
+          "utility": "0.5"
+        },
+        "source": "Monk 15: no aging frailty, no need for food or water"
+      },
+      {
+        "name": "Empty Body",
+        "from": 18,
+        "lane": "action",
+        "pool": "ki",
+        "cost": 4,
+        "maxPerFight": 1,
+        "rounds": 3,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Monk 18: action, 4 ki, invisible and resistance to all damage but force for 1 minute (a third of incoming); astral projection for utility",
+        "cut": "1 / 3"
+      },
+      {
+        "name": "Draconic Disciple",
+        "from": 3,
+        "per": {
+          "utility": "language + 0.5 * social"
+        },
+        "source": "Ascendant Dragon 3: Draconic or one other language, a reroll of a failed Intimidation or Persuasion check"
+      },
+      {
+        "name": "Breath of the Dragon",
+        "from": 3,
+        "pool": "breath",
+        "per": {
+          "damage": "max(0, T * (2 + (level >= 11) + (level >= 17)) * if(level >= 17, 5.5, if(level >= 11, 4.5, if(level >= 5, 3.5, 2.5))) * (pFail + 0.5 * (1 - pFail)) - strike)"
+        },
+        "source": "Ascendant Dragon 3: replace one attack with a 20 ft cone or 30 ft line, Dex save for half, two Martial Arts dice (three at 11, four with Augment Breath at 17), minus the attack it replaces"
+      },
+      {
+        "name": "Wings Unfurled",
+        "from": 6,
+        "per": {
+          "mobility": "speed / 10 * min(1, prof / encounters)"
+        },
+        "source": "Ascendant Dragon 6: with Step of the Wind a fly speed equal to walking speed, proficiency bonus uses a long rest"
+      },
+      {
+        "name": "Aspect of the Wyrm: Frightful Presence",
+        "from": 11,
+        "lane": "bonus",
+        "pool": "aspect",
+        "rounds": 3,
+        "per": {
+          "control": "pFail * 0.3 * enemyDpr * 0.8"
+        },
+        "source": "Ascendant Dragon 11: bonus action, 10 ft aura for 1 minute, a creature in it each turn: Wis save or frightened (0.3 of its damage), once a long rest or for 3 ki more"
+      },
+      {
+        "name": "Blindsight",
+        "from": 17,
+        "per": {
+          "utility": "explore"
+        },
+        "source": "Ascendant Dragon 17: blindsight 10 ft"
+      },
+      {
+        "name": "Explosive Fury",
+        "from": 17,
+        "pool": "aspect",
+        "maxPerFight": 1,
+        "per": {
+          "damage": "T * 16.5 * pFail"
+        },
+        "source": "Ascendant Dragon 17: on activating the aura, creatures in it: Dex save or 3d10 elemental damage"
+      }
+    ]
+  }
+]

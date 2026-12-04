@@ -1,0 +1,16 @@
+/* Feats & ASI step: the race banner and the ASI unlock note. */
+
+.feat-banner {
+  border-left: 3px solid var(--accent);
+  padding: 0.35rem 0.7rem;
+  margin: 0 0 0.7rem;
+  font-weight: 600;
+}
+
+.feat-hint {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 0.7rem;
+}

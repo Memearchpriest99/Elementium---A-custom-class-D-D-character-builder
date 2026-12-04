@@ -1,0 +1,1891 @@
+{
+  "start": {
+    "on": "static",
+    "per": {},
+    "axes": [],
+    "origin": true
+  },
+  "inner-r1-00": {
+    "on": "chassis",
+    "axes": ["damage"],
+    "note": "max chi +1: pool size in compile"
+  },
+  "inner-r1-01": {
+    "on": "chassis",
+    "axes": ["survivability"],
+    "note": "unarmored AC from derived"
+  },
+  "inner-r1-02": {
+    "on": "static",
+    "per": {
+      "utility": "skill"
+    },
+    "axes": ["utility"]
+  },
+  "inner-r1-03": {
+    "on": "chassis",
+    "axes": ["survivability"],
+    "note": "hp per level from derived"
+  },
+  "inner-r2-00": {
+    "on": "static",
+    "per": {
+      "utility": "0.5"
+    },
+    "axes": ["utility"]
+  },
+  "inner-r2-01": {
+    "on": "static",
+    "per": {
+      "utility": "0.5"
+    },
+    "axes": ["utility"]
+  },
+  "inner-r2-02": {
+    "on": "static",
+    "per": {
+      "utility": "0.5"
+    },
+    "axes": ["utility"]
+  },
+  "inner-r2-03": {
+    "on": "chassis",
+    "axes": ["damage"],
+    "note": "+1 bolt attack: weapon.atk"
+  },
+  "inner-r2-04": {
+    "on": "rider",
+    "per": {
+      "damage": "2 * $P1"
+    },
+    "axes": ["damage"]
+  },
+  "inner-r2-05": {
+    "on": "blast",
+    "per": {
+      "damage": "0.35 * 7 * $SD"
+    },
+    "axes": ["damage"],
+    "note": "area nodes valued at 0.35 of an extra creature even against one enemy"
+  },
+  "inner-r2-06": {
+    "on": "chassis",
+    "axes": ["damage"],
+    "note": "Blast DC +1: castMod"
+  },
+  "inner-r2-07": {
+    "on": "ward",
+    "per": {
+      "survivability": "$HOY * (min($WARD + 2, $DPA) - min($WARD, $DPA))"
+    },
+    "axes": ["survivability"]
+  },
+  "inner-r2-08": {
+    "on": "chassis",
+    "axes": ["damage"],
+    "chiDay": 3,
+    "note": "1 chi on a kill, about 3 a day"
+  },
+  "inner-r3-00": {
+    "on": "own",
+    "per": {
+      "damage": "hit * 7 + crit * 7"
+    },
+    "axes": ["damage"],
+    "lane": "bonus",
+    "chi": 1,
+    "v": {
+      "fire": {
+        "damage": "2.5 * hit"
+      },
+      "metal": {
+        "support": "hit * allies * allyDpr * (2 / 20 / allyHit)"
+      },
+      "earth": {
+        "control": "hit * pFail * 0.5 * $ADV"
+      },
+      "light": {
+        "control": "hit * $ONE"
+      },
+      "water": {
+        "control": "0.05 * hit * enemyDpr"
+      },
+      "wood": {
+        "damage": "2.5 * hit"
+      },
+      "air": {
+        "mobility": "hit / 2"
+      },
+      "dark": {
+        "survivability": "hit * prof * $EFF * 0.5"
+      }
+    },
+    "note": "Lash: one melee attack with the bolt attack bonus; never beats a 3-bolt Action, so its value is the effect"
+  },
+  "inner-r3-01": {
+    "on": "rider",
+    "per": {
+      "control": "$P1 * 0.1 * $DPH"
+    },
+    "axes": ["control"],
+    "note": "-2 to its next attack roll: 2 / 20 of the damage of one hit (judge fix: it was a full $ONE, a disadvantage, plus a damage term the text does not have)"
+  },
+  "inner-r3-02": {
+    "on": "own",
+    "per": {},
+    "axes": ["control"],
+    "lane": "action",
+    "chi": 1,
+    "v": {
+      "fire": {
+        "control": "pFail * $DIS"
+      },
+      "metal": {
+        "control": "pFail * ($DIS + 0.1 * enemyDpr)"
+      },
+      "earth": {
+        "control": "pFail * 0.2 * enemyDpr"
+      },
+      "light": {
+        "control": "pFail * $BLINDED"
+      },
+      "water": {
+        "control": "pFail * $DIS"
+      },
+      "wood": {
+        "control": "pFail * $RESTRAINED"
+      },
+      "air": {
+        "control": "pFail * (0.5 * $ADV + 0.3 * $DIS)"
+      },
+      "dark": {
+        "control": "pFail * $DIS"
+      }
+    }
+  },
+  "inner-r3-03": {
+    "on": "ward",
+    "per": {
+      "survivability": "$HOY * $ONE"
+    },
+    "axes": ["survivability"],
+    "note": "disadvantage on the attacker's next attack roll"
+  },
+  "inner-r3-04": {
+    "on": "own",
+    "per": {
+      "survivability": "acValue"
+    },
+    "axes": ["survivability"],
+    "lane": "action",
+    "chi": 2,
+    "rounds": 3,
+    "v": {
+      "fire": {
+        "damage": "0.3 * 3.5 * $T2"
+      },
+      "metal": {
+        "survivability": "acValue"
+      },
+      "earth": {
+        "survivability": "0.5 * acValue"
+      },
+      "light": {
+        "control": "0.3 * $ONE"
+      },
+      "water": {
+        "control": "0.1 * enemyDpr"
+      },
+      "wood": {
+        "control": "0.1 * enemyDpr"
+      },
+      "air": {
+        "survivability": "0.5 * acValue"
+      },
+      "dark": {
+        "survivability": "0.5 * $DISYOU"
+      }
+    },
+    "note": "half cover: +2 AC against about half of the attacks"
+  },
+  "inner-r3-05": {
+    "on": "static",
+    "per": {
+      "utility": "1"
+    },
+    "axes": ["utility"],
+    "note": "initiative and passive Perception"
+  },
+  "inner-r3-06": {
+    "on": "static",
+    "per": {
+      "utility": "1"
+    },
+    "axes": ["utility"],
+    "v": {
+      "light": {
+        "utility": "0.5"
+      },
+      "water": {
+        "mobility": "2"
+      },
+      "air": {
+        "utility": "0.5"
+      }
+    },
+    "note": "Attune: a sense for 10 minutes"
+  },
+  "inner-r3-07": {
+    "on": "own",
+    "per": {
+      "support": "level * $EFF"
+    },
+    "axes": ["support"],
+    "lane": "free",
+    "uses": "long"
+  },
+  "inner-r3-08": {
+    "on": "own",
+    "per": {
+      "support": "(4.5 * (1 + (level >= 9)) + mod) * $EFF",
+      "survivability": "0.25 * (4.5 * (1 + (level >= 9)) + mod) * $EFF"
+    },
+    "axes": ["support"],
+    "lane": "bonus",
+    "chi": 1,
+    "v": {
+      "fire": {
+        "support": "0.01 * enemyDpr"
+      },
+      "metal": {
+        "support": "acValue"
+      },
+      "earth": {
+        "support": "prof * 0.75"
+      },
+      "light": {
+        "support": "0.02 * enemyDpr"
+      },
+      "water": {
+        "support": "0.02 * enemyDpr"
+      },
+      "wood": {
+        "support": "prof * $EFF"
+      },
+      "air": {
+        "support": "0.12 * $DPA"
+      },
+      "dark": {
+        "damage": "0.5 * (4.5 * (1 + (level >= 9)) + mod)"
+      }
+    },
+    "note": "Mend"
+  },
+  "inner-r3-09": {
+    "on": "ward",
+    "per": {
+      "support": "0.5 * acValue"
+    },
+    "axes": ["support"],
+    "note": "an ally +1 AC until my next turn"
+  },
+  "inner-r3-10": {
+    "on": "own",
+    "per": {},
+    "axes": ["support"],
+    "lane": "bonus",
+    "chi": 1,
+    "v": {
+      "fire": {
+        "support": "2.5 * allyHit"
+      },
+      "metal": {
+        "support": "acValue"
+      },
+      "earth": {
+        "support": "prof * 0.75"
+      },
+      "light": {
+        "support": "allyDpr * 2.5 / 20 / allyHit"
+      },
+      "water": {
+        "support": "0.03 * enemyDpr"
+      },
+      "wood": {
+        "support": "prof * $EFF"
+      },
+      "air": {
+        "support": "0.05 * enemyDpr"
+      },
+      "dark": {
+        "support": "2.5 * allyHit"
+      }
+    }
+  },
+  "inner-r3-11": {
+    "on": "static",
+    "per": {
+      "support": "0.12 * $DPA"
+    },
+    "axes": ["support"],
+    "note": "an ally moves 10 ft free: not the character's own movement, so support (as Evasive Ward's ally move), not mobility"
+  },
+  "inner-r3-12": {
+    "on": "static",
+    "per": {
+      "mobility": "1"
+    },
+    "axes": ["mobility"],
+    "v": {
+      "fire": {
+        "mobility": "1.5"
+      },
+      "metal": {
+        "mobility": "1.5"
+      },
+      "earth": {
+        "mobility": "1"
+      },
+      "light": {
+        "mobility": "1.5"
+      },
+      "water": {
+        "mobility": "1.5"
+      },
+      "wood": {
+        "mobility": "1.5"
+      },
+      "air": {
+        "mobility": "1"
+      },
+      "dark": {
+        "mobility": "1.5"
+      }
+    },
+    "note": "Slipstream: distance / 10 per use plus ignoring opportunity attacks (1), a 1-chi Bonus Action (Round M: no per-rest limit)"
+  },
+  "inner-r3-13": {
+    "on": "chassis",
+    "axes": ["mobility"],
+    "note": "+5 speed: chassis speed"
+  },
+  "inner-r3-14": {
+    "on": "own",
+    "per": {
+      "damage": "0.8 * (hit * 4.5 + crit * 4.5)"
+    },
+    "axes": ["damage"],
+    "lane": "bonus",
+    "chi": 2,
+    "rounds": 3,
+    "v": {
+      "fire": {
+        "damage": "0.8 * hit * 2.5 * 0.5"
+      },
+      "metal": {
+        "survivability": "0.2 * acValue"
+      },
+      "earth": {
+        "survivability": "0.1 * acValue"
+      },
+      "light": {
+        "support": "allyDpr * 2.5 / 20 / allyHit * 0.4"
+      },
+      "water": {
+        "control": "0.05 * enemyDpr"
+      },
+      "wood": {
+        "support": "0.05 * enemyDpr"
+      },
+      "air": {
+        "mobility": "0.5"
+      },
+      "dark": {
+        "damage": "0.1 * hit * 4.5"
+      }
+    },
+    "note": "Conjure: one servant, 1d6 at the bolt attack bonus"
+  },
+  "inner-r3-15": {
+    "on": "rider",
+    "per": {
+      "damage": "0.6 * $P1 * 2.5"
+    },
+    "axes": ["damage"]
+  },
+  "outer-fire-damage-b": {
+    "on": "rider",
+    "per": {
+      "damage": "2 * $P1 * $MULT"
+    },
+    "axes": ["damage"]
+  },
+  "outer-fire-damage-a": {
+    "on": "chassis",
+    "axes": ["damage"],
+    "note": "crit on 19-20: critMin"
+  },
+  "outer-fire-damage-e": {
+    "on": "rider",
+    "per": {
+      "control": "0.1 * $P2 * enemyDpr"
+    },
+    "axes": ["control", "damage"],
+    "note": "no Dash or Disengage"
+  },
+  "outer-fire-damage-d": {
+    "on": "chassis",
+    "axes": ["damage"],
+    "note": "Blast 3d6: dice in compile"
+  },
+  "outer-fire-damage-c": {
+    "on": "rider",
+    "per": {
+      "support": "if(attacks >= 3, prof * 0.75, 0)"
+    },
+    "axes": ["support", "damage"],
+    "note": "temp hp on 3+ bolts"
+  },
+  "outer-fire-damage-g": {
+    "on": "own",
+    "per": {
+      "damage": "$T2 * 18 * $SD"
+    },
+    "axes": ["damage"],
+    "lane": "action",
+    "chi": 3,
+    "v": {
+      "fire": {
+        "damage": "3.5 * pFail * 1.5"
+      },
+      "metal": {
+        "support": "pFail * allies * allyDpr * (2 / 20 / allyHit)"
+      },
+      "earth": {
+        "control": "pFail * 0.5 * $ADV"
+      },
+      "light": {
+        "control": "pFail * $BLINDED"
+      },
+      "water": {
+        "control": "pFail * $DIS"
+      },
+      "wood": {
+        "control": "pFail * $RESTRAINED"
+      },
+      "air": {
+        "control": "pFail * 0.1 * enemyDpr"
+      },
+      "dark": {
+        "control": "pFail * $DIS"
+      }
+    },
+    "note": "Cataclysm"
+  },
+  "outer-fire-damage-h": {
+    "on": "rider",
+    "per": {
+      "survivability": "0.2 * (prof + mod) * $EFF * $P1"
+    },
+    "axes": ["survivability", "damage"]
+  },
+  "outer-fire-damage-f": {
+    "on": "rider",
+    "per": {
+      "damage": "0.08 * action"
+    },
+    "axes": ["damage"]
+  },
+  "outer-metal-control-a": {
+    "on": "rider",
+    "per": {
+      "support": "$P1 * min(allies, 2) * allyPerAttack * (1 / 20 / allyHit)"
+    },
+    "axes": ["support", "control"]
+  },
+  "outer-metal-control-b": {
+    "on": "blast",
+    "per": {
+      "control": "T * pFail * 0.1 * enemyDpr"
+    },
+    "axes": ["control"]
+  },
+  "outer-metal-control-c": {
+    "on": "rider",
+    "per": {
+      "damage": "0.05 * action",
+      "control": "0.02 * enemyDpr"
+    },
+    "axes": ["damage", "control"]
+  },
+  "outer-metal-control-d": {
+    "on": "rider",
+    "per": {
+      "control": "0.01 * enemyDpr"
+    },
+    "axes": ["control"]
+  },
+  "outer-metal-control-e": {
+    "on": "rider",
+    "per": {
+      "control": "$P2 * $ONE"
+    },
+    "axes": ["control"]
+  },
+  "outer-metal-control-f": {
+    "on": "own",
+    "per": {},
+    "axes": ["control"],
+    "lane": "action",
+    "chi": 2,
+    "rounds": 3,
+    "v": {
+      "fire": {
+        "control": "pFail * $T3 * $DIS * 0.8"
+      },
+      "metal": {
+        "control": "pFail * $T3 * 0.1 * enemyDpr * 0.8"
+      },
+      "earth": {
+        "control": "pFail * $T3 * 0.2 * enemyDpr * 0.8"
+      },
+      "light": {
+        "control": "pFail * $T3 * $BLINDED * 0.8"
+      },
+      "water": {
+        "control": "pFail * $T3 * $DIS * 0.8"
+      },
+      "wood": {
+        "control": "pFail * $T3 * $RESTRAINED * 0.8"
+      },
+      "air": {
+        "control": "pFail * $T3 * 0.5 * $ADV"
+      },
+      "dark": {
+        "control": "pFail * $T3 * $BLINDED * 0.8"
+      }
+    },
+    "note": "Constrict"
+  },
+  "outer-metal-control-g": {
+    "on": "blast",
+    "per": {
+      "control": "0.05 * enemyDpr"
+    },
+    "axes": ["control"]
+  },
+  "outer-earth-defense-a": {
+    "on": "rider",
+    "per": {
+      "control": "$P1 * 0.028 * enemyDpr"
+    },
+    "axes": ["survivability", "control"],
+    "note": "+1 AC unarmored: derived. Round L: the first bolt that hits each turn also reduces the creature's speed by 10 ft until the start of your next turn (Hit and Run convention, 0.06)"
+  },
+  "outer-earth-defense-b": {
+    "on": "static",
+    "per": {
+      "survivability": "acValue * 0.5"
+    },
+    "axes": ["survivability"]
+  },
+  "outer-earth-defense-c": {
+    "on": "ward",
+    "per": {
+      "damage": "$HOY * prof * 0.6"
+    },
+    "axes": ["damage", "survivability"]
+  },
+  "outer-earth-defense-d": {
+    "on": "own",
+    "per": {
+      "survivability": "$WARDF",
+      "support": "0"
+    },
+    "axes": ["survivability"],
+    "lane": "reaction",
+    "uses": "short",
+    "note": "free Ward once per short rest"
+  },
+  "outer-earth-defense-e": {
+    "on": "own",
+    "per": {
+      "survivability": "0.25 * hp"
+    },
+    "axes": ["survivability"],
+    "lane": "free",
+    "uses": "long"
+  },
+  "outer-earth-defense-f": {
+    "on": "body",
+    "per": {
+      "survivability": "level / 3"
+    },
+    "axes": ["survivability"]
+  },
+  "outer-earth-defense-g": {
+    "on": "own",
+    "per": {
+      "survivability": "0.1 * incoming",
+      "support": "0.05 * incoming * allies"
+    },
+    "axes": ["survivability"],
+    "lane": "action",
+    "chi": 3,
+    "rounds": 3,
+    "v": {
+      "fire": {
+        "damage": "3.5 * 0.5"
+      },
+      "metal": {
+        "survivability": "2 * acValue"
+      },
+      "earth": {
+        "survivability": "10 / 3"
+      },
+      "light": {
+        "survivability": "0.03 * incoming"
+      },
+      "water": {
+        "survivability": "0.05 * incoming"
+      },
+      "wood": {
+        "support": "allies * 2.5 * $EFF * 0.5"
+      },
+      "air": {
+        "survivability": "0.1 * incoming * 0.5"
+      },
+      "dark": {
+        "survivability": "0.2 * $DISYOU"
+      }
+    },
+    "note": "Bastion"
+  },
+  "outer-earth-defense-h": {
+    "on": "own",
+    "per": {
+      "survivability": "$WARDF * 0.5"
+    },
+    "axes": ["survivability"],
+    "lane": "free",
+    "chi": 1,
+    "note": "second Ward each round"
+  },
+  "outer-light-utility-a": {
+    "on": "static",
+    "per": {
+      "utility": "0.5"
+    },
+    "axes": ["utility"]
+  },
+  "outer-light-utility-b": {
+    "on": "static",
+    "per": {
+      "utility": "0.5"
+    },
+    "axes": ["utility"]
+  },
+  "outer-light-utility-c": {
+    "on": "chassis",
+    "axes": ["damage", "utility"],
+    "chiDay": 3
+  },
+  "outer-light-utility-d": {
+    "on": "static",
+    "per": {
+      "utility": "0.5"
+    },
+    "axes": ["utility"]
+  },
+  "outer-light-utility-e": {
+    "on": "static",
+    "per": {
+      "utility": "0.5"
+    },
+    "axes": ["utility"]
+  },
+  "outer-light-utility-f": {
+    "on": "static",
+    "per": {
+      "utility": "1"
+    },
+    "axes": ["utility"],
+    "v": {
+      "fire": {
+        "utility": "0.5"
+      },
+      "metal": {
+        "utility": "0.5"
+      },
+      "earth": {
+        "utility": "0.25"
+      },
+      "light": {
+        "utility": "0.5"
+      },
+      "water": {
+        "utility": "1.5",
+        "mobility": "1"
+      },
+      "wood": {
+        "utility": "0.5"
+      },
+      "air": {
+        "utility": "0.5",
+        "mobility": "1"
+      },
+      "dark": {
+        "utility": "1"
+      }
+    },
+    "note": "Resonance: a 1-hour gift to five allies"
+  },
+  "outer-light-utility-g": {
+    "on": "chassis",
+    "axes": ["damage", "utility"],
+    "chiDay": 8,
+    "note": "the first bonus bolt each turn is free"
+  },
+  "outer-water-healing-a": {
+    "on": "static",
+    "per": {
+      "utility": "0.5",
+      "support": "0.005 * enemyDpr"
+    },
+    "axes": ["utility", "support"]
+  },
+  "outer-water-healing-b": {
+    "on": "static",
+    "per": {
+      "survivability": "0.2 * prof"
+    },
+    "axes": ["survivability", "support"]
+  },
+  "outer-water-healing-c": {
+    "on": "rider",
+    "per": {
+      "support": "$P1 * 0.5 * prof * $EFF"
+    },
+    "axes": ["support"]
+  },
+  "outer-water-healing-d": {
+    "on": "ward",
+    "per": {
+      "support": "0.03 * enemyDpr"
+    },
+    "axes": ["support"]
+  },
+  "outer-water-healing-e": {
+    "on": "chassis",
+    "axes": ["damage", "support"],
+    "chiDayM": 0.1667,
+    "note": "short rest to two thirds"
+  },
+  "outer-water-healing-f": {
+    "on": "own",
+    "per": {
+      "support": "2 * 3.5 * (1 + (level >= 11)) * $EFF"
+    },
+    "axes": ["support"],
+    "lane": "action",
+    "chi": 1,
+    "from": 5
+  },
+  "outer-water-healing-g": {
+    "on": "own",
+    "per": {
+      "support": "min(allies, 2) * (4.5 * (1 + (level >= 11) + (level >= 15) + (level >= 19)) + mod) * $EFF"
+    },
+    "axes": ["support"],
+    "lane": "action",
+    "chi": 2,
+    "v": {
+      "fire": {
+        "support": "min(allies, 2) * (0.04 * enemyDpr)"
+      },
+      "metal": {
+        "support": "min(allies, 2) * (0.04 * enemyDpr)"
+      },
+      "earth": {
+        "support": "min(allies, 2) * (0.04 * enemyDpr)"
+      },
+      "light": {
+        "support": "min(allies, 2) * (0.04 * enemyDpr)"
+      },
+      "water": {
+        "support": "min(allies, 2) * (0.04 * enemyDpr)"
+      },
+      "wood": {
+        "support": "min(allies, 2) * (2.5 * $EFF * 0.5)"
+      },
+      "air": {
+        "support": "min(allies, 2) * (0.04 * enemyDpr)"
+      },
+      "dark": {
+        "support": "min(allies, 2) * (prof * 0.3)"
+      }
+    },
+    "note": "Restoration: up to two creatures each heal and can end one condition (owner decision 2026-11-22)"
+  },
+  "outer-water-healing-h": {
+    "on": "body",
+    "per": {
+      "survivability": "level * $EFF / 3",
+      "support": "0"
+    },
+    "axes": ["survivability", "support"]
+  },
+  "outer-wood-support-a": {
+    "on": "rider",
+    "per": {
+      "support": "$P1 * allyPerAttack * advGain",
+      "control": "0.1 * enemyDpr * $P1"
+    },
+    "axes": ["support"]
+  },
+  "outer-wood-support-b": {
+    "on": "ward",
+    "per": {
+      "support": "0.2 * $WARDS"
+    },
+    "axes": ["support"],
+    "note": "the Ward protects allies within 10 ft: 0.6 of the ally Ward in all (0.4 from the base Ward); judge fix: restored from 0.1"
+  },
+  "outer-wood-support-c": {
+    "on": "blast",
+    "per": {
+      "control": "0.06 * T * pFail * enemyDpr"
+    },
+    "axes": ["control", "support"]
+  },
+  "outer-wood-support-d": {
+    "on": "static",
+    "per": {
+      "utility": "0.5"
+    },
+    "axes": ["utility", "support"]
+  },
+  "outer-wood-support-e": {
+    "on": "body",
+    "per": {
+      "support": "allies * prof * 0.05 * enemyDpr * 0.25"
+    },
+    "axes": ["support"]
+  },
+  "outer-wood-support-f": {
+    "on": "own",
+    "per": {},
+    "axes": ["support"],
+    "lane": "action",
+    "chi": 2,
+    "rounds": 3,
+    "v": {
+      "fire": {
+        "support": "allies * 2.5 * allyHit * 0.7"
+      },
+      "metal": {
+        "support": "allies * acValue * 0.5"
+      },
+      "earth": {
+        "support": "allies * 2 * prof / 3 * 0.75"
+      },
+      "light": {
+        "support": "allies * allyDpr * (1 / 20 / allyHit)"
+      },
+      "water": {
+        "support": "0.03 * allies * enemyDpr"
+      },
+      "wood": {
+        "support": "allies * 2 * $EFF"
+      },
+      "air": {
+        "support": "0.012 * allies * enemyDpr"
+      },
+      "dark": {
+        "support": "allies * 2.5 * allyHit * 0.5"
+      }
+    },
+    "note": "Banner"
+  },
+  "outer-wood-support-g": {
+    "on": "own",
+    "per": {
+      "support": "0.15 * hp"
+    },
+    "axes": ["support"],
+    "lane": "free",
+    "uses": "long"
+  },
+  "outer-air-mobility-a": {
+    "on": "static",
+    "per": {
+      "mobility": "0",
+      "utility": "0.25"
+    },
+    "axes": ["mobility", "utility"]
+  },
+  "outer-air-mobility-b": {
+    "on": "rider",
+    "per": {
+      "control": "0.06 * enemyDpr * $P1"
+    },
+    "axes": ["mobility", "control"],
+    "note": "Hit and Run: speed -10 ft (a third of a speed of 30, 0.06 of an enemy round, Guiding Bolt convention: halved 0.12) once per turn; the no-opportunity-attack clause is not valued (it is a mobility freedom already inside Stride)"
+  },
+  "outer-air-mobility-c": {
+    "on": "static",
+    "per": {
+      "mobility": "0.4"
+    },
+    "axes": ["mobility"]
+  },
+  "outer-air-mobility-d": {
+    "on": "static",
+    "per": {
+      "support": "0.12 * $DPA * $HOY"
+    },
+    "axes": ["mobility", "support"],
+    "note": "Evasive Ward: only the protected ally moves, 10 ft (MOVE 0.12 of a hit); you no longer move"
+  },
+  "outer-air-mobility-e": {
+    "on": "static",
+    "per": {
+      "mobility": "0.3",
+      "survivability": "0.03 * incoming"
+    },
+    "axes": ["mobility"]
+  },
+  "outer-air-mobility-f": {
+    "on": "static",
+    "per": {
+      "mobility": "0.3"
+    },
+    "axes": ["mobility"],
+    "from": 14
+  },
+  "outer-air-mobility-g": {
+    "on": "static",
+    "per": {
+      "mobility": "0.5"
+    },
+    "axes": ["mobility"],
+    "v": {
+      "fire": {
+        "mobility": "1.5"
+      },
+      "metal": {
+        "mobility": "1.25"
+      },
+      "earth": {
+        "mobility": "1"
+      },
+      "light": {
+        "mobility": "1.5"
+      },
+      "water": {
+        "mobility": "1"
+      },
+      "wood": {
+        "mobility": "1"
+      },
+      "air": {
+        "mobility": "1.5"
+      },
+      "dark": {
+        "mobility": "1.5"
+      }
+    },
+    "note": "Windrunner (Air: Storm Run fly 10 ft, half of the 20-ft fly 1.5)"
+  },
+  "outer-air-mobility-h": {
+    "on": "static",
+    "per": {
+      "mobility": "0.5"
+    },
+    "axes": ["mobility"]
+  },
+  "outer-dark-summoning-a": {
+    "on": "static",
+    "per": {
+      "damage": "0.1 * (hit * 4.5 + crit * 4.5)"
+    },
+    "axes": ["damage"]
+  },
+  "outer-dark-summoning-b": {
+    "on": "rider",
+    "per": {
+      "damage": "0.5 * $P1 * 3.5"
+    },
+    "axes": ["damage"]
+  },
+  "outer-dark-summoning-c": {
+    "on": "blast",
+    "per": {
+      "damage": "T * pFail * 0.5 * prof",
+      "survivability": "pFail * 0.5 * prof * $HOY"
+    },
+    "axes": ["damage", "survivability"]
+  },
+  "outer-dark-summoning-d": {
+    "on": "static",
+    "per": {
+      "damage": "hit * prof * 0.8"
+    },
+    "axes": ["damage"]
+  },
+  "outer-dark-summoning-e": {
+    "on": "body",
+    "per": {
+      "survivability": "level / 3 * 0.5"
+    },
+    "axes": ["survivability", "damage"]
+  },
+  "outer-dark-summoning-f": {
+    "on": "own",
+    "per": {
+      "damage": "2 * (hit + crit) * 4.5 * 0.67"
+    },
+    "axes": ["damage"],
+    "lane": "bonus",
+    "chi": 3,
+    "rounds": 3,
+    "v": {
+      "fire": {
+        "damage": "2 * hit * 3.5 * 0.5"
+      },
+      "metal": {
+        "survivability": "0.2 * acValue"
+      },
+      "earth": {
+        "survivability": "0.1 * acValue"
+      },
+      "light": {
+        "support": "allyDpr * 2.5 / 20 / allyHit * 0.5"
+      },
+      "water": {
+        "control": "0.05 * enemyDpr"
+      },
+      "wood": {
+        "support": "0.05 * enemyDpr"
+      },
+      "air": {
+        "mobility": "0.5"
+      },
+      "dark": {
+        "damage": "0.15 * hit * 4.5"
+      }
+    },
+    "note": "Legion"
+  },
+  "outer-dark-summoning-g": {
+    "on": "static",
+    "per": {
+      "damage": "0.3 * 2 * prof * 0.5"
+    },
+    "axes": ["damage"]
+  },
+  "element-ring-fire-1": {
+    "on": "rider",
+    "per": {
+      "damage": "$P1 * ceil(prof / 2) * (max(T - 1, 0) + 0.2)"
+    },
+    "axes": ["damage"]
+  },
+  "element-ring-fire-2": {
+    "on": "ward",
+    "per": {
+      "survivability": "$DISYOU",
+      "support": "0.4 * $DISYOU"
+    },
+    "axes": ["survivability", "support"]
+  },
+  "element-ring-fire-3": {
+    "on": "blast",
+    "per": {
+      "damage": "0.1 * 7 * $T2 * $SD",
+      "utility": "0.5"
+    },
+    "axes": ["damage"]
+  },
+  "element-ring-fire-4": {
+    "on": "body",
+    "per": {
+      "damage": "0.05 * action"
+    },
+    "axes": ["damage"]
+  },
+  "element-fire-flame-0": {
+    "on": "rider",
+    "uses": "short",
+    "per": {
+      "damage": "$P1 * pFail * 2.5 * $T3 * 1.5"
+    },
+    "axes": ["damage"]
+  },
+  "element-fire-flame-1": {
+    "on": "rider",
+    "per": {
+      "damage": "if(T >= 2, 0.5 * $P1 * (4.5 * $MULT + if(level >= 14, prof, 0)), 0.15 * $P1 * 4.5)"
+    },
+    "axes": ["damage"]
+  },
+  "element-fire-flame-2": {
+    "on": "own",
+    "per": {
+      "damage": "$HITS * 3.5 * $MULT"
+    },
+    "axes": ["damage"],
+    "lane": "free",
+    "uses": "long"
+  },
+  "element-fire-flame-3": {
+    "on": "own",
+    "per": {
+      "damage": "$T3 * 42 * $SD"
+    },
+    "axes": ["damage"],
+    "lane": "action",
+    "uses": "long"
+  },
+  "element-fire-flame-4": {
+    "on": "blast",
+    "per": {
+      "damage": "level / 6 * $T3 * pFail * 2"
+    },
+    "axes": ["damage"]
+  },
+  "element-fire-flame-5": {
+    "on": "ward",
+    "per": {
+      "damage": "$HOY * 0.25 * min($WARD, $DPA) * 0.7"
+    },
+    "axes": ["damage"]
+  },
+  "element-fire-flame-6": {
+    "on": "static",
+    "per": {
+      "utility": "2.5"
+    },
+    "axes": ["utility"]
+  },
+  "element-fire-flame-7": {
+    "on": "body",
+    "per": {
+      "damage": "$T2 * 7 * 0.7"
+    },
+    "axes": ["damage"]
+  },
+  "element-fire-flame-8": {
+    "on": "body",
+    "per": {
+      "survivability": "level * $EFF / 6"
+    },
+    "axes": ["survivability"],
+    "note": "once per long rest: 3 x level hit points once in six fights, spread over the three rounds of Body (judge fix: it was 0.5 x level x EFF every round of every Body)"
+  },
+  "element-ring-metal-1": {
+    "on": "rider",
+    "per": {
+      "damage": "(1 - hit) * hit * strike"
+    },
+    "axes": ["damage"]
+  },
+  "element-ring-metal-2": {
+    "on": "ward",
+    "per": {
+      "survivability": "$HOY * acValue * 0.6"
+    },
+    "axes": ["survivability"]
+  },
+  "element-ring-metal-3": {
+    "on": "blast",
+    "per": {
+      "damage": "3.5 * $T3 * pFail",
+      "utility": "0.5"
+    },
+    "axes": ["damage"]
+  },
+  "element-ring-metal-4": {
+    "on": "body",
+    "per": {
+      "survivability": "2 * acValue"
+    },
+    "axes": ["survivability"]
+  },
+  "element-metal-blade-0": {
+    "on": "rider",
+    "per": {
+      "control": "$P1 * pFail * 0.2 * enemyDpr"
+    },
+    "axes": ["control"]
+  },
+  "element-metal-blade-1": {
+    "on": "own",
+    "per": {
+      "damage": "(attacks + 1) * strike"
+    },
+    "axes": ["damage"],
+    "lane": "action",
+    "chi": 2
+  },
+  "element-metal-blade-2": {
+    "on": "rider",
+    "per": {
+      "control": "$P1 * pFail * $BLINDED * 1.3"
+    },
+    "axes": ["control"],
+    "uses": "short"
+  },
+  "element-metal-blade-3": {
+    "on": "own",
+    "per": {
+      "damage": "$T3 * 27 * $SD + pFail * 5 * $T3 * 1.5"
+    },
+    "axes": ["damage"],
+    "lane": "action",
+    "uses": "short"
+  },
+  "element-metal-blade-4": {
+    "on": "blast",
+    "per": {
+      "support": "pFail * allies * allyDpr * (3 / 20 / allyHit)",
+      "damage": "pFail * 0.3 * strike"
+    },
+    "axes": ["support"]
+  },
+  "element-metal-blade-5": {
+    "on": "ward",
+    "per": {
+      "damage": "$HOY * strike"
+    },
+    "axes": ["damage"]
+  },
+  "element-metal-blade-6": {
+    "on": "static",
+    "per": {
+      "utility": "2.5"
+    },
+    "axes": ["utility"]
+  },
+  "element-metal-blade-7": {
+    "on": "body",
+    "per": {
+      "survivability": "max(0, 18 - selfAc) * acValue"
+    },
+    "axes": ["survivability"]
+  },
+  "element-metal-blade-8": {
+    "on": "body",
+    "per": {
+      "survivability": "level * 2 / 3"
+    },
+    "axes": ["survivability"]
+  },
+  "element-ring-earth-1": {
+    "on": "rider",
+    "uses": "short",
+    "per": {
+      "control": "$P1 * pFail * 0.5 * $ADV"
+    },
+    "axes": ["control"]
+  },
+  "element-ring-earth-2": {
+    "on": "ward",
+    "per": {
+      "survivability": "0.03 * incoming"
+    },
+    "axes": ["survivability"]
+  },
+  "element-ring-earth-3": {
+    "on": "blast",
+    "per": {
+      "control": "$T3 * pFail * 0.5 * $ADV * 0.5",
+      "utility": "0.5"
+    },
+    "axes": ["control"]
+  },
+  "element-ring-earth-4": {
+    "on": "body",
+    "per": {
+      "survivability": "0.05 * incoming"
+    },
+    "axes": ["survivability"]
+  },
+  "element-earth-mountain-0": {
+    "on": "rider",
+    "uses": "short",
+    "per": {
+      "control": "$P1 * pFail * 0.5 * $ADV * 0.35"
+    },
+    "axes": ["control"]
+  },
+  "element-earth-mountain-1": {
+    "on": "rider",
+    "per": {
+      "damage": "4.5 * $MULT * $P1"
+    },
+    "axes": ["damage"]
+  },
+  "element-earth-mountain-2": {
+    "on": "rider",
+    "per": {
+      "control": "$P1 * pFail * $RESTRAINED * 2"
+    },
+    "axes": ["control"],
+    "uses": "long"
+  },
+  "element-earth-mountain-3": {
+    "on": "own",
+    "per": {
+      "damage": "$T3 * 33 * $SD"
+    },
+    "axes": ["damage"],
+    "lane": "action",
+    "uses": "long"
+  },
+  "element-earth-mountain-4": {
+    "on": "blast",
+    "per": {
+      "damage": "T * pFail * 7",
+      "control": "pFail * T * 0.2 * enemyDpr"
+    },
+    "axes": ["damage"]
+  },
+  "element-earth-mountain-5": {
+    "on": "ward",
+    "per": {
+      "survivability": "$HOY * (min($WARD + 3 * level, $DPA) - min($WARD, $DPA))"
+    },
+    "axes": ["survivability"]
+  },
+  "element-earth-mountain-6": {
+    "on": "static",
+    "per": {
+      "utility": "2.5"
+    },
+    "axes": ["utility"]
+  },
+  "element-earth-mountain-7": {
+    "on": "static",
+    "per": {
+      "mobility": "1.5"
+    },
+    "axes": ["mobility"],
+    "from": 14
+  },
+  "element-earth-mountain-8": {
+    "on": "body",
+    "per": {
+      "survivability": "$HOY * min(level, $DPA)"
+    },
+    "axes": ["survivability"]
+  },
+  "element-ring-light-1": {
+    "on": "rider",
+    "per": {
+      "damage": "0.5 * prof * $P1"
+    },
+    "axes": ["damage"]
+  },
+  "element-ring-light-2": {
+    "on": "ward",
+    "per": {
+      "control": "pFail * $ONE",
+      "survivability": "pFail * $DISYOU"
+    },
+    "axes": ["control", "survivability"]
+  },
+  "element-ring-light-3": {
+    "on": "blast",
+    "per": {
+      "control": "T * pFail * $ONE",
+      "utility": "0.5"
+    },
+    "axes": ["control"]
+  },
+  "element-ring-light-4": {
+    "on": "static",
+    "per": {
+      "mobility": "2.25"
+    },
+    "axes": ["mobility"],
+    "from": 14,
+    "note": "Radiant Body: 15 ft teleport a round while in Body: 4.5 points, counted at half (Body-only mobility convention: Stormborne, Tremor Body); final audit 2: it was 1.5"
+  },
+  "element-light-sun-0": {
+    "on": "rider",
+    "per": {
+      "control": "$P3 * pFail * $ONE"
+    },
+    "axes": ["control"]
+  },
+  "element-light-sun-1": {
+    "on": "rider",
+    "per": {
+      "damage": "7 * 0.6 * $P1"
+    },
+    "axes": ["damage"]
+  },
+  "element-light-sun-2": {
+    "on": "own",
+    "per": {
+      "damage": "$T3 * 3 * level"
+    },
+    "axes": ["damage"],
+    "lane": "free",
+    "uses": "long"
+  },
+  "element-light-sun-3": {
+    "on": "own",
+    "per": {
+      "damage": "$T3 * 28 * $SD",
+      "control": "$T3 * pFail * $BLINDED"
+    },
+    "axes": ["damage"],
+    "lane": "bonus",
+    "uses": "long"
+  },
+  "element-light-sun-4": {
+    "on": "blast",
+    "per": {
+      "control": "0.05 * enemyDpr",
+      "utility": "0.5"
+    },
+    "axes": ["control"]
+  },
+  "element-light-sun-5": {
+    "on": "ward",
+    "per": {
+      "survivability": "level * 0.5 * $HOY"
+    },
+    "axes": ["survivability"]
+  },
+  "element-light-sun-6": {
+    "on": "static",
+    "per": {
+      "utility": "2.5"
+    },
+    "axes": ["utility"]
+  },
+  "element-light-sun-7": {
+    "on": "body",
+    "per": {
+      "support": "allies * allyDpr * (3.5 / 20 / allyHit)"
+    },
+    "axes": ["support"],
+    "note": "Radiant Aura: allies of your choice add 1d6 to attack rolls and saving throws (the Bless convention: the die on every ally attack, saves not valued); owner decision 2026-11-22"
+  },
+  "element-light-sun-8": {
+    "on": "body",
+    "per": {
+      "survivability": "0.05 * incoming"
+    },
+    "axes": ["survivability"]
+  },
+  "element-ring-water-1": {
+    "on": "rider",
+    "per": {
+      "damage": "floor(prof / 2) * min(1, max(0, $HITS - $P1))"
+    },
+    "axes": ["damage"]
+  },
+  "element-ring-water-2": {
+    "on": "ward",
+    "per": {
+      "damage": "$HOY * prof"
+    },
+    "axes": ["damage"]
+  },
+  "element-ring-water-3": {
+    "on": "blast",
+    "per": {
+      "control": "T * pFail * 0.15 * enemyDpr",
+      "utility": "0.5"
+    },
+    "axes": ["control"]
+  },
+  "element-ring-water-4": {
+    "on": "body",
+    "per": {
+      "survivability": "0.05 * incoming"
+    },
+    "axes": ["survivability"]
+  },
+  "element-water-wave-0": {
+    "on": "rider",
+    "per": {
+      "control": "$P2 * pFail * $RESTRAINED"
+    },
+    "axes": ["control"],
+    "uses": "short"
+  },
+  "element-water-wave-1": {
+    "on": "rider",
+    "per": {
+      "support": "2.25 * hit * $EFF"
+    },
+    "axes": ["support"]
+  },
+  "element-water-wave-2": {
+    "on": "own",
+    "per": {
+      "damage": "$HITS * 3.5 * $MULT"
+    },
+    "axes": ["damage"],
+    "lane": "bonus",
+    "uses": "long",
+    "rounds": 3
+  },
+  "element-water-wave-3": {
+    "on": "own",
+    "per": {
+      "damage": "$T3 * 18 * $SD",
+      "control": "pFail * $T3 * $RESTRAINED"
+    },
+    "axes": ["damage"],
+    "lane": "action",
+    "uses": "long",
+    "rounds": 2
+  },
+  "element-water-wave-4": {
+    "on": "blast",
+    "per": {
+      "damage": "T * pFail * 3.5"
+    },
+    "axes": ["damage"]
+  },
+  "element-water-wave-5": {
+    "on": "ward",
+    "per": {
+      "survivability": "0.5 * $DISYOU + 0.03 * incoming"
+    },
+    "axes": ["survivability"]
+  },
+  "element-water-wave-6": {
+    "on": "static",
+    "per": {
+      "utility": "2.5"
+    },
+    "axes": ["utility"]
+  },
+  "element-water-wave-7": {
+    "on": "static",
+    "per": {
+      "mobility": "1.5"
+    },
+    "axes": ["mobility"],
+    "from": 14
+  },
+  "element-water-wave-8": {
+    "on": "body",
+    "per": {
+      "support": "allies * prof * $EFF"
+    },
+    "axes": ["support"]
+  },
+  "element-ring-wood-1": {
+    "on": "rider",
+    "per": {
+      "damage": "$P1 * 2.5 * 1.5"
+    },
+    "axes": ["damage"]
+  },
+  "element-ring-wood-2": {
+    "on": "ward",
+    "per": {
+      "damage": "$HOY * prof"
+    },
+    "axes": ["damage"]
+  },
+  "element-ring-wood-3": {
+    "on": "blast",
+    "per": {
+      "control": "T * pFail * $ONE",
+      "utility": "0.5"
+    },
+    "axes": ["control"]
+  },
+  "element-ring-wood-4": {
+    "on": "body",
+    "per": {
+      "damage": "0.5 * hitsTaken * 4.5"
+    },
+    "axes": ["damage"]
+  },
+  "element-wood-tree-0": {
+    "on": "rider",
+    "per": {
+      "control": "0.2 * $P2 * pFail * enemyDpr"
+    },
+    "axes": ["control"]
+  },
+  "element-wood-tree-1": {
+    "on": "rider",
+    "uses": "short",
+    "per": {
+      "control": "$P1 * pFail * $DIS"
+    },
+    "axes": ["control"]
+  },
+  "element-wood-tree-2": {
+    "on": "rider",
+    "per": {
+      "damage": "$P1 * 21 * $SD",
+      "control": "$P1 * pFail * 0.2 * enemyDpr"
+    },
+    "axes": ["damage"],
+    "uses": "long"
+  },
+  "element-wood-tree-3": {
+    "on": "own",
+    "per": {
+      "control": "pFail * $T3 * 0.2 * enemyDpr",
+      "damage": "pFail * 14 * $T3"
+    },
+    "axes": ["control"],
+    "lane": "action",
+    "uses": "long",
+    "rounds": 3
+  },
+  "element-wood-tree-4": {
+    "on": "blast",
+    "per": {
+      "support": "2 * 4.5 * $EFF"
+    },
+    "axes": ["support"]
+  },
+  "element-wood-tree-5": {
+    "on": "ward",
+    "per": {
+      "survivability": "0.5 * min($WARD, $DPA) * $HOY * $EFF"
+    },
+    "axes": ["survivability"]
+  },
+  "element-wood-tree-6": {
+    "on": "static",
+    "per": {
+      "utility": "2.5"
+    },
+    "axes": ["utility"]
+  },
+  "element-wood-tree-7": {
+    "on": "body",
+    "per": {
+      "survivability": "10 * $EFF"
+    },
+    "axes": ["survivability"]
+  },
+  "element-wood-tree-8": {
+    "on": "body",
+    "per": {
+      "damage": "4.5 * $T2 * 0.7",
+      "control": "0.1 * enemyDpr"
+    },
+    "axes": ["damage"]
+  },
+  "element-ring-air-1": {
+    "on": "rider",
+    "per": {
+      "control": "$P1 * 0.05 * enemyDpr"
+    },
+    "axes": ["control"]
+  },
+  "element-ring-air-2": {
+    "on": "static",
+    "per": {
+      "mobility": "0.25",
+      "support": "0.06 * $DPA * $HOY",
+      "survivability": "0.02 * incoming"
+    },
+    "axes": ["mobility"]
+  },
+  "element-ring-air-3": {
+    "on": "blast",
+    "per": {
+      "control": "T * pFail * 0.05 * enemyDpr",
+      "utility": "0.5"
+    },
+    "axes": ["control"]
+  },
+  "element-ring-air-4": {
+    "on": "body",
+    "per": {
+      "damage": "0.03 * action"
+    },
+    "axes": ["damage"]
+  },
+  "element-air-wind-0": {
+    "on": "rider",
+    "per": {
+      "damage": "if(T >= 2, min(2, T - 1) * $P1 * 4.5 * $MULT, 0.2 * $P1 * 4.5 * $MULT)"
+    },
+    "axes": ["damage"]
+  },
+  "element-air-wind-1": {
+    "on": "static",
+    "uses": "short",
+    "per": {
+      "mobility": "1"
+    },
+    "axes": ["mobility"],
+    "note": "Stormstep: teleport 10 ft once per short rest = 1 point a use, halved by the use limit like Slipstream (judge fix: the use limit was not applied)"
+  },
+  "element-air-wind-2": {
+    "on": "rider",
+    "per": {
+      "damage": "27 * $P1"
+    },
+    "axes": ["damage"],
+    "uses": "short"
+  },
+  "element-air-wind-3": {
+    "on": "own",
+    "per": {
+      "damage": "$T3 * 35 * $SD",
+      "control": "pFail * $T3 * $BLINDED"
+    },
+    "axes": ["damage"],
+    "lane": "action",
+    "uses": "long"
+  },
+  "element-air-wind-4": {
+    "on": "blast",
+    "per": {
+      "damage": "T * pFail * 9",
+      "control": "T * pFail * 0.3 * $ADV"
+    },
+    "axes": ["damage"]
+  },
+  "element-air-wind-5": {
+    "on": "ward",
+    "per": {
+      "survivability": "0.25 * $HOY * $DPA",
+      "mobility": "0.75"
+    },
+    "axes": ["survivability", "mobility"],
+    "note": "Windshear: a melee attack misses outright (about half of them); once per combat, counted at half"
+  },
+  "element-air-wind-6": {
+    "on": "static",
+    "per": {
+      "utility": "2.5"
+    },
+    "axes": ["utility"]
+  },
+  "element-air-wind-7": {
+    "on": "static",
+    "per": {
+      "mobility": "1"
+    },
+    "axes": ["mobility"],
+    "from": 14
+  },
+  "element-air-wind-8": {
+    "on": "body",
+    "per": {
+      "survivability": "0.25 * enemyTotal * (enemyHit - enemyHit ^ 2)"
+    },
+    "axes": ["survivability"]
+  },
+  "element-ring-dark-1": {
+    "on": "rider",
+    "per": {
+      "control": "$P1 * 0.03 * enemyDpr"
+    },
+    "axes": ["control"]
+  },
+  "element-ring-dark-2": {
+    "on": "ward",
+    "per": {
+      "survivability": "$DISYOU"
+    },
+    "axes": ["survivability"]
+  },
+  "element-ring-dark-3": {
+    "on": "blast",
+    "per": {
+      "control": "T * pFail * $DIS",
+      "utility": "0.5"
+    },
+    "axes": ["control"]
+  },
+  "element-ring-dark-4": {
+    "on": "static",
+    "per": {
+      "mobility": "0.5"
+    },
+    "axes": ["mobility"],
+    "from": 14,
+    "note": "Umbral Body: through creatures and objects (1 point), Body only so half; final audit 2: it was 1"
+  },
+  "element-dark-crescent-0": {
+    "on": "rider",
+    "per": {
+      "damage": "0.5 * prof * $P1",
+      "survivability": "0.5 * prof * $P1 * $EFF"
+    },
+    "axes": ["damage"]
+  },
+  "element-dark-crescent-1": {
+    "on": "rider",
+    "per": {
+      "control": "$P1 * $ONE"
+    },
+    "axes": ["control"]
+  },
+  "element-dark-crescent-2": {
+    "on": "rider",
+    "per": {
+      "damage": "level * $P1"
+    },
+    "axes": ["damage"],
+    "uses": "short"
+  },
+  "element-dark-crescent-3": {
+    "on": "own",
+    "per": {
+      "damage": "$T3 * 4.5",
+      "control": "$T3 * pFail * $BLINDED"
+    },
+    "axes": ["damage"],
+    "lane": "bonus",
+    "uses": "short",
+    "rounds": 3
+  },
+  "element-dark-crescent-4": {
+    "on": "blast",
+    "per": {
+      "damage": "T * pFail * level * 0.5"
+    },
+    "axes": ["damage"]
+  },
+  "element-dark-crescent-5": {
+    "on": "ward",
+    "per": {
+      "survivability": "0.5 * $T3 * $DISYOU"
+    },
+    "axes": ["survivability"]
+  },
+  "element-dark-crescent-6": {
+    "on": "static",
+    "per": {
+      "utility": "2.5"
+    },
+    "axes": ["utility"]
+  },
+  "element-dark-crescent-7": {
+    "on": "static",
+    "per": {
+      "utility": "1"
+    },
+    "axes": ["utility"],
+    "from": 14
+  },
+  "element-dark-crescent-8": {
+    "on": "body",
+    "per": {
+      "survivability": "level * $EFF / 3"
+    },
+    "axes": ["survivability"]
+  }
+}

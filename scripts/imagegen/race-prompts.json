@@ -1,0 +1,528 @@
+{
+ "_note": "Prompts for ticket 19 race portraits (D&Diffusion3.0 Protogen, 512x640, 25 steps, cfg 8, DPM++ Karras, clip skip 2). 'nearest' = trained race the description starts from (null when the race itself is trained or is a plain description). 'seed' is the accepted seed.",
+ "size": "512x640",
+ "steps": 25,
+ "cfg": 8,
+ "races": [
+  {
+   "race": "Aarakocra",
+   "key": "aarakocra",
+   "prompt": "close-up face portrait of a aarakocra, humanoid bird-person with feathered face, hooked beak, bright plumage, yellow eyes, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": null
+  },
+  {
+   "race": "Aasimar",
+   "key": "aasimar",
+   "prompt": "close-up face portrait of a aasimar, human with glowing silver eyes, faint golden radiance, flawless skin, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": null
+  },
+  {
+   "race": "Autognome",
+   "key": "autognome",
+   "prompt": "close-up face portrait of a warforged, small clockwork robot gnome, brass plated face, round glowing lens eyes, gears, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": "warforged"
+  },
+  {
+   "race": "Bugbear",
+   "key": "bugbear",
+   "prompt": "close-up face portrait of a goblin, bugbear, large hairy brutish goblinoid, shaggy brown fur, wide flat nose, fangs, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": "goblin"
+  },
+  {
+   "race": "Bullywug",
+   "key": "bullywug",
+   "prompt": "close-up face portrait of a lizardfolk, bullywug, frog-headed humanoid, warty green skin, wide mouth, bulging eyes, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": "lizardfolk"
+  },
+  {
+   "race": "Centaur",
+   "key": "centaur",
+   "prompt": "close-up face portrait of a centaur, human face with strong features, wild mane hair, tan skin, horse ears, forest background, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": null
+  },
+  {
+   "race": "Changeling",
+   "key": "changeling",
+   "prompt": "close-up face portrait of a human, pale grey skin, featureless pale eyes, androgynous face, silver hair, subtle uncanny look, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": "human"
+  },
+  {
+   "race": "Deep Gnome",
+   "key": "deep-gnome",
+   "prompt": "close-up face portrait of a svirfneblin deep gnome, (grey stone-colored skin:1.4), bald, huge nose, small black eyes, grey beard, underground cavern, glowing crystals, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 10,
+   "nearest": "gnome"
+  },
+  {
+   "race": "Dhampir",
+   "key": "dhampir",
+   "prompt": "close-up face portrait of a human, pale vampire, fangs, pale skin, red eyes, dark hair, elegant, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": "human"
+  },
+  {
+   "race": "Dragonborn (Chromatic)",
+   "key": "dragonborn-chromatic",
+   "prompt": "close-up face portrait of a dragonborn, blue scales, reptilian dragon snout, horns, glowing eyes, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": null
+  },
+  {
+   "race": "Dragonborn (Gem)",
+   "key": "dragonborn-gem",
+   "prompt": "close-up face portrait of a dragonborn, crystalline purple scales like amethyst, dragon snout, horns, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": null
+  },
+  {
+   "race": "Dragonborn (Metallic)",
+   "key": "dragonborn-metallic",
+   "prompt": "close-up face portrait of a dragonborn, shining brass and gold metallic scales, dragon snout, horns, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": null
+  },
+  {
+   "race": "Duergar",
+   "key": "duergar",
+   "prompt": "close-up face portrait of a dwarf, grey-skinned duergar, bald, grey ashen skin, braided grey beard, cold stern eyes, underdark, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": "dwarf"
+  },
+  {
+   "race": "Dwarf",
+   "key": "dwarf",
+   "prompt": "close-up face portrait of a dwarf, old male dwarf, (long braided red beard:1.4), thick eyebrows, ruddy cheeks, iron helmet, broad nose, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 11,
+   "nearest": null
+  },
+  {
+   "race": "Fairy",
+   "key": "fairy",
+   "prompt": "close-up face portrait of a elf, tiny fairy, pointed ears, butterfly wings behind head, sparkling pixie dust, bright green hair, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": "elf"
+  },
+  {
+   "race": "Firbolg",
+   "key": "firbolg",
+   "prompt": "close-up face portrait of a firbolg, huge gentle giant-kin, blue-grey skin, large pointed nose, long ears, forest, leaves in hair, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": null
+  },
+  {
+   "race": "Genasi",
+   "key": "genasi",
+   "prompt": "close-up face portrait of a air_genasi, pale blue skin, white wind-swept hair, cloudy eyes, wisps of cloud, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": null
+  },
+  {
+   "race": "Giff",
+   "key": "giff",
+   "prompt": "close-up face portrait of a hippopotamus-headed humanoid, giff, grey hippo face, big snout, mustache, military, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": "minotaur"
+  },
+  {
+   "race": "Gnoll",
+   "key": "gnoll",
+   "prompt": "close-up face portrait of a hyena-headed humanoid, gnoll, spotted fur, dark muzzle, fangs, mane, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": "kobold"
+  },
+  {
+   "race": "Gnome",
+   "key": "gnome",
+   "prompt": "close-up face portrait of a gnome, cheerful, big nose, bright eyes, wild curly hair, spectacles, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": null
+  },
+  {
+   "race": "Gnome (Deep)",
+   "key": "gnome-deep",
+   "prompt": "close-up face portrait of a svirfneblin deep gnome, (grey stone-colored skin:1.4), bald head, large nose, pointed ears, tiny gem eyes, miner, underground cavern, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 9,
+   "nearest": "gnome"
+  },
+  {
+   "race": "Goblin",
+   "key": "goblin",
+   "prompt": "close-up face portrait of a goblin, green skin, large pointed ears, sharp teeth, yellow eyes, mischievous, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": null
+  },
+  {
+   "race": "Goblin (Dankwood)",
+   "key": "goblin-dankwood",
+   "prompt": "close-up face portrait of a goblin, mossy green skin, large pointed ears, sharp teeth, swamp, twigs in hair, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": "goblin"
+  },
+  {
+   "race": "Goliath",
+   "key": "goliath",
+   "prompt": "close-up face portrait of a goliath, tall muscular, grey stone-like skin with tattoo patterns, bald, strong jaw, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": null
+  },
+  {
+   "race": "Grimlock",
+   "key": "grimlock",
+   "prompt": "close-up face portrait of a (blind:1.3) humanoid grimlock, grey pale gaunt face, (no eyes:1.4), smooth skin where eyes should be, sharp teeth, bald, cave, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 10,
+   "nearest": "kobold"
+  },
+  {
+   "race": "Grung",
+   "key": "grung",
+   "prompt": "close-up face portrait of a frog-person, grung, small bright blue-green poison frog skin with orange spots, wide mouth, big eyes, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": "lizardfolk"
+  },
+  {
+   "race": "Hadozee",
+   "key": "hadozee",
+   "prompt": "close-up face portrait of a simian humanoid, hadozee, brown fur covered face, monkey features, expressive eyes, sailor, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": "tabaxi"
+  },
+  {
+   "race": "Half-Orc",
+   "key": "half-orc",
+   "prompt": "close-up face portrait of a orc, half-orc, grey-green skin, small lower tusks, strong jaw, black hair, scar, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": "orc"
+  },
+  {
+   "race": "Halfling",
+   "key": "halfling",
+   "prompt": "close-up face portrait of a halfling, youthful round friendly face, curly brown hair, rosy cheeks, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": null
+  },
+  {
+   "race": "Harengon",
+   "key": "harengon",
+   "prompt": "close-up face portrait of a tabaxi, harengon, rabbit-person, furry face, long rabbit ears, whiskers, pink nose, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": "tabaxi"
+  },
+  {
+   "race": "Hexblood",
+   "key": "hexblood",
+   "prompt": "close-up face portrait of a human, hag-touched, one glowing green eye, sallow skin, wild dark hair, creepy, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": "human"
+  },
+  {
+   "race": "Hobgoblin",
+   "key": "hobgoblin",
+   "prompt": "close-up face portrait of a goblin, hobgoblin, orange-red skin, red flat face, grey-black hair, disciplined legion soldier, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": "goblin"
+  },
+  {
+   "race": "Human",
+   "key": "human",
+   "prompt": "close-up face portrait of a human, ordinary adventurer, brown hair, friendly weathered face, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": null
+  },
+  {
+   "race": "Kalashtar",
+   "key": "kalashtar",
+   "prompt": "close-up face portrait of a human, kalashtar, serene face, faint glowing violet eyes, psionic aura, long dark hair, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": "human"
+  },
+  {
+   "race": "Kender",
+   "key": "kender",
+   "prompt": "close-up face portrait of a halfling, kender, small, topknot ponytail, big curious eyes, youthful pointed face, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": "halfling"
+  },
+  {
+   "race": "Kenku",
+   "key": "kenku",
+   "prompt": "close-up face portrait of a kenku, raven-headed humanoid, black feathers, black beak, bright eyes, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": null
+  },
+  {
+   "race": "Kobold",
+   "key": "kobold",
+   "prompt": "close-up face portrait of a kobold, small reptilian dragon-like face, red-orange scales, snout, small horns, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": null
+  },
+  {
+   "race": "Kuo-Toa",
+   "key": "kuo-toa",
+   "prompt": "close-up face portrait of a (fish head:1.4) fish-person kuo-toa, bulging round fish eyes, slimy olive scales, gills, fin crest, lipless wide mouth, no hair, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 9,
+   "nearest": "lizardfolk"
+  },
+  {
+   "race": "Leonin",
+   "key": "leonin",
+   "prompt": "close-up face portrait of a tabaxi, leonin, lion-person, golden mane, lion face, whiskers, fur, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": "tabaxi"
+  },
+  {
+   "race": "Locathah",
+   "key": "locathah",
+   "prompt": "close-up face portrait of a (fish-folk:1.3) humanoid locathah with a fish face, silver-blue scales, big round fish eyes, fin crest, gills, underwater bubbles, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 9,
+   "nearest": "lizardfolk"
+  },
+  {
+   "race": "Loxodon",
+   "key": "loxodon",
+   "prompt": "close-up face portrait of a elephant-headed humanoid, loxodon, grey skin, trunk, big ears, small tusks, wise, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": "minotaur"
+  },
+  {
+   "race": "Merfolk",
+   "key": "merfolk",
+   "prompt": "close-up face portrait of a water_genasi, merfolk, blue-green skin, scales on cheeks, fin ears, wet hair, underwater, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": "water_genasi"
+  },
+  {
+   "race": "Minotaur",
+   "key": "minotaur",
+   "prompt": "close-up face portrait of a minotaur, bull head, brown fur, horns, nose ring, strong, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": null
+  },
+  {
+   "race": "Orc",
+   "key": "orc",
+   "prompt": "close-up face portrait of a orc, green-grey skin, large lower tusks, strong jaw, black hair, fierce, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": null
+  },
+  {
+   "race": "Owlin",
+   "key": "owlin",
+   "prompt": "close-up face portrait of a aarakocra, owlin, owl-person, feathered face with facial disk, large round amber eyes, small hooked beak, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": "aarakocra"
+  },
+  {
+   "race": "Plasmoid",
+   "key": "plasmoid",
+   "prompt": "close-up face portrait of a translucent gelatinous slime humanoid, plasmoid, (translucent green jelly skin:1.4), see-through, glowing nucleus inside, smooth face, no hair, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 9,
+   "nearest": "water_genasi"
+  },
+  {
+   "race": "Reborn",
+   "key": "reborn",
+   "prompt": "close-up face portrait of a human, undead reborn, stitched scars on pale grey skin, hollow eyes, dark hair, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": "human"
+  },
+  {
+   "race": "Satyr",
+   "key": "satyr",
+   "prompt": "close-up face portrait of a satyr, goat horns, pointed ears, wild curly hair, goatee, mischievous grin, tan skin, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": "tiefling"
+  },
+  {
+   "race": "Shifter",
+   "key": "shifter",
+   "prompt": "close-up face portrait of a werewolf-like human shifter, (feral human face:1.2), fur on cheeks, long sideburns, pointed ears, amber animal eyes, fangs, wild hair, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 11,
+   "nearest": "human"
+  },
+  {
+   "race": "Simic Hybrid",
+   "key": "simic-hybrid",
+   "prompt": "close-up face portrait of a human, simic hybrid, gills on neck, blue skin patches, strange mutated features, teal eyes, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": "human"
+  },
+  {
+   "race": "Skeleton",
+   "key": "skeleton",
+   "prompt": "close-up face portrait of a human, undead skeleton, bare skull face, glowing blue eye sockets, bone, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": "human"
+  },
+  {
+   "race": "Tabaxi",
+   "key": "tabaxi",
+   "prompt": "close-up face portrait of a tabaxi, cat-person, spotted fur, whiskers, cat eyes, cat ears, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": null
+  },
+  {
+   "race": "Thri-kreen",
+   "key": "thri-kreen",
+   "prompt": "close-up face portrait of a thrikreen, insectoid mantis face, chitin exoskeleton, compound eyes, mandibles, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": null
+  },
+  {
+   "race": "Tiefling",
+   "key": "tiefling",
+   "prompt": "close-up face portrait of a tiefling, red skin, curved horns, golden eyes, long black hair, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": null
+  },
+  {
+   "race": "Tortle",
+   "key": "tortle",
+   "prompt": "close-up face portrait of a tortle, turtle-person, scaly green face, beak, shell hood, wise old eyes, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": null
+  },
+  {
+   "race": "Triton",
+   "key": "triton",
+   "prompt": "close-up face portrait of a water_genasi, triton, blue skin, sea-green hair, fin ears, pearl, ocean, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": "water_genasi"
+  },
+  {
+   "race": "Troglodyte",
+   "key": "troglodyte",
+   "prompt": "close-up face portrait of a lizardfolk, troglodyte, grey-green reptilian face, crest on head, sharp teeth, cave, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": "lizardfolk"
+  },
+  {
+   "race": "Vedalken",
+   "key": "vedalken",
+   "prompt": "close-up face portrait of a human, vedalken, blue skin, smooth face, bald, no hair, intelligent gaze, scholarly, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": "human"
+  },
+  {
+   "race": "Verdan",
+   "key": "verdan",
+   "prompt": "close-up face portrait of a goblin, verdan, green skin, small, large pointed ears, bright golden eyes, soft features, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": "goblin"
+  },
+  {
+   "race": "Warforged",
+   "key": "warforged",
+   "prompt": "close-up face portrait of a warforged, metallic face made of steel plates, glowing eyes, rivets, wood and iron, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": null
+  },
+  {
+   "race": "Yuan-Ti",
+   "key": "yuan-ti",
+   "prompt": "close-up face portrait of a lizardfolk, yuan-ti abomination, snake-person, green scaled face, slit pupils, forked tongue, hood, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 8,
+   "nearest": "lizardfolk"
+  },
+  {
+   "race": "Yuan-ti Pureblood",
+   "key": "yuan-ti-pureblood",
+   "prompt": "close-up face portrait of a human, yuan-ti pureblood, mostly human with snake-like scales on cheeks, slit pupils, green eyes, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": "human"
+  },
+  {
+   "race": "Zombie",
+   "key": "zombie",
+   "prompt": "close-up face portrait of a (rotting zombie:1.3), decayed flesh, grey-green skin, exposed bone, torn skin, sunken glowing eyes, tattered hair, undead, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 11,
+   "nearest": "human"
+  },
+  {
+   "race": "Dragonborn",
+   "key": "dragonborn",
+   "prompt": "close-up face portrait of a dragonborn, red scales, reptilian dragon snout, horns, no hair, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": null
+  },
+  {
+   "race": "Lizardfolk",
+   "key": "lizardfolk",
+   "prompt": "close-up face portrait of a lizardfolk, green scaly reptilian face, long snout, yellow slit eyes, swamp, D&D, fantasy, detailed face and eyes, colored digital painting, realistic, sharp focus, art by Greg Rutkowski",
+   "negative": "canvas frame, cartoon, 3d, photograph, text, watermark, signature, deformed, extra limbs, blurry, full body, hands, black and white, monochrome, multiple faces",
+   "seed": 7,
+   "nearest": null
+  }
+ ]
+}

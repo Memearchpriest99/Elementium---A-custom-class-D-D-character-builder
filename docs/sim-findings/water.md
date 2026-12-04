@@ -1,0 +1,10 @@
+# Water: healing and support simulation
+
+Read when tuning Water, healers or the support axis. Code: `src/sim/engine.ts`, `party.ts`, `healers.ts`, `waterPlays.ts`, `supportReport.ts`, `support.test.ts` (writes `docs/reports/Support_Report.md`). Calling text: `masterCalling.json` (Ice, Blood).
+
+- Compares Bard (Lore, Valor), Cleric (Life, Light), Druid (Land, Moon) and Elementium Water on damage, healing and support.
+- Water = tree path `WATER_BASE_BUILD` (Mend first so it heals at L2; Healing clump, Boundary, wave mastery), plays derived from taken nodes. Damage is the normal Elementium model plus Conductive Bolts, Rising Tide, Absolute Zero, Maelstrom.
+- **Adopted rebalance:** Deep Freeze Bolts is once per short rest (it restrained for free every turn, support was 1.45-1.54x from L11). Healing now scales with level in the tree (Mend, Restoration, Healing Blast, Mending Bolt, Lifespring Bolts, Wellspring); Water healing went from 1.1x falling to 0.52x of the mean of the six to 1.0-1.4x sustained.
+- **Sim assumptions (`waterPlays.ts`):** moving an enemy removes `MOVE_CUT` = half its damage for a turn; moving an ally is worth `ALLY_MOVE` = 0.3 of an enemy attack; Imprints add 15%; Frozen = disadvantage on one attack roll. The day's chi is rationed by value per chi (engine searches the best cut-off), because the 1-chi Ward is so efficient any 2-chi support play loses to it; the first Rime/Crimson Strings use each combat is free for that reason.
+- **Not modelled:** Ice/Blood Twists beyond a tether and a Blast move, individual Imprint effects, Apex effects.
+- **Elemental Body artifact (fixed):** Water's only Body play is Wellspring (healing); it had no pool, so it was recast every round. It now has the once-per-encounter pool. Healing nova at L15/L18 fell from 103.2/108.0 to 86.7/91.5 (ratio to the mean of the six 1.06/0.97 -> 0.89/0.82); sustained healing rose slightly (31.2 -> 31.7 at L18, ratio 1.03 -> 1.05) because the chi no longer goes into repeat Wellsprings; burst and support did not move. The healers (bards, clerics, druids) have no Elemental Body play, so nothing to fix there. Water has no durability model.

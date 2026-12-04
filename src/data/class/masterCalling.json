@@ -1,0 +1,916 @@
+{
+  "levels": {
+    "discovery": 3,
+    "deepening": 7,
+    "rite": 10,
+    "body": 14,
+    "apex": 15
+  },
+  "unawakened": "Until you complete the Rite you carry only a dormant spark of your Imprint: once per long rest your Signature costs 0 chi. Your Elemental Body changes your appearance only, and you do not gain your Apex. Your Discovery and Deepening features are unaffected. When you complete the Rite you gain your Imprint, its Body form and your Apex at once.",
+  "elements": {
+    "wood": {
+      "subElements": [
+        {
+          "id": "animal",
+          "name": "Animal",
+          "kind": "aspect",
+          "rite": "communion",
+          "flavor": "Wood bends into living creatures, and you speak to what lives.",
+          "signature": {
+            "name": "Heartwood Beast",
+            "cost": "Action, 2 chi",
+            "text": "Bend wood into a Medium beast in an unoccupied space within 30 feet. It lasts 1 minute (you can end it as a bonus action) and you can have only one at a time. It has AC 12 + your proficiency bonus, hit points equal to four times your Elementium level and a speed of 40 feet. It acts on your turn: as a bonus action (no chi) you command it to move and make one melee attack, using your Bolt attack bonus, dealing 1d8 bludgeoning damage. Its hit triggers wood's additional effect (once per turn)."
+          },
+          "twist": {
+            "name": "Through the Beast",
+            "text": "When you use Bolt, Blast or Elemental Ward you can spend 1 more chi to run it through your beast. A Bolt or Blast can originate from the beast's space, using its line of sight. A Ward can protect the beast or an ally within 5 feet of it."
+          },
+          "deepening": {
+            "name": "Feral Wisdom",
+            "text": "Your beast makes two attacks when you command it. It regains hit points equal to your Elementium level whenever you hit with a Bolt. Once per turn you can see through its senses as a bonus action (no chi). Your Bend list also gains: leave a scent mark that animals read as safe or as dangerous (your choice) for 1 day; and sense the tracks and recent passage of animals within 60 feet."
+          },
+          "riteText": "You bond with a real animal, chosen by you and approved by the DM. The bond is a story, not a stat block: it decides which Imprint your beast takes.",
+          "body": {
+            "name": "Beast-Bark",
+            "text": "Living wood grows over you in the shape of your Imprint. While you are in Elemental Body, Heartwood Beast costs no chi."
+          },
+          "apex": {
+            "name": "The Wild Heart",
+            "text": "Your beast no longer ends after 1 minute: it stays until you dismiss it or it drops to 0 hit points. A destroyed or dismissed beast does not return by itself: summoning it again takes your Action (Heartwood Beast, 2 chi). It gains your Imprint's Apex enhancement. Your Bend list also gains: sound a whistle that every beast within 1 mile hears; and make a nonhostile beast within 30 feet follow you for 1 hour (it is not charmed and can leave)."
+          },
+          "imprints": [
+            {
+              "id": "wolf",
+              "name": "Wolf",
+              "theme": "Pack",
+              "trait": "Your beast has advantage on attack rolls against a creature within 5 feet of you or of an ally.",
+              "body": "Your speed increases by 10 feet.",
+              "apex": "You can summon a second beast for 1 chi (the one-beast limit becomes two). You command both with the same bonus action, but only one of them makes attacks; the other still counts as a beast for Through the Beast, flanking and positioning."
+            },
+            {
+              "id": "hawk",
+              "name": "Hawk",
+              "theme": "Sight",
+              "trait": "Your beast has a flying speed of 60 feet and shares its darkvision with you. The range of all your Bolts is doubled (30 feet becomes 60 feet).",
+              "body": "You gain a flying speed of 30 feet.",
+              "apex": "Your beast's attack deals extra damage equal to your proficiency bonus and ignores half and three-quarters cover."
+            },
+            {
+              "id": "bear",
+              "name": "Bear",
+              "theme": "Resilience",
+              "trait": "Your beast's hit points become six times your Elementium level. When you summon it, you gain temporary hit points equal to your Elementium level.",
+              "body": "You add your proficiency bonus to Constitution saving throws and to checks made to grapple.",
+              "apex": "Your beast's hit can grapple the target (escape DC equal to your save DC), once per short rest."
+            },
+            {
+              "id": "serpent",
+              "name": "Serpent",
+              "theme": "Venom",
+              "trait": "Your beast deals poison damage instead of bludgeoning. All poison damage you deal, with your Bolts, Blast and beast, ignores resistance to poison damage.",
+              "body": "A toxic aura surrounds you. An enemy that starts its turn within 10 feet of you, or enters that area, makes a Constitution saving throw against your save DC, taking 2d6 poison damage on a failure or half as much on a success. The aura moves with you and you choose which creatures it affects.",
+              "apex": "Your poison damage also ignores immunity to poison damage, and your effects ignore immunity to the poisoned condition."
+            }
+          ]
+        },
+        {
+          "id": "knowledge",
+          "name": "Knowledge",
+          "kind": "aspect",
+          "rite": "communion",
+          "flavor": "All wood remembers: trees, floorboards, paper and driftwood.",
+          "signature": {
+            "name": "Rootsight",
+            "cost": "1 chi, touch wood",
+            "text": "Touch wood (a tree, floorboards, paper, a wooden tool) to read its memory of events from the past 1 week per Elementium level. Ask the DM up to your Wisdom modifier (minimum 1) questions about what happened there; typical answers are who was present, when, what was said and what was stored. Outside combat it costs no chi if you take 10 minutes."
+          },
+          "twist": {
+            "name": "Study",
+            "text": "When you use Bolt, Blast or Elemental Ward you can spend 1 more chi to study the creature. Bolt: learn one of the target's resistances, immunities or vulnerabilities, or its lowest saving throw. Blast: creatures that fail the save are marked until the start of your next turn, and one ally you choose has advantage on its next attack against them. Ward: the attacker has disadvantage on its next attack roll against you before the end of its next turn."
+          },
+          "deepening": {
+            "name": "Perfect Recall",
+            "text": "Rootsight reaches back 1 year per Elementium level. Study costs no chi once per turn. You gain proficiency in two of Arcana, History, Investigation, Nature and Religion (expertise in any you already have)."
+          },
+          "riteText": "You study from a source of memory, such as an ancient tree, a library or an elder, chosen by you and approved by the DM. What you learn there decides your Imprint.",
+          "body": {
+            "name": "Living Library",
+            "text": "Bark carved with glowing script covers you. While you are in Elemental Body, Rootsight costs no chi."
+          },
+          "apex": {
+            "name": "Root Network",
+            "text": "You perceive all wood and living plants within 120 feet, so you know every creature that touches them. Study is free on every Bolt and Blast. It gains your Imprint's Apex enhancement."
+          },
+          "imprints": [
+            {
+              "id": "archivist",
+              "name": "Archivist",
+              "theme": "Lore",
+              "trait": "After you Study a creature, name its creature type. Once on each of your turns, when you hit a creature of that type, you deal extra damage equal to your proficiency bonus (until your next long rest).",
+              "body": "You can name two creature types.",
+              "apex": "Study applies to every creature hit by your Blast."
+            },
+            {
+              "id": "seer",
+              "name": "Seer",
+              "theme": "Foresight",
+              "trait": "Foresight: when you use Study on a creature, you read how the next few seconds will go. Until the start of your next turn, when a creature you can see (you, an ally or an enemy) makes an attack roll, ability check or saving throw, you can use your Reaction and spend 1 chi to roll 1d6 and add it to or subtract it from the roll.",
+              "body": "Roll your Foresight die twice and use the better result.",
+              "apex": "Your Foresight die becomes 1d10, and you can use Foresight once per round without spending your Reaction (it still costs 1 chi)."
+            },
+            {
+              "id": "teacher",
+              "name": "Teacher",
+              "theme": "Support",
+              "trait": "Allies adjacent to a creature you Studied add your Wisdom modifier to the damage of the first attack they make against it each round.",
+              "body": "The bonus applies to the first two attacks each round.",
+              "apex": "The bonus applies to allies within 30 feet of the Studied creature, not only adjacent ones."
+            },
+            {
+              "id": "warden",
+              "name": "Warden",
+              "theme": "Place",
+              "trait": "Prepared Ground: mark a place with Rootsight (1 minute), an area up to 1 mile in radius; you can have one marked place at a time. You always know when a creature crosses into it. While the mark is active, every point of the place is within your Bolt range (you still need to see your target). While you and a creature are both inside it: once per turn when you hit with a Bolt you deal extra damage equal to your proficiency bonus, and when a hostile creature enters the place you can spend your Reaction and 1 chi to make a Bolt against it.",
+              "body": "Your marked place is your home turf: you can use Rootsight on it without touching wood.",
+              "apex": "Sentinel Ground: allies in your marked place have advantage on Perception checks, and when your Bolt hits an enemy in the place, its speed becomes 0 until the end of its turn (once per turn)."
+            }
+          ]
+        }
+      ]
+    },
+    "metal": {
+      "subElements": [
+        {
+          "id": "blade",
+          "name": "Blade",
+          "kind": "form",
+          "rite": "practice",
+          "flavor": "Metal bends into a swarm of floating blades that move at your will.",
+          "signature": {
+            "name": "Blade Swarm",
+            "cost": "Action, 2 chi",
+            "text": "Bend metal into a swarm of floating blades, a number equal to half your proficiency bonus (rounded down), that orbit you for 1 minute (you can end it as a bonus action). You can have only one swarm. Each blade has AC 12 + your proficiency bonus, 1 hit point and a flying speed of 40 feet, and stays within 30 feet of you. As a bonus action (no chi) you send your blades at creatures within 30 feet of you: each blade makes one attack, using your Bolt attack bonus, dealing 1d4 slashing damage (no ability modifier) and you choose each blade's target. Once per turn, a blade's hit triggers metal's additional effect. A blade is destroyed by any hit; destroyed blades return the next time you use Blade Swarm. When you use Blade Swarm, one ally you can see within 30 feet gains 4 temporary hit points."
+          },
+          "twist": {
+            "name": "Through the Blades",
+            "text": "When you use Bolt, Blast or Elemental Ward you can spend 1 more chi to run it through your blades. Bolt: it pierces, striking a second creature in a line behind the first (within 30 feet of you), with its own attack roll. Blast: blades whirl through the area, and a creature that fails the save also takes slashing damage equal to the damage of one blade for every two blades you have (rounded up). Ward: the blades interpose, reducing the damage by an additional 1d4 for every two blades (rounded up), and the Ward can protect an ally within 15 feet instead of you."
+          },
+          "deepening": {
+            "name": "Whirling Guard",
+            "text": "Your swarm lasts 10 minutes. When you use Elemental Ward, up to two blades within 30 feet of the attacker each make an attack against it (no action). Once per turn, Through the Blades costs no chi. Your Bend list also gains: tell the maker, age and quality of any metal object you touch; and make a metal object you hold ring with a clear tone that carries 300 feet."
+          },
+          "riteText": "You complete a trial of Practice, such as a master's duel, a forging at a legendary smithy or a pilgrimage along a sword-saint's path, chosen by you and approved by the DM. The form you master decides your Imprint.",
+          "body": {
+            "name": "Living Steel",
+            "text": "Plates of your Imprint's metal grow over you. While you are in Elemental Body, Blade Swarm costs no chi."
+          },
+          "apex": {
+            "name": "Endless Armory",
+            "text": "Your swarm no longer ends after 1 minute: it stays until you dismiss it, and destroyed blades re-form at the start of your turn. The first time you send your blades in each combat counts as using Blade Swarm. It gains your Imprint's Apex enhancement. Your Bend list also gains: sharpen, hone or dull a nonmagical tool or blade you touch (its damage does not change); and cut cleanly through a rope, cord or chain link of nonmagical metal up to 1 inch thick that you touch."
+          },
+          "imprints": [
+            {
+              "id": "needle",
+              "name": "Needle",
+              "theme": "Precision",
+              "trait": "Your blades score a critical hit on a roll of 19 or 20 and ignore resistance to piercing and slashing damage.",
+              "body": "You add your proficiency bonus to initiative rolls.",
+              "apex": "When a blade scores a critical hit, the target also bleeds: it takes 1d4 slashing damage at the start of each of its turns until it or an ally within 5 feet uses an action to staunch the wound."
+            },
+            {
+              "id": "cleaver",
+              "name": "Cleaver",
+              "theme": "Mass",
+              "trait": "Your blades' damage die is a d6 instead of a d4. A creature hit by three or more blades in the same turn has its speed halved until the end of its next turn.",
+              "body": "When you use Blade Swarm, you gain temporary hit points equal to your proficiency bonus.",
+              "apex": "Once per turn, when three or more of your blades hit the same creature, one ally within 30 feet of you can use their Reaction to make one weapon attack against it, adding no ability modifier to its damage."
+            },
+            {
+              "id": "chakram",
+              "name": "Chakram",
+              "theme": "Ricochet",
+              "trait": "Once per turn, when a blade hits a creature, it ricochets to a second creature within 15 feet of the target and makes an attack against it.",
+              "body": "Once per round, when a creature moves out of a space within 30 feet of one of your blades, that blade makes an attack against it (this doesn't use your Reaction).",
+              "apex": "Your ricochet can happen twice per turn, and each ricochet can chain to a third creature."
+            },
+            {
+              "id": "aegis",
+              "name": "Aegis",
+              "theme": "Defense",
+              "trait": "While at least two blades orbit you, you gain a +1 bonus to AC; with four or more blades, +2.",
+              "body": "You ignore difficult terrain.",
+              "apex": "Once per round, when an attack hits you or an ally within 30 feet, a blade interposes: the damage is reduced by 1d10 + your Constitution modifier (this doesn't use your Reaction)."
+            }
+          ]
+        },
+        {
+          "id": "war",
+          "name": "War",
+          "kind": "aspect",
+          "rite": "communion",
+          "flavor": "Metal is the spirit of the front line: you stand in the thick of it and your allies draw strength from your stand.",
+          "signature": {
+            "name": "Vanguard's Cry",
+            "cost": "Bonus Action, 1 chi",
+            "text": "Let out a cry audible within 30 feet. Allies of your choice that can hear it gain temporary hit points equal to your proficiency bonus, and until the start of your next turn have advantage on saving throws against being frightened, pushed, pulled or knocked prone. If you are within 5 feet of a hostile creature when you use it, the temporary hit points are doubled."
+          },
+          "twist": {
+            "name": "Lead from the Front",
+            "text": "When you use Bolt, Blast or Elemental Ward you can spend 1 more chi to lead the line. Bolt: if it hits, one ally within 30 feet of you can use their Reaction to make one weapon attack against the target, adding no ability modifier to its damage. Blast: allies you choose in the area are not affected, and allies within 30 feet of you can move 10 feet without provoking opportunity attacks until the start of your next turn. Ward: choose one ally within 10 feet of you; they gain temporary hit points equal to the damage the Ward prevented, up to a third of your Elementium level (rounded up)."
+          },
+          "deepening": {
+            "name": "Warlord's Presence",
+            "text": "Vanguard's Cry reaches 60 feet. Once per turn, Lead from the Front costs no chi. You gain proficiency in Athletics and one of Insight, Intimidation or Persuasion (expertise in any you already have). Your Bend list also gains: read the tracks of a marching body to know its size and how long ago it passed; and sound a horn or drum beat that carries 1 mile."
+          },
+          "riteText": "You commune with a battlefield, a veteran or the memory of an army, chosen by you and approved by the DM. What you take from it decides your Imprint.",
+          "body": {
+            "name": "Armor of the Host",
+            "text": "Spectral plate of your Imprint's metal covers you. While you are in Elemental Body, Vanguard's Cry costs no chi."
+          },
+          "apex": {
+            "name": "Banner of the Host",
+            "text": "Once per round, you can use Vanguard's Cry without spending your bonus action, and its temporary hit points are always doubled. It gains your Imprint's Apex enhancement. Your Bend list also gains: send your voice, in the tone of command, to one creature within 300 feet who can hear you (it is not compelled); and mark a boundary line on the ground that glows faintly for 1 hour."
+          },
+          "imprints": [
+            {
+              "id": "spearhead",
+              "name": "Spearhead",
+              "theme": "Momentum",
+              "trait": "When you move at least 10 feet toward a hostile creature and end your move within 5 feet of it, allies within 30 feet gain +10 feet of speed until the end of the turn and can move through your space, and your first hit against that creature this turn deals extra damage equal to your proficiency bonus.",
+              "body": "Your speed increases by 10 feet while a hostile creature is within 30 feet of you.",
+              "apex": "Once per turn, after you hit with a Bolt, an ally within 30 feet can use their Reaction to move up to their speed to a space adjacent to the target without provoking opportunity attacks."
+            },
+            {
+              "id": "bulwark",
+              "name": "Bulwark",
+              "theme": "Defense",
+              "trait": "Hostile creatures within 5 feet of you have disadvantage on attack rolls against creatures other than you.",
+              "body": "At the start of each of your turns, if a hostile creature is within 5 feet of you, you gain temporary hit points equal to your proficiency bonus.",
+              "apex": "Once per round, when an ally within 30 feet takes damage, you can take half of it instead (no chi; this doesn't use your Reaction)."
+            },
+            {
+              "id": "marshal",
+              "name": "Marshal",
+              "theme": "Tactics",
+              "trait": "Once per round, one ally within 30 feet of you who gained temporary hit points from Vanguard's Cry can add a 1d4 to one attack roll before the start of your next turn, and once per round you can add a 1d6 to one of your own attack rolls.",
+              "body": "You have advantage on initiative rolls, and allies within 30 feet who can hear you when initiative is rolled add your Constitution modifier to it.",
+              "apex": "You can have allies within 60 feet who can see you use their Reaction to repeat an attack roll they just made."
+            },
+            {
+              "id": "dread",
+              "name": "Dread",
+              "theme": "Fear",
+              "trait": "When you use Vanguard's Cry, hostile creatures of your choice within 10 feet of you must succeed on a Wisdom saving throw against your save DC or have disadvantage on attack rolls until the end of their next turn.",
+              "body": "Frightened creatures within 30 feet of you have their speed reduced by 10 feet.",
+              "apex": "A creature that fails the save is also frightened of you until the end of its next turn, and cannot willingly move closer to you."
+            }
+          ]
+        }
+      ]
+    },
+    "water": {
+      "subElements": [
+        {
+          "id": "ice",
+          "name": "Ice",
+          "kind": "form",
+          "rite": "practice",
+          "flavor": "Water slows, stills and sets: you build frost on a foe until it locks in place or shatters.",
+          "signature": {
+            "name": "Rime",
+            "cost": "Bonus Action, 1 chi (the first use in each combat costs no chi)",
+            "text": "Mark a creature you can see within 60 feet with rime for 1 minute; you can have one Rimed creature at a time. Each time one of your water bolts or Blasts damages it, it gains a Hoarfrost counter, up to a number equal to your proficiency bonus. A creature holding its maximum is Frozen for as long as it holds that many counters: its speed is halved. Shatter (no action, no chi, once per turn when you hit the Rimed creature): remove all its counters and end the rime; it takes 1d4 cold damage per counter removed, and creatures of your choice within 5 feet of it take half as much."
+          },
+          "twist": {
+            "name": "Through the Frost",
+            "text": "When you use Bolt, Blast or Elemental Ward you can spend 1 more chi to run it through your frost. Bolt: if it hits, the creature gains two Hoarfrost counters instead of one, and if you have no Rimed creature it becomes Rimed. Blast: every creature that fails the saving throw gains a Hoarfrost counter, and if you have no Rimed creature you Rime one of them. Ward: the attacker gains two Hoarfrost counters, and if you have no Rimed creature it becomes Rimed."
+          },
+          "deepening": {
+            "name": "Deep Winter",
+            "text": "The most Hoarfrost counters a creature can hold is your proficiency bonus + 1, and your rime lasts until you end it, Shatter it or the creature dies, instead of 1 minute, and each time a creature becomes Frozen, its next attack roll has disadvantage. You gain proficiency in Survival (expertise if you already have it), and ice and snow never count as difficult terrain for you. Your Bend list also gains: chill food or drink so that it stays fresh for a week."
+          },
+          "riteText": "You complete a trial of Practice, such as a winter crossing on foot, carving a work of ice that survives a summer, or a lifetime of cold-water discipline, chosen by you and approved by the DM. The discipline you master decides your Imprint.",
+          "body": {
+            "name": "Glacial Form",
+            "text": "Plates of ice grow over you in the shape of your Imprint's discipline. While you are in Elemental Body, Rime costs no chi."
+          },
+          "apex": {
+            "name": "Permafrost",
+            "text": "Rime marks two creatures at once, and whenever a Rimed creature gains a Hoarfrost counter, one other creature within 10 feet of it gains one too. It gains your Imprint's Apex enhancement. Your Bend list also gains: carve a shelter in ice or snow that holds up to four creatures for 8 hours."
+          },
+          "imprints": [
+            {
+              "id": "glacier",
+              "name": "Glacier",
+              "theme": "Fortress",
+              "trait": "You and one ally of your choice within 10 feet of you have a +1 bonus to AC against attacks made by a creature you have Rimed.",
+              "body": "You cannot be knocked prone while standing on the ground, and difficult terrain never slows you.",
+              "apex": "Your AC bonus becomes +2, and when a Rimed creature attacks someone other than you, it gains a Hoarfrost counter."
+            },
+            {
+              "id": "blizzard",
+              "name": "Blizzard",
+              "theme": "Storm",
+              "trait": "When you Rime a creature, up to two other creatures of your choice within 10 feet of it are Rimed too (all three count as your one rime), and Shatter removes the counters of all of them.",
+              "body": "A swirl of snow surrounds you: ranged attack rolls against you have disadvantage.",
+              "apex": "Shatter deals its cold damage in full to every Rimed creature within 30 feet, not half to creatures near the target."
+            },
+            {
+              "id": "icicle",
+              "name": "Icicle",
+              "theme": "Precision",
+              "trait": "Shatter deals 1d6 piercing damage per counter instead of 1d4 cold, ignoring resistance, but creatures near the target take no damage from it.",
+              "body": "Your first bolt each turn against a Rimed creature scores a critical hit on a roll of 19 or 20.",
+              "apex": "Shatter removes only half of the counters (rounded up), and the rime stays."
+            },
+            {
+              "id": "snowfall",
+              "name": "Snowfall",
+              "theme": "Momentum",
+              "trait": "While a creature is Rimed, your allies within 30 feet of it add 10 feet to their speed and ignore difficult terrain.",
+              "body": "You can walk across water and ice without difficulty, and your speed increases by 10 feet.",
+              "apex": "When a creature becomes Frozen, allies of your choice within 30 feet can use their Reaction to move up to half their speed without provoking opportunity attacks."
+            }
+          ]
+        },
+        {
+          "id": "blood",
+          "name": "Blood",
+          "kind": "aspect",
+          "rite": "communion",
+          "flavor": "The blood in every living body can be bent, and the body follows it.",
+          "signature": {
+            "name": "Crimson Strings",
+            "cost": "Action, 2 chi (the first use in each combat costs no chi)",
+            "text": "Choose a creature you can see within 30 feet that has blood. It makes a Constitution saving throw against your Blast save DC (a willing creature, such as an ally, can choose to fail, and an ally you move also gains 4 temporary hit points). On a failure you move it up to 20 feet in any direction to an unoccupied space you can see, without provoking opportunity attacks (it can't be moved into a harmful space or lifted more than 10 feet), and until the end of your next turn it is Strung: its speed is reduced by 10 feet (not for a willing ally), and when it moves on its turn you choose the direction of the first 10 feet."
+          },
+          "twist": {
+            "name": "Through the Blood",
+            "text": "When you use Bolt, Blast or Elemental Ward you can spend 1 more chi to run it through the blood. Bolt: on a hit, the creature is tethered until the start of your next turn: it cannot move more than 10 feet from where it was hit. Blast: you move each creature that fails the saving throw up to 10 feet in a direction you choose (this replaces any push the Blast causes). Ward: as part of the Reaction, you move one ally you can see within 30 feet up to 10 feet without provoking opportunity attacks."
+          },
+          "deepening": {
+            "name": "Rolling Tide",
+            "text": "You can use Crimson Strings as a Bonus Action for 1 chi on a willing ally (no saving throw), moving it up to 15 feet, and you choose the direction of the first 15 feet (instead of 10) that a creature Strung by you moves on its turn. You gain proficiency in Medicine (expertise if you already have it), and you can tell whether any creature you can see with blood is at or below half its hit points. Your Bend list also gains: read the heartbeat of a creature you touch (calm, afraid, ill or lying); and tell the species and age of any blood you can see."
+          },
+          "riteText": "You commune with a pulse that has beaten longer than you: a spring, a tide, a bloodline, or the heart of a living creature that gives itself to the rite, chosen by you and approved by the DM. What you learn from it decides your Imprint.",
+          "body": {
+            "name": "Crimson Tide",
+            "text": "Blood-red water moves with you in the shape of your Imprint's aspect. While you are in Elemental Body, Crimson Strings costs no chi and you can use it on a second creature with the same action, if that creature is a willing ally."
+          },
+          "apex": {
+            "name": "Sovereign Pulse",
+            "text": "You can keep two creatures Strung at once, and once per combat you can use your Reaction to move a hostile Strung creature up to 5 feet (it provokes no opportunity attacks). It gains your Imprint's Apex enhancement. Your Bend list also gains: track a creature whose blood you carry (a drop or more) as by a compass, to within 1 mile; and keep a drop of blood fresh for a week."
+          },
+          "imprints": [
+            {
+              "id": "marionette",
+              "name": "Marionette",
+              "theme": "Control",
+              "trait": "Crimson Strings moves a creature up to 30 feet instead of 20, and the first 20 feet a Strung creature moves on its turn are yours to direct instead of 15.",
+              "body": "You can move through the space of a creature you have Strung.",
+              "apex": "At the start of each of your turns you can move one Strung creature up to 5 feet without using an action or a Reaction."
+            },
+            {
+              "id": "clot",
+              "name": "Clot",
+              "theme": "Stasis",
+              "trait": "When a creature fails the saving throw against Crimson Strings you can choose to hold it where it stands instead of moving it: its speed is 0 until the end of its next turn.",
+              "body": "You add your proficiency bonus to Constitution saving throws.",
+              "apex": "A creature held this way cannot take reactions either."
+            },
+            {
+              "id": "puppeteer",
+              "name": "Puppeteer",
+              "theme": "Command",
+              "trait": "Once per round, you can use your Reaction to make a Strung creature use its own Reaction to make a melee attack against a creature of your choice within its reach.",
+              "body": "You have advantage on saving throws against being charmed and on Insight checks.",
+              "apex": "You can do this to every Strung creature each round, and the attack rolls have advantage."
+            },
+            {
+              "id": "surge",
+              "name": "Surge",
+              "theme": "Rally",
+              "trait": "When you move an ally with Crimson Strings or the Ward Twist, they regain hit points equal to your Intelligence modifier and have advantage on the next attack roll they make before the end of their next turn.",
+              "body": "You regain hit points equal to your proficiency bonus whenever you move an ally this way.",
+              "apex": "The ally can also make one weapon attack or take the Dash action as a Reaction when you move them."
+            }
+          ]
+        }
+      ]
+    },
+    "fire": {
+      "subElements": [
+        {
+          "id": "plasma",
+          "name": "Plasma",
+          "kind": "form",
+          "rite": "practice",
+          "flavor": "Fire pushed past flame into incandescent plasma: terrible power, and it burns the one who holds it.",
+          "signature": {
+            "name": "Overcharge",
+            "cost": "No action, 1 chi (one fewer than your proficiency bonus in uses between long rests)",
+            "text": "Once per turn, when you hit a creature with a bolt, you can spend 1 chi to Overcharge it: it deals extra fire damage equal to 1d4 per three Elementium levels (at least 1d4), and you take a quarter of that extra damage as fire damage, which ignores resistance, immunity and temporary hit points. You can Overcharge a number of times equal to your proficiency bonus minus 1 (minimum 1) between long rests. Plasma also clings to what it touches: a creature hit by one of your bolts has its speed halved until the start of your next turn, and the first time each combat this happens, one ally you can see within 30 feet gains 8 temporary hit points."
+          },
+          "twist": {
+            "name": "Through the Plasma",
+            "text": "When you use Bolt, Blast or Elemental Ward you can spend 1 more chi to run it through the plasma. Bolt: the attack roll has advantage. Blast: the save DC is increased by 2. Ward: the attacker takes fire damage equal to your proficiency bonus plus your Charisma modifier."
+          },
+          "deepening": {
+            "name": "Critical Mass",
+            "text": "An Overcharged bolt scores a critical hit on a roll of 19 or 20 (18 to 20 if you have Lethal Edge). You gain proficiency in Arcana (expertise if you already have it), and you can Bend plasma as easily as flame: any Bend you make with fire can instead shed light, heat or a flat disc of plasma you can stand on for 1 minute. Your Bend list also gains: weld two touching pieces of metal or glass into one; and shed light of any colour in a 30-foot radius for 1 hour."
+          },
+          "riteText": "You complete a trial of Practice, such as holding a flame at its brightest through a night, a lightning-struck forging or a ritual of burning without being burned, chosen by you and approved by the DM. The discipline you master decides your Imprint.",
+          "body": {
+            "name": "Plasma Form",
+            "text": "Your body becomes incandescent plasma in the shape of your Imprint's discipline. While you are in Elemental Body, Overcharge costs no chi, but the temporary hit points you gain from Elemental Body are halved (rounded down)."
+          },
+          "apex": {
+            "name": "Stellar Core",
+            "text": "The backlash you take from Overcharge is an eighth of the extra damage instead of a quarter. It gains your Imprint's Apex enhancement. Your Bend list also gains: cut a smooth hole up to 1 foot across through glass, or through up to 1 inch of wood or thin metal; and send up a lasting beacon of plasma that can be seen from 10 miles away."
+          },
+          "imprints": [
+            {
+              "id": "arc",
+              "name": "Arc",
+              "theme": "Chain",
+              "trait": "When you Overcharge a bolt, one other creature of your choice within 10 feet of the target takes half the extra damage (no roll).",
+              "body": "You have advantage on Dexterity saving throws against effects you can see.",
+              "apex": "The arc jumps to up to two other creatures within 10 feet of the target, each taking half the extra damage."
+            },
+            {
+              "id": "beam",
+              "name": "Beam",
+              "theme": "Focus",
+              "trait": "An Overcharged bolt ignores half cover and three-quarters cover, and its range is doubled.",
+              "body": "You have darkvision out to 60 feet, and glare and smoke never obscure your sight.",
+              "apex": "An Overcharged bolt pierces: a creature in a line directly behind the target within 30 feet takes the extra damage as well (no roll)."
+            }
+          ]
+        },
+        {
+          "id": "ash",
+          "name": "Ash",
+          "kind": "form",
+          "rite": "practice",
+          "flavor": "What fire leaves behind: soot, smoke and embers that choke and blind.",
+          "signature": {
+            "name": "Ashfall",
+            "cost": "Action, 2 chi (the first use in each combat costs no chi)",
+            "text": "A 20-foot-radius, 20-foot-high cloud of ash and embers settles on a point you can see within 60 feet for 1 minute; you can have one cloud at a time. It is heavily obscured for creatures you do not choose, and you and one ally in it gain 8 temporary hit points when it appears. At the start of each of your turns, choose up to two creatures in the cloud (three from level 18). Each creature you chose, and each time it starts its own turn in the cloud, takes 1d4 fire damage and must succeed on a Constitution saving throw against your Blast save DC or have disadvantage on its next attack roll before the end of its turn."
+          },
+          "twist": {
+            "name": "Through the Ash",
+            "text": "When you use Bolt, Blast or Elemental Ward you can spend 1 more chi to run it through the ash. Bolt: if it hits, the creature is dusted: it takes a -1 penalty to the next attack roll it makes before the end of its next turn. Blast: the area becomes difficult terrain and lightly obscured for 1 minute. Ward: the attacker is dusted."
+          },
+          "deepening": {
+            "name": "Smoldering Field",
+            "text": "Ashfall's radius is 30 feet. As a bonus action on each of your turns you can move the cloud up to 20 feet. You gain proficiency in Survival (expertise if you already have it), and smoke and ash never hinder your breathing or sight. Your Bend list also gains: read what burned, how and when, from the ash of any fire you touch; and lay a fire that burns for 12 hours from a handful of fuel."
+          },
+          "riteText": "You complete a trial of Practice, such as tending a forge until its last ember dies, a night in a burned forest, or walking a volcano rim, chosen by you and approved by the DM. The discipline you master decides your Imprint.",
+          "body": {
+            "name": "Ashen Form",
+            "text": "Your body drifts as living ash in the shape of your Imprint's discipline. While you are in Elemental Body, Ashfall costs no chi, and the cloud is centered on you and moves with you."
+          },
+          "apex": {
+            "name": "Pyroclast",
+            "text": "At the start of each of your turns you can make your cloud erupt: creatures of your choice in it make a Dexterity saving throw against your Blast save DC, taking 1d6 fire damage on a failure or half as much on a success, and a creature that fails also has its speed halved until the start of your next turn. It gains your Imprint's Apex enhancement. Your Bend list also gains: write in ash on any surface so that the marks last a year; and wipe all smoke and smell of a fire from a 30-foot radius."
+          },
+          "imprints": [
+            {
+              "id": "cinder",
+              "name": "Cinder",
+              "theme": "Embers",
+              "trait": "A creature that fails the Ashfall saving throw also takes fire damage equal to half your Charisma modifier (rounded up).",
+              "body": "You can walk through fire and embers without harm.",
+              "apex": "Pyroclast deals 2d6 fire damage instead of 1d6."
+            },
+            {
+              "id": "smoke",
+              "name": "Smoke",
+              "theme": "Veil",
+              "trait": "You and allies in the cloud have total cover against attacks made from more than 30 feet away.",
+              "body": "You have advantage on Stealth checks, and creatures more than 30 feet away cannot see you while you stand still.",
+              "apex": "Creatures of your choice in the cloud cannot see farther than 10 feet and cannot take reactions while they are there."
+            }
+          ]
+        },
+        {
+          "id": "arcana",
+          "name": "Arcana",
+          "kind": "aspect",
+          "rite": "communion",
+          "flavor": "Fire as pure magic: runes, brands and wards written in flame.",
+          "signature": {
+            "name": "Arcane Brand",
+            "cost": "Bonus Action, 1 chi (the first use in each combat costs no chi)",
+            "text": "Burn a rune onto a creature you can see within 60 feet for 1 minute; you can have one branded creature at a time. Once per turn, when you hit the branded creature with a bolt or a Blast, it takes extra fire damage equal to a third of your Charisma modifier (rounded up), and the first attack roll it makes against you each round has disadvantage. Whenever you hit it with a bolt or a Blast, its speed is halved until the start of your next turn, and when you brand it, one ally you can see within 30 feet gains 6 temporary hit points."
+          },
+          "twist": {
+            "name": "Through the Rune",
+            "text": "When you use Bolt, Blast or Elemental Ward you can spend 1 more chi to run it through a rune. Bolt: it ignores resistance to fire damage and treats immunity as resistance. Blast: it ends one magical effect of your choice on each creature in the area, ally or enemy. Ward: the Ward reduces the damage by an additional 1d8."
+          },
+          "deepening": {
+            "name": "Sigil Circle",
+            "text": "You can brand two creatures at once, and you have advantage on saving throws against effects created by a branded creature. Your bolts and Blasts that hit a branded creature ignore resistance to fire damage."
+          },
+          "riteText": "You commune with a source of written power, such as a ruined library of burned books, a sealed ward-stone or a spirit of ember and ink, chosen by you and approved by the DM. What you learn from it decides your Imprint.",
+          "body": {
+            "name": "Runed Form",
+            "text": "Glowing runes cover you in the pattern of your Imprint. While you are in Elemental Body, Arcane Brand costs no chi, and damage dealt to you by branded creatures is reduced by your proficiency bonus."
+          },
+          "apex": {
+            "name": "Grand Sigil",
+            "text": "You can brand three creatures at once. Once per combat, when a branded creature forces you or an ally you can see within 30 feet to make a saving throw, you can use your Reaction to give that saving throw advantage. It gains your Imprint's Apex enhancement."
+          },
+          "imprints": [
+            {
+              "id": "warding-circle",
+              "name": "Warding Circle",
+              "theme": "Defense",
+              "trait": "Once per round, an attack roll made by a branded creature against an ally within 10 feet of you takes a -1 penalty.",
+              "body": "You have advantage on saving throws against magical effects.",
+              "apex": "Once per round, when a branded creature hits an ally within 10 feet of you, it takes fire damage equal to your proficiency bonus (no action)."
+            },
+            {
+              "id": "burning-script",
+              "name": "Burning Script",
+              "theme": "Offense",
+              "trait": "The Brand's extra damage is doubled on the first hit you land on a branded creature in each combat.",
+              "body": "Your Bend can write runes of fire that last a day without being consumed.",
+              "apex": "When a branded creature drops to 0 hit points, the Brand passes to another creature of your choice within 30 feet, and you regain 1 chi."
+            }
+          ]
+        },
+        {
+          "id": "dragon",
+          "name": "Dragon",
+          "kind": "aspect",
+          "rite": "communion",
+          "flavor": "Fire as a dragon's blood and breath: a presence that makes lesser creatures flee.",
+          "signature": {
+            "name": "Dragon's Breath",
+            "cost": "Action (ready at the start of each combat; recharges on a 5 or 6)",
+            "text": "Exhale fire in a 15-foot cone. Each creature in it makes a Dexterity saving throw against your Blast save DC, taking fire damage of 1d6 per three Elementium levels (at least 2d6), or half as much on a success. Each creature in the cone must also succeed on a Wisdom saving throw against your Blast save DC or be frightened of you for 1 minute, repeating the saving throw at the end of each of its turns. When you exhale, one ally within 30 feet of you gains 4 temporary hit points. Once you have used the breath, roll a d6 at the start of each of your turns; on a 5 or 6 it is ready again."
+          },
+          "twist": {
+            "name": "Through the Scales",
+            "text": "When you use Bolt, Blast or Elemental Ward you can spend 1 more chi to run it through your scales. Bolt: you gain temporary hit points equal to your Charisma modifier plus your proficiency bonus. Blast: creatures that fail the saving throw are also frightened of you until the end of their next turn. Ward: the attacker must succeed on a Wisdom saving throw against your Blast save DC or be frightened of you until the end of its next turn."
+          },
+          "deepening": {
+            "name": "Wyrmling Wings",
+            "text": "Once per short rest, as a bonus action, wings of fire unfurl from your back for 10 minutes: you gain a flying speed equal to half your speed, and you can hover. Your Bend list also gains: appraise coins, gems and metals at a glance; and sense the nearest source of strong heat within 60 feet."
+          },
+          "riteText": "You commune with a dragon, whether a living wyrm, a hoard-guarding spirit or the blood memory of a dragon ancestor, chosen by you and approved by the DM. What you take from it decides your Imprint.",
+          "body": {
+            "name": "Dragon Form",
+            "text": "Scales of your Imprint's color cover you. While you are in Elemental Body, Dragon's Breath is ready again on a 4, 5 or 6, and creatures of your choice within 10 feet of you when you transform must succeed on a Wisdom saving throw against your Blast save DC or be frightened of you until the end of your next turn."
+          },
+          "apex": {
+            "name": "Ancient Presence",
+            "text": "The cone is 20 feet long, and the Wisdom saving throw DC is 2 higher than your Blast save DC. It gains your Imprint's Apex enhancement. Your Bend list also gains: tell the age and tradition of any writing, carving or relic you can see; and roar a hunting-horn note that carries 3 miles."
+          },
+          "imprints": [
+            {
+              "id": "red",
+              "name": "Red",
+              "theme": "Wrath",
+              "trait": "Dragon's Breath ignores resistance to fire damage and treats immunity as resistance.",
+              "body": "You have advantage on Charisma (Intimidation) checks.",
+              "apex": "A creature that fails against your breath also catches fire: it takes 2d6 fire damage at the start of its next turn."
+            },
+            {
+              "id": "gold",
+              "name": "Gold",
+              "theme": "Majesty",
+              "trait": "Allies within the cone when you use Dragon's Breath are unharmed by it and gain temporary hit points equal to your proficiency bonus.",
+              "body": "You can speak and understand any language, and you have advantage on Insight and Persuasion checks.",
+              "apex": "Allies of your choice within 30 feet of you have advantage on saving throws against being frightened or charmed."
+            }
+          ]
+        }
+      ]
+    },
+    "earth": {
+      "subElements": [
+        {
+          "id": "sand",
+          "name": "Sand",
+          "kind": "form",
+          "rite": "practice",
+          "flavor": "Sand wears everything down: armor, speed, patience.",
+          "signature": {
+            "name": "Sandstorm",
+            "cost": "Bonus Action, 2 chi (the first use in each combat costs no chi)",
+            "text": "A 15-foot-radius storm of whirling sand appears on a point you can see within 30 feet for 1 minute; you can have one storm at a time. It is heavily obscured for creatures you do not choose. You gain temporary hit points equal to twice your proficiency bonus when it appears. At the start of each of your turns, choose up to two creatures in the storm: each takes 1d6 slashing damage and must succeed on a Constitution saving throw against your Blast save DC or have its armor class reduced by 1 until the start of your next turn."
+          },
+          "twist": {
+            "name": "Through the Sand",
+            "text": "When you use Bolt, Blast or Elemental Ward you can spend 1 more chi to run it through the sand. Bolt: the creature hit has its armor class reduced by 1 until the start of your next turn. Blast: the area becomes loose sand for 1 minute: difficult terrain and lightly obscured. Ward: the attacker has sand in its eyes and must succeed on a Constitution saving throw against your Blast save DC or be blinded until the end of its turn."
+          },
+          "deepening": {
+            "name": "Dune Walker",
+            "text": "The storm has a radius of 20 feet, and as a bonus action on each of your turns you can move it up to 20 feet. A creature that fails the Constitution saving throw against Sandstorm also has its speed halved until the end of its next turn. You gain proficiency in Survival (expertise if you already have it), and sand and loose ground never slow you. Your Bend list also gains: turn up to 10 cubic feet of sand into a packed road or a soft bed."
+          },
+          "riteText": "You complete a trial of Practice, such as crossing a desert on foot, shaping a dune by hand through a season of winds, or sitting in a sandstorm until you are no longer afraid of it, chosen by you and approved by the DM. The discipline you master decides your Imprint.",
+          "body": {
+            "name": "Sand Form",
+            "text": "Your body flows as living sand in the shape of your Imprint's discipline. While you are in Elemental Body, Sandstorm costs no chi, and the storm is centered on you and moves with you."
+          },
+          "apex": {
+            "name": "Dust Devil",
+            "text": "The armor class reduction from the storm is 2 instead of 1. It gains your Imprint's Apex enhancement. Your Bend list also gains: write in sand a message that lasts a month and that only creatures you choose can read."
+          },
+          "imprints": [
+            {
+              "id": "scour",
+              "name": "Scour",
+              "theme": "Erosion",
+              "trait": "Your bolts ignore half cover and three-quarters cover against creatures in the storm.",
+              "body": "You have resistance to damage from nonmagical weapons while you are in the storm.",
+              "apex": "Creatures in the storm cannot benefit from cover against your bolts."
+            },
+            {
+              "id": "hourglass",
+              "name": "Hourglass",
+              "theme": "Time",
+              "trait": "Once per round, when a creature in the storm makes an attack roll, you can use your Reaction to give that roll disadvantage.",
+              "body": "You can use your Reaction to add your proficiency bonus to your armor class against one attack (once per round).",
+              "apex": "Creatures in the storm cannot take reactions."
+            }
+          ]
+        },
+        {
+          "id": "glass",
+          "name": "Glass",
+          "kind": "form",
+          "rite": "practice",
+          "flavor": "Sharp, brittle and bright: glass punishes whatever strikes it.",
+          "signature": {
+            "name": "Shard Skin",
+            "cost": "Bonus Action, 1 chi (the first use in each combat costs no chi)",
+            "text": "For 1 minute, shards of glass cover you; you can have this effect once at a time. Whenever a creature hits you with a melee attack, or you use Elemental Ward against a creature within 30 feet, that creature takes slashing damage equal to your Strength modifier and has its speed halved until the start of your next turn. Once per round, when a creature hits an ally within 10 feet of you with a melee attack, the damage is reduced by your proficiency bonus (no action)."
+          },
+          "twist": {
+            "name": "Through the Glass",
+            "text": "When you use Bolt, Blast or Elemental Ward you can spend 1 more chi to run it through the glass. Bolt: the bolt ignores half cover and three-quarters cover, and if it hits, the creature's speed is halved until the start of your next turn. Blast: creatures that fail the saving throw also take slashing damage equal to your proficiency bonus. Ward: the damage Shard Skin deals for this use is doubled, and the Ward can protect an ally within 15 feet of you instead of you."
+          },
+          "deepening": {
+            "name": "Prism Skin",
+            "text": "Shard Skin's damage also applies to ranged attacks made from within 30 feet, and the creature's speed is reduced to 0 instead of halved. You gain proficiency in Perception (expertise if you already have it), and you can see through any glass as if it were clear. Your Bend list also gains: make a small clear lens, mirror or pane from sand or stone."
+          },
+          "riteText": "You complete a trial of Practice, such as blowing a vessel until it holds a breath of your own, walking barefoot over broken glass without a scratch, or finding the one flaw in a cut gem, chosen by you and approved by the DM. The discipline you master decides your Imprint.",
+          "body": {
+            "name": "Crystal Form",
+            "text": "Your body turns to faceted crystal in the shape of your Imprint's discipline. While you are in Elemental Body, Shard Skin costs no chi and its damage is not reduced by resistance."
+          },
+          "apex": {
+            "name": "Faceted Heart",
+            "text": "Shard Skin lasts until you end it or fall unconscious, and when a creature is reduced to 0 hit points by its damage, the shards burst: creatures of your choice within 10 feet of it take half as much damage. It gains your Imprint's Apex enhancement. Your Bend list also gains: tell by sight whether a gem, vessel or sheet of glass is flawed or will break under strain."
+          },
+          "imprints": [
+            {
+              "id": "mirror",
+              "name": "Mirror",
+              "theme": "Reflection",
+              "trait": "Once per round, when a creature misses you with an attack, it takes the damage Shard Skin deals as well.",
+              "body": "You have advantage on saving throws against effects you can see.",
+              "apex": "Once per round, when a ranged attack hits you, the attacker takes the damage Shard Skin deals, wherever it is within 120 feet."
+            },
+            {
+              "id": "razor",
+              "name": "Razor",
+              "theme": "Edge",
+              "trait": "Once per turn, when you hit a creature with a melee attack, it takes the damage Shard Skin deals as well.",
+              "body": "Your melee weapon attacks (including Lash) deal extra slashing damage equal to your proficiency bonus once per turn.",
+              "apex": "The damage Shard Skin deals ignores resistance and immunity to slashing damage."
+            }
+          ]
+        },
+        {
+          "id": "space",
+          "name": "Space",
+          "kind": "aspect",
+          "rite": "communion",
+          "flavor": "Distance is an opinion; space can be folded, held and given to others.",
+          "signature": {
+            "name": "Fold",
+            "cost": "Bonus Action, 1 chi (the first use in each combat costs no chi)",
+            "text": "Teleport yourself, or one willing creature you can see within 30 feet, up to 10 feet to an unoccupied space you can see (you can swap places with a willing creature). One creature of your choice adjacent to the space you arrive in takes slashing damage equal to your Strength modifier and has its speed halved until the start of your next turn. Your first bolt attack roll this turn has advantage, and the first time each combat you Fold an ally, they gain 4 temporary hit points and are out of reach of one creature of your choice that was threatening them: it must choose a different target for its next attack."
+          },
+          "twist": {
+            "name": "Through the Fold",
+            "text": "When you use Bolt, Blast or Elemental Ward you can spend 1 more chi to run it through the fold. Bolt: the bolt originates from a point you can see within 15 feet of you, ignoring creatures and cover between. Blast: you can center it on a point you can see within 60 feet. Ward: you teleport up to 15 feet as part of the Reaction."
+          },
+          "deepening": {
+            "name": "Pocket Space",
+            "text": "You can reach into a pocket of folded space: you can store one object no larger than a cubic foot in it, and draw or stow it as part of any action. Fold carries you up to 20 feet, the creature next to the space you arrive in has its speed reduced to 0 instead of halved, and you gain proficiency in Investigation (expertise if you already have it). Your Bend list also gains: know the true dimensions and any hidden space of a room, chest or door you touch."
+          },
+          "riteText": "You commune with a place that is bigger inside than out, such as a cave that has no end, a library whose shelves go on past sight, or a spirit of rooms and thresholds, chosen by you and approved by the DM. What you learn from it decides your Imprint.",
+          "body": {
+            "name": "Spatial Form",
+            "text": "Space folds around you in the shape of your Imprint's aspect. While you are in Elemental Body, Fold costs no chi, and allies within 10 feet of you when you Fold can teleport with you."
+          },
+          "apex": {
+            "name": "Folded Reality",
+            "text": "Fold can carry up to three willing creatures, and once per round you can use it as a Reaction. It gains your Imprint's Apex enhancement. Your Bend list also gains: know the shortest route you have traveled to any place you have visited within 5 miles."
+          },
+          "imprints": [
+            {
+              "id": "rift",
+              "name": "Rift",
+              "theme": "Cut",
+              "trait": "When you Fold, a second creature of your choice, adjacent to the space you leave, also takes the damage Fold deals.",
+              "body": "You have advantage on initiative rolls.",
+              "apex": "The advantage from Fold applies to your first two bolt attack rolls that turn, not only the first."
+            },
+            {
+              "id": "haven",
+              "name": "Haven",
+              "theme": "Shelter",
+              "trait": "A creature you Fold gains temporary hit points equal to your proficiency bonus.",
+              "body": "You can breathe in any environment, and you cannot be teleported against your will.",
+              "apex": "Allies within 10 feet of you cannot be teleported or moved against their will, and have advantage on saving throws against being frightened."
+            }
+          ]
+        },
+        {
+          "id": "gravitation",
+          "name": "Gravitation",
+          "kind": "aspect",
+          "rite": "communion",
+          "flavor": "Weight is a kind of will: the heavy thing decides where lighter things go.",
+          "signature": {
+            "name": "Gravity Mark",
+            "cost": "Bonus Action, 1 chi (the first use in each combat costs no chi)",
+            "text": "Choose a creature you can see within 30 feet. It is marked for 1 minute; you can have one marked creature at a time. While marked: its speed is reduced by 10 feet while it is within 10 feet of you, the first attack roll it makes each round against a creature other than you has disadvantage, and damage it deals to you is reduced by your proficiency bonus on each hit. At the start of each of its turns within 10 feet of you, it takes bludgeoning damage equal to half your Strength modifier plus half your proficiency bonus (both rounded down). When you mark a creature, one ally you can see within 30 feet gains 6 temporary hit points."
+          },
+          "twist": {
+            "name": "Through the Mass",
+            "text": "When you use Bolt, Blast or Elemental Ward you can spend 1 more chi to run it through the mass. Bolt: if it hits, the creature's speed is halved until the start of your next turn. Blast: creatures that fail the saving throw take extra bludgeoning damage equal to your Strength modifier. Ward: if you have no marked creature, the attacker is marked."
+          },
+          "deepening": {
+            "name": "Event Horizon",
+            "text": "You can mark two creatures at once. You cannot be moved or knocked prone against your will, and you gain proficiency in Athletics (expertise if you already have it). Your Bend list also gains: feel the direction of down, and the weight of any object you touch, even underground or where there is no gravity."
+          },
+          "riteText": "You commune with something immeasurably heavy, such as the roots of a mountain, a stone that has never been moved, or a spirit said to lie at the bottom of the world, chosen by you and approved by the DM. What you take from it decides your Imprint.",
+          "body": {
+            "name": "Crushing Weight",
+            "text": "Your body grows impossibly dense in the shape of your Imprint's aspect. While you are in Elemental Body, Gravity Mark costs no chi, and the speed of creatures within 10 feet of you is halved."
+          },
+          "apex": {
+            "name": "Singularity",
+            "text": "You can mark three creatures at once, and once per round when a marked creature moves away from you, you can use your Reaction to pull it up to 15 feet toward you. It gains your Imprint's Apex enhancement. Your Bend list also gains: steady a toppling or sagging structure up to 10 feet across for 1 hour."
+          },
+          "imprints": [
+            {
+              "id": "anchor",
+              "name": "Anchor",
+              "theme": "Hold the line",
+              "trait": "While a creature is marked, you and allies within 10 feet of you have advantage on saving throws against being moved, knocked prone or restrained.",
+              "body": "You cannot be knocked prone, and you take no damage from falling.",
+              "apex": "The damage reduction from the mark also applies to allies within 10 feet of you."
+            },
+            {
+              "id": "collapse",
+              "name": "Collapse",
+              "theme": "Crush",
+              "trait": "The first time each combat a marked creature takes the crushing damage, it takes it twice.",
+              "body": "Your bolts ignore resistance to bludgeoning damage.",
+              "apex": "Creatures within 5 feet of a marked creature take half the crushing damage at the start of each of their turns."
+            }
+          ]
+        }
+      ]
+    },
+    "air": {
+      "subElements": [
+        {
+          "id": "sound",
+          "name": "Sound",
+          "kind": "form",
+          "rite": "practice",
+          "flavor": "Everything that moves rings. Learn the note of a thing and you can shatter it, or sing it still.",
+          "signature": {
+            "name": "Resonance",
+            "cost": "Bonus Action, 1 chi (the first use in each combat costs no chi)",
+            "text": "Choose a creature you can see within 60 feet. It resonates for 1 minute or until you use Resonance again. The first air bolt that hits a resonating creature on each of your turns deals extra thunder damage equal to your proficiency bonus. A resonating creature's speed is also reduced by 5 feet. You can hear a resonating creature wherever it is within 60 feet, so you know its position even if it is invisible or hidden (it keeps the benefit of being unseen against your attacks). Each ally within 30 feet of you gains a +1 bonus to the first attack roll it makes each round against a resonating creature."
+          },
+          "twist": {
+            "name": "Pitch",
+            "text": "When you use Bolt, Blast or Elemental Ward you can spend 1 more chi to change its pitch. Bolt: the bolt is a thunderous shout; the target and each other creature of your choice within 5 feet of it take thunder damage equal to your Dexterity modifier (no roll), and the bolt ignores resistance to thunder damage. Blast: each creature that fails the saving throw is pushed 10 feet from the center. Ward: each creature of your choice within 10 feet of you takes thunder damage equal to twice your proficiency bonus (Constitution saving throw for half)."
+          },
+          "deepening": {
+            "name": "Perfect Pitch",
+            "text": "The extra damage of Resonance increases by a third of your proficiency bonus (rounded down). You gain proficiency in Performance (expertise if you already have it) and blindsight out to 10 feet. Your Bend list also gains: tell the size and any hidden hollows of a room or cave with a clap."
+          },
+          "riteText": "You perform for a place with a voice of its own, such as a canyon that answers back, a bell nobody dares to ring, or a storm over open water, chosen by you and approved by the DM. How it answers you decides your Imprint.",
+          "body": {
+            "name": "Sounding Form",
+            "text": "The air around you rings with your Imprint's note. While you are in Elemental Body, Resonance costs no chi, you can have two creatures resonating at once, and your thunder damage ignores resistance."
+          },
+          "apex": {
+            "name": "Crescendo",
+            "text": "The first time in each combat the extra damage of Resonance lands, that damage is maximized. Resonance reaches 120 feet. It gains your Imprint's Apex enhancement. Your Bend list also gains: listen through a wall or door up to 1 foot thick."
+          },
+          "imprints": [
+            {
+              "id": "boom",
+              "name": "Boom",
+              "theme": "Impact",
+              "trait": "The first time on each of your turns the extra damage of Resonance lands, the creature makes a Constitution saving throw against your Blast save DC. On a failure its speed is halved until the start of your next turn.",
+              "body": "When you enter Elemental Body, each creature of your choice within 10 feet of you takes thunder damage equal to your proficiency bonus (Constitution saving throw for half) and, on a failed save, is pushed 10 feet.",
+              "apex": "A creature that fails the Boom saving throw also cannot take reactions until the start of your next turn."
+            },
+            {
+              "id": "echo",
+              "name": "Echo",
+              "theme": "Return",
+              "trait": "Once per round, when a creature you can see hits a resonating creature with an attack, the resonating creature takes extra thunder damage equal to your proficiency bonus.",
+              "body": "You have blindsight out to 30 feet and advantage on initiative rolls.",
+              "apex": "At the start of each of its turns a resonating creature takes thunder damage equal to your Dexterity modifier."
+            },
+            {
+              "id": "shatter",
+              "name": "Shatter",
+              "theme": "Break",
+              "trait": "A creature that takes the extra damage of Resonance has its armor class lowered by 1 until the start of your next turn (cumulative, to a limit of 3). Your bolts deal double damage to objects.",
+              "body": "Your bolts ignore half and three-quarters cover and deal double damage to structures.",
+              "apex": "The armor class reduction can reach 5 instead of 3."
+            },
+            {
+              "id": "wake",
+              "name": "Sonic Wake",
+              "theme": "Speed",
+              "trait": "Your bolts and Resonance reach 60 feet farther. When you move 20 feet or more in a straight line on your turn, creatures adjacent to your path take thunder damage equal to your Dexterity modifier (once per turn).",
+              "body": "Your speed increases by 10 feet and you can run across any liquid surface.",
+              "apex": "The damage of your wake becomes your Dexterity modifier plus your proficiency bonus."
+            }
+          ]
+        },
+        {
+          "id": "trickery",
+          "name": "Trickery",
+          "kind": "aspect",
+          "rite": "communion",
+          "flavor": "Nothing is where it seems; a trick done well is a door that opens only for you.",
+          "signature": {
+            "name": "Mirage",
+            "cost": "Bonus Action, 1 chi (the first use in each combat costs no chi)",
+            "text": "A creature you can see within 60 feet makes a Wisdom saving throw against your Blast save DC. On a failure it is deceived for 1 minute (ending if you use Mirage again): you seem to be somewhere you are not, so its attack rolls against you have disadvantage, and the first attack roll an ally of yours makes against it each round has advantage. The first time you use Mirage in each combat, one ally you can see within 30 feet also gains temporary hit points equal to half your proficiency bonus (rounded up)."
+          },
+          "twist": {
+            "name": "Sleight",
+            "text": "When you use Bolt, Blast or Elemental Ward you can spend 1 more chi to cover your tracks. Bolt: you are invisible until the end of your turn. Blast: the area shimmers and is heavily obscured for creatures of your choice until the start of your next turn. Ward: the attacker has disadvantage on its next attack roll."
+          },
+          "deepening": {
+            "name": "Silver Tongue",
+            "text": "Mirage can deceive two creatures at once (each makes its own saving throw). You gain proficiency in Deception and Sleight of Hand (expertise in either one you already have)."
+          },
+          "riteText": "You earn a trickster's regard by fooling it: a fox that wears other shapes, a market spirit that haggles in riddles, or a mask that has worn many faces, chosen by you and approved by the DM. What it admits to you decides your Imprint.",
+          "body": {
+            "name": "Hollow Form",
+            "text": "You are never quite where you stand. While you are in Elemental Body, Mirage costs no chi, and a creature that misses you with an attack takes thunder damage equal to your proficiency bonus (once per round)."
+          },
+          "apex": {
+            "name": "Masquerade",
+            "text": "Mirage can deceive up to three creatures, and its advantage applies to the first two attack rolls your allies make against a deceived creature each round. It gains your Imprint's Apex enhancement."
+          },
+          "imprints": [
+            {
+              "id": "mimic",
+              "name": "Mimic",
+              "theme": "Copy",
+              "trait": "The first time each round a deceived creature misses you with an attack roll, you can use your Reaction to make a Bolt attack against it; a hit deals extra damage equal to your proficiency bonus.",
+              "body": "You can mimic the voice of any creature you have heard for at least a minute, and you have advantage on Deception checks to pass as someone else.",
+              "apex": "The reaction Bolt can be made against any creature that misses you with an attack, not only a deceived one (once per round)."
+            },
+            {
+              "id": "gambit",
+              "name": "Gambit",
+              "theme": "Chance",
+              "trait": "Once per combat, when a creature you can see makes an attack roll against you or an ally, you can use your Reaction to impose disadvantage on that roll.",
+              "body": "You have advantage on saving throws against being charmed or frightened.",
+              "apex": "You can use Gambit twice per combat."
+            },
+            {
+              "id": "whisper",
+              "name": "Whisper",
+              "theme": "Secrets",
+              "trait": "A creature that fails the Mirage saving throw by 5 or more is also charmed by you until the end of its next turn.",
+              "body": "You can speak telepathically to any creature you can see within 60 feet that understands a language you know.",
+              "apex": "The charm lasts until the end of the creature's next two turns, and it treats your allies as friendly for that time."
+            },
+            {
+              "id": "veil",
+              "name": "Veil",
+              "theme": "Hide",
+              "trait": "After you use Mirage you are invisible until the start of your next turn or until you make a Bolt attack.",
+              "body": "You have advantage on Dexterity (Stealth) checks and can hide when only lightly obscured.",
+              "apex": "Your invisibility ends only at the end of the turn on which you attack, so your first Bolt each combat is made while unseen."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
