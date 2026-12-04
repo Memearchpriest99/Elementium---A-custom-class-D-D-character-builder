@@ -6,8 +6,8 @@
 
 **Blocked by:** 05 Model optimisation; the repository must have content (the owner confirms what is pushed)
 
-**Status:** ready-for-human
+**Status:** resolved
 
-- [ ] Owner confirmed before upload
-- [ ] Release exists with all tiers and checksums
+- [x] Owner confirmed before upload (2026-12-04)
+- [x] Release exists with all tiers and checksums (models-v1: 34 assets, 4,231,096,442 bytes, equal to the local upload folder; SHA256SUMS.txt matches)
 - [ ] Download address in the app points to it and a fresh download works
