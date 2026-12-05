@@ -13,8 +13,6 @@
   --node-fill: #0b1020;
   --taken-fill: #fff2c2;
   --taken-edge: #ffffff;
-  --font-ui: 'Jost', 'Segoe UI', system-ui, sans-serif;
-  --font-display: 'Cinzel', Georgia, serif;
 }
 * {
   box-sizing: border-box;
@@ -203,6 +201,7 @@ fieldset {
 }
 .note {
   color: var(--gold);
+  font-family: var(--font-hint);
   margin: 0;
 }
 .bad {
@@ -355,7 +354,7 @@ main {
   white-space: nowrap;
 }
 .hud span {
-  font: 600 1rem var(--font-display);
+  font: 600 1rem var(--font-body);
   letter-spacing: 0.15em;
   text-transform: uppercase;
 }
@@ -827,7 +826,7 @@ main {
 }
 .music .title {
   color: var(--muted);
-  font: 600 0.95rem var(--font-display);
+  font: 600 0.95rem var(--font-body);
   letter-spacing: 0.1em;
   margin-right: 6px;
   white-space: nowrap;
@@ -995,6 +994,7 @@ details.help > summary::-webkit-details-marker {
   display: none;
 }
 .help-body {
+  font-family: var(--font-hint);
   color: var(--text-secondary);
   max-width: 40rem;
   margin: 0.25em 0;

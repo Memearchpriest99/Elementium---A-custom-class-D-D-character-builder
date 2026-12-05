@@ -23,6 +23,22 @@ and the import rules in `eslint.config.js`), so skip anything those catch. Domai
   enables the next slot (`enabled` in `spiritStep` and `weaverStep`). The handler writes only that slot's index, and
   clearing a slot clears the slots after it.
 
+## Tauri (`src-tauri`)
+
+Mechanical part: `pnpm check:rust` (cargo test --lib and clippy with warnings as errors, both crates) runs in the
+pre-commit hook when Rust files are staged. The rest is judgement:
+
+- **A command validates its input at the boundary.** Every argument that comes from the webview is untrusted: check
+  length, range and shape before use, and return a `Result` with a clear message; never `unwrap` on it.
+- **Paths stay under a root.** A command that takes a path resolves it against a known root (models folder, app data)
+  and refuses anything that leaves it (`..`, absolute paths, symlinks out). Test the refusal.
+- **Names are enums.** A tier, a mode or a model name crosses the boundary as a Rust enum (serde rejects the rest), not a
+  free string that is later matched or joined into a path.
+- **Permissions are scoped.** A capability in `src-tauri/capabilities` names the narrowest plugin permission and path
+  scope that works; no blanket `fs:*` or wildcard scope. A new command is listed in exactly the capability that needs it.
+- **Network and child processes are fixed.** Download addresses and sidecar binaries come from constants or config, never
+  from a command argument.
+
 ## Tests
 
 - **Test oracles restate rules on purpose.** `staleChoices` writes each rule out from the data tables instead of calling

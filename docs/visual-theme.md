@@ -114,3 +114,14 @@ The search box and the tag chips (TOPIC_TAGS) are pinned to the upper-left of th
 ## Calling art (Ron review, ticket 20)
 
 Each Calling has an original vector background (`src/ui/builder/steps/calling/CallingArt.tsx`, no images or fonts) on the Calling step. It fills the whole tab region (`.body-frame` in `Builder.tsx`/`styles.css`: from the bottom of the ten-step bar to the issue list and Back/Next footer), behind the step body, not inside the scrolling body (ticket 14): Master is one element at its apex (rings and rays converging on a peak flame), Weaver is two elements woven together (interlocked rings, strands, a web of nodes), Spirit is a half-lit, half-dark disc with a star constellation. Colours come from `CALLING_COLOR` / `SPIRIT_GRADIENT`. The art follows the Calling shown on the page; the blurb sits on a dark scrim that fades to the art, and the slow motion stops under `prefers-reduced-motion`.
+
+## Fonts
+
+Three tokens in `src/ui/fonts.css`: `--font-display` (titles and big numbers), `--font-body` (running text, buttons, labels; also
+`--font-ui`, `--font-serif`, `--font-sans`) and `--font-hint` (hints and explanations: `.hint`, `.explain`, `.note`, `details.help`, `.help-body`).
+Private set: Modesto Condensed (one weight, personal-use licence), Alegreya (OFL), Pangea Text (Fontwerk trial). Open set for the public
+copy: Nodesto Caps Condensed (CC BY-SA 4.0), Alegreya for body and hints. `src/ui/fonts.open.css` and `src/export/printFonts.open.ts` are the
+open versions: `pnpm publish:public` copies them over `fonts.css` and `printFonts.ts`, drops `src/assets/fonts/private/`, and its guard fails on
+any modesto/pangea/fwtrial name outside `docs/`. Print: `printFonts.ts` registers TrueType copies with jsPDF (title font for the tree title,
+element names and PDF headings; Alegreya for node numbers, legend and reference text). The official sheet fields stay Helvetica.
+The Pangea trial licence allows one user for test purposes and no redistribution to third parties.

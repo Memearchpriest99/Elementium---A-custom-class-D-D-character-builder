@@ -2,8 +2,21 @@ import { defineConfig } from 'vitest/config';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 
+// `pnpm shot` asks the dev server which folder it serves, to detect another worktree's server on the same port
+const serveRoot = {
+  name: 'serve-root',
+  configureServer(server: {
+    config: { root: string };
+    middlewares: {
+      use: (path: string, fn: (req: unknown, res: { end: (s: string) => void }) => void) => void;
+    };
+  }) {
+    server.middlewares.use('/__root', (_req, res) => res.end(server.config.root));
+  },
+};
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), serveRoot],
   // Tauri's dev server expects a fixed port and must not clear the terminal
   clearScreen: false,
   server: { port: 1420, strictPort: true },

@@ -6,6 +6,6 @@
 
 **Status:** resolved (merged on branch calling-affinity-seam)
 
-- [ ] No Calling-name branch remains in those modules for Affinity answers
-- [ ] Legality and stale-choice tests and the property tests stay green
-- [ ] Character behaviour is unchanged for every saved-character fixture
+- [ ] No Calling-name branch remains in those modules for Affinity answers (not verified: box was never ticked when resolved; not re-checked)
+- [ ] Legality and stale-choice tests and the property tests stay green (not verified: box was never ticked when resolved; not re-checked)
+- [ ] Character behaviour is unchanged for every saved-character fixture (not verified: box was never ticked when resolved; not re-checked)

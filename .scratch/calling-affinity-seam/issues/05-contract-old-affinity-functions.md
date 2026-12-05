@@ -6,7 +6,7 @@
 
 **Status:** resolved (merged on branch calling-affinity-seam)
 
-- [ ] The old Affinity functions are gone and no caller remains
-- [ ] The Calling interface comment describes the Affinity members
-- [ ] The builder-and-export doc and the status doc are updated
-- [ ] pnpm check passes
+- [ ] The old Affinity functions are gone and no caller remains (not verified: box was never ticked when resolved; not re-checked)
+- [ ] The Calling interface comment describes the Affinity members (not verified: box was never ticked when resolved; not re-checked)
+- [ ] The builder-and-export doc and the status doc are updated (not verified: box was never ticked when resolved; not re-checked)
+- [ ] pnpm check passes (not verified: box was never ticked when resolved; not re-checked)

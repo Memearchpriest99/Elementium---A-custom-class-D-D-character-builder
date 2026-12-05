@@ -107,7 +107,7 @@ fn noise(p: &Params, w: usize, h: usize) -> R<Vec<f32>> {
     match &p.latents_file {
         Some(f) => {
             let bytes = std::fs::read(f).map_err(err("latents file"))?;
-            let v: Vec<f32> = bytes.chunks_exact(4).map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]])).collect();
+            let v: Vec<f32> = bytes.as_chunks::<4>().0.iter().map(|c| f32::from_le_bytes(*c)).collect();
             if v.len() != n {
                 return Err(format!("latents file has {} values, {} expected", v.len(), n));
             }

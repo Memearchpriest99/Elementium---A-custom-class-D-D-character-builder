@@ -30,7 +30,7 @@ impl DpmKarras {
         for i in 0..TRAIN {
             let b = (b0 + (b1 - b0) * (i as f32 / (TRAIN - 1) as f32)).powi(2);
             cum *= 1.0 - b;
-            base.push((((1.0 - cum) / cum) as f32).sqrt() as f64);
+            base.push(((1.0 - cum) / cum).sqrt() as f64);
         }
         let log_sigmas: Vec<f64> = base.iter().map(|s| s.ln()).collect();
         let (sigma_max, sigma_min) = (base[TRAIN - 1], base[0]);

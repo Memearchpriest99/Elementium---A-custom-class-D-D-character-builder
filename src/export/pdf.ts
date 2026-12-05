@@ -17,6 +17,7 @@ import { damageTypesFor } from '../core/character/callingAffinity';
 import { canCastSpells } from '../core/character/spellcasting';
 import { addBackstoryPages, backstoryFits, continuedNote } from './backstory';
 import { renderPrintSvg } from './printSvg';
+import { BODY_FONT, registerPrintFonts, TITLE_FONT } from './printFonts';
 import { sheetValues, toWinAnsi } from './sheetFields';
 
 /** The bolt damage line: "(choose one)" only while there is a choice to make (more than one type). */
@@ -175,6 +176,7 @@ export function layoutBlocks(
 /** US Letter PDF with the print-theme skill tree (page 1) followed by the class reference pages. */
 export async function buildReferencePdf(T: Tree, c: Character, d: GameData): Promise<Uint8Array> {
   const doc = new jsPDF({ unit: 'pt', format: 'letter', orientation: 'portrait' });
+  registerPrintFonts(doc);
   const W = doc.internal.pageSize.getWidth(),
     H = doc.internal.pageSize.getHeight();
   const svg = new DOMParser().parseFromString(
@@ -190,8 +192,8 @@ export async function buildReferencePdf(T: Tree, c: Character, d: GameData): Pro
   const blocks = referenceBlocks(c, d, T);
   const wrapped = blocks.map((block) => {
     doc
-      .setFont('helvetica', block.heading ? 'bold' : 'normal')
-      .setFontSize(block.heading ? 13 : 10);
+      .setFont(block.heading ? TITLE_FONT : BODY_FONT, 'normal')
+      .setFontSize(block.heading ? 14 : 10.5);
     return doc.splitTextToSize(toWinAnsi(block.text), W - 2 * 48) as string[];
   });
   const plan = layoutBlocks(
@@ -201,8 +203,8 @@ export async function buildReferencePdf(T: Tree, c: Character, d: GameData): Pro
   let page = 0;
   blocks.forEach((block, i) => {
     doc
-      .setFont('helvetica', block.heading ? 'bold' : 'normal')
-      .setFontSize(block.heading ? 13 : 10);
+      .setFont(block.heading ? TITLE_FONT : BODY_FONT, 'normal')
+      .setFontSize(block.heading ? 14 : 10.5);
     wrapped[i]!.forEach((part, k) => {
       const at = plan[i]![k]!;
       while (page < at.page) {

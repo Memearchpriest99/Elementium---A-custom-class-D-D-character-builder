@@ -13,7 +13,7 @@
 }
 
 .chakra-step .hint {
-  font-family: var(--font-serif);
+  font-family: var(--font-hint);
   font-style: italic;
   color: var(--muted);
   font-size: 0.9rem;

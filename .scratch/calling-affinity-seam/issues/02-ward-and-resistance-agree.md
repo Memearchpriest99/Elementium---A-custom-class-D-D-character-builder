@@ -6,10 +6,10 @@
 
 **Status:** resolved (merged on branch calling-affinity-seam)
 
-- [ ] A property test over every Calling and Affinity fails first on the current disagreement
-- [ ] Ward and Resistance both read the Calling damage-type answer and the test passes
-- [ ] Any case where the Ward turned out to be the correct side is recorded in the ticket
-- [ ] Sheet output is unchanged for characters that already agreed
+- [ ] A property test over every Calling and Affinity fails first on the current disagreement (not verified: box was never ticked when resolved; not re-checked)
+- [ ] Ward and Resistance both read the Calling damage-type answer and the test passes (not verified: box was never ticked when resolved; not re-checked)
+- [ ] Any case where the Ward turned out to be the correct side is recorded in the ticket (not verified: box was never ticked when resolved; not re-checked)
+- [ ] Sheet output is unchanged for characters that already agreed (not verified: box was never ticked when resolved; not re-checked)
 
 ## Outcome
 

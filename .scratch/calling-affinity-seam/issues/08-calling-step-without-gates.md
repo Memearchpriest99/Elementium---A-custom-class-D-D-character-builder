@@ -6,8 +6,8 @@
 
 **Status:** resolved (merged on branch calling-affinity-seam)
 
-- [ ] No level gate or hard-coded level literal remains in the step
-- [ ] Bolts per action in the step comes from the same constant the sheet uses
-- [ ] No Calling-name branch for a rule remains
-- [ ] Rendered-step tests assert behaviour and pass
-- [ ] pnpm check passes
+- [ ] No level gate or hard-coded level literal remains in the step (not verified: box was never ticked when resolved; not re-checked)
+- [ ] Bolts per action in the step comes from the same constant the sheet uses (not verified: box was never ticked when resolved; not re-checked)
+- [ ] No Calling-name branch for a rule remains (not verified: box was never ticked when resolved; not re-checked)
+- [ ] Rendered-step tests assert behaviour and pass (not verified: box was never ticked when resolved; not re-checked)
+- [ ] pnpm check passes (not verified: box was never ticked when resolved; not re-checked)

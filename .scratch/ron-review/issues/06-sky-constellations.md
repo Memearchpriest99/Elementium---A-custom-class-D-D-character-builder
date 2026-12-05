@@ -10,5 +10,5 @@
 
 - [x] Strings follow the mouse with a slow fade in/out
 - [x] Respects reduced-motion
-- [ ] Frame cost stays smooth on the dev laptop (1440x900) (NOT measured by the implementer; check in the final visual pass)
+- [ ] Frame cost stays smooth on the dev laptop (1440x900) (NOT measured by the implementer; check in the final visual pass) (not verified: not measured)
 - [x] Test for the 1-hop neighbour selection

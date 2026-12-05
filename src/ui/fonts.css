@@ -1,0 +1,22 @@
+/* OPEN font set for the public copy (Nodesto Caps Condensed: CC BY-SA 4.0, Solbera's D&D fonts; Alegreya: SIL OFL).
+   publish-public copies this over fonts.css. */
+@import '@fontsource/alegreya/latin-400.css';
+@import '@fontsource/alegreya/latin-500.css';
+@import '@fontsource/alegreya/latin-700.css';
+@import '@fontsource/alegreya/latin-400-italic.css';
+
+@font-face {
+  font-family: 'Nodesto Caps Condensed';
+  src: url('../assets/fonts/open/NodestoCapsCondensed-Bold.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --font-display: 'Nodesto Caps Condensed', 'Alegreya', Georgia, serif; /* titles */
+  --font-body: 'Alegreya', Georgia, serif;
+  --font-hint: 'Alegreya', Georgia, serif;
+  --font-ui: var(--font-body);
+  --font-serif: var(--font-body);
+  --font-sans: var(--font-body);
+}

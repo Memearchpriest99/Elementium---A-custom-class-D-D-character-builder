@@ -65,7 +65,7 @@
 }
 
 .bg-card-name {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -100,7 +100,7 @@
 
 .bg-detail-head h3 {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
 }
 
 .bg-detail-empty {

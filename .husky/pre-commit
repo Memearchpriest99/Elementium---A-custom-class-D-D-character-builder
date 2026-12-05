@@ -1,2 +1,6 @@
 pnpm exec lint-staged
 pnpm check
+# Rust gate only when Rust sources or manifests are staged (cargo is slow).
+if git diff --cached --name-only | grep -Eq '\.rs$|(^|/)Cargo\.(toml|lock)$'; then
+  pnpm check:rust
+fi

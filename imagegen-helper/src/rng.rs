@@ -40,7 +40,7 @@ impl Mt19937 {
 
 /// `n` standard normal floats (n must be a multiple of 16, true for any latent of a size that is a multiple of 64).
 pub fn randn(seed: u64, n: usize) -> Vec<f32> {
-    assert!(n % 16 == 0, "noise length must be a multiple of 16");
+    assert!(n.is_multiple_of(16), "noise length must be a multiple of 16");
     let mut mt = Mt19937::new(seed as u32);
     let mut data: Vec<f32> = (0..n).map(|_| (mt.next_u32() & ((1 << 24) - 1)) as f32 * (1.0 / (1u32 << 24) as f32)).collect();
     for i in (0..n).step_by(16) {

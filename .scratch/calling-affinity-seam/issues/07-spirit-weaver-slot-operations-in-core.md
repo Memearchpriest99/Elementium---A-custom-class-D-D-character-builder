@@ -6,8 +6,8 @@
 
 **Status:** resolved (merged on branch calling-affinity-seam)
 
-- [ ] One pure operation per Spirit pick and Weaver Deepening slot, tested through the legality step
-- [ ] Clearing a slot clears the later slots
-- [ ] Handlers in the step set nothing beyond calling the operations
-- [ ] Existing picker tests stay green
-- [ ] Tests need no React rendering
+- [ ] One pure operation per Spirit pick and Weaver Deepening slot, tested through the legality step (not verified: box was never ticked when resolved; not re-checked)
+- [ ] Clearing a slot clears the later slots (not verified: box was never ticked when resolved; not re-checked)
+- [ ] Handlers in the step set nothing beyond calling the operations (not verified: box was never ticked when resolved; not re-checked)
+- [ ] Existing picker tests stay green (not verified: box was never ticked when resolved; not re-checked)
+- [ ] Tests need no React rendering (not verified: box was never ticked when resolved; not re-checked)

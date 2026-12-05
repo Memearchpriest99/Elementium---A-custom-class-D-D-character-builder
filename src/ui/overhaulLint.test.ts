@@ -141,7 +141,10 @@ describe('stylesheets', () => {
       for (const m of read(f).matchAll(/import\s+(?:[^'"]*\sfrom\s+)?['"]([^'"]+\.css)['"]/g)) {
         if (m[1]!.startsWith('.')) imported.add(resolve(dirname(f), m[1]!));
       }
-    const sheets = ALL.filter((p) => p.endsWith('.css') && rel(p).startsWith('ui/'));
+    // fonts.open.css is the public copy's font set: publish-public swaps it over fonts.css, so nothing imports it
+    const sheets = ALL.filter(
+      (p) => p.endsWith('.css') && rel(p).startsWith('ui/') && !p.endsWith('.open.css'),
+    );
     expect(sheets.length).toBeGreaterThan(10);
     expect(sheets.filter((p) => !imported.has(p)).map(rel)).toEqual([]);
   });

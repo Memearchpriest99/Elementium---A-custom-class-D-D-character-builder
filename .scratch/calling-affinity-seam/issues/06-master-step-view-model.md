@@ -6,7 +6,7 @@
 
 **Status:** resolved (merged on branch calling-affinity-seam)
 
-- [ ] The Master view-model exposes whether the Rite shows, its label and the Imprint options
-- [ ] The step has no Rite level or sub-element comparison for the Master
-- [ ] Rendered-step tests assert what is shown below and at the Rite level
-- [ ] A Master with an unchanged sub-element keeps its Rite and Imprint through other edits
+- [ ] The Master view-model exposes whether the Rite shows, its label and the Imprint options (not verified: box was never ticked when resolved; not re-checked)
+- [ ] The step has no Rite level or sub-element comparison for the Master (not verified: box was never ticked when resolved; not re-checked)
+- [ ] Rendered-step tests assert what is shown below and at the Rite level (not verified: box was never ticked when resolved; not re-checked)
+- [ ] A Master with an unchanged sub-element keeps its Rite and Imprint through other edits (not verified: box was never ticked when resolved; not re-checked)

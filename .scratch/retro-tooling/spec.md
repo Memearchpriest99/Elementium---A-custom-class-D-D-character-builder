@@ -1,0 +1,12 @@
+# Retro tooling: environment improvements from the 2026-12-04 retro
+
+Binding spec (owner: "implement all 8 points and verify them"). Goal: fewer repeated mistakes by agents. Every item must be verified by actually running it.
+
+1. scripts/publish-public.mjs: the clean public-repo copy (public repo https://github.com/Memearchpriest99/Elementium---A-custom-class-D-D-character-builder, branch main, local repo has no remote). Excludes bgm/, src/data/5e/, src/assets/dnd5e-character-sheet.pdf, assets/ (third-party; see the memory note public-repo-no-third-party); fails if a banned path, a .onnx/.safetensors/.dll file or the owner's email domain appears in the output; keeps the public README; commits on top of the public history under the GitHub noreply identity, pushes only when asked (--push).
+2. pnpm shot --serve: starts Vite from the current worktree on a free port, screenshots, stops it. Without --serve, fail with a clear message if the server on 1420 does not belong to this worktree (agents saw stale or blank pages from another worktree's server).
+3. docs/agents/e2e-tauri.md and scripts/cdp.mjs: drive the built Tauri exe over WebView2 remote debugging (CDP) with Node, plus Windows UI Automation for native Yes/No and Save dialogs; scroll, click, type, screenshot. Record the recipe that worked in the Ron review 3 end-to-end runs (WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port, scratch user-data folder, autosave seeded in localStorage).
+4. scripts/merge-ticket.mjs <branch>: merges a ticket branch into the current integration branch with --no-ff and runs pnpm check; aborts the merge when the check fails. docs/agents/implementers.md says to merge only through it (agents saw duplicate-import breakage twice after clean merges).
+5. pnpm check:rust (cargo test --lib and clippy for src-tauri and imagegen-helper), run by the pre-commit hook when Rust files are staged; a Tauri section in CODING_STANDARDS.md (commands validate input at the boundary, paths stay under a root, names are enums, permissions are scoped).
+6. scripts/check-tickets.mjs in pnpm check: a ticket file with Status resolved and an unticked box must say "not verified" on that box; fix the existing tickets that violate it.
+7. CLAUDE.md: one line that src/data/5e/*.json are single-line megabyte files: never print or grep them whole.
+8. docs/agents/implementers.md holds the implementer prompt template (setup, tdd, verify, finish, report) so it need not be rebuilt each run.

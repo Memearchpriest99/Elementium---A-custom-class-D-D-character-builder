@@ -6,7 +6,7 @@
 
 **Status:** resolved (merged on branch calling-affinity-seam)
 
-- [ ] Master, Weaver and Spirit each answer all five Affinity questions via the implementation lookup
-- [ ] Per-Calling tests assert the answers, including the Weaver non-opposite rule and the Spirit fixed Light and Dark
-- [ ] The old Affinity functions delegate and all existing tests still pass
-- [ ] No caller changes in this ticket
+- [ ] Master, Weaver and Spirit each answer all five Affinity questions via the implementation lookup (not verified: box was never ticked when resolved; not re-checked)
+- [ ] Per-Calling tests assert the answers, including the Weaver non-opposite rule and the Spirit fixed Light and Dark (not verified: box was never ticked when resolved; not re-checked)
+- [ ] The old Affinity functions delegate and all existing tests still pass (not verified: box was never ticked when resolved; not re-checked)
+- [ ] No caller changes in this ticket (not verified: box was never ticked when resolved; not re-checked)

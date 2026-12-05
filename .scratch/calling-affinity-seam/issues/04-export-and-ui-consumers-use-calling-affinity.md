@@ -6,8 +6,8 @@
 
 **Status:** resolved (merged on branch calling-affinity-seam)
 
-- [ ] One affinity line is shared by the review sheet, PDF and play header
-- [ ] One damage-type list feeds every renderer
-- [ ] The capitalisation helpers are one function
-- [ ] PDF and sheet field tests show identical output
-- [ ] The sim is untouched
+- [ ] One affinity line is shared by the review sheet, PDF and play header (not verified: box was never ticked when resolved; not re-checked)
+- [ ] One damage-type list feeds every renderer (not verified: box was never ticked when resolved; not re-checked)
+- [ ] The capitalisation helpers are one function (not verified: box was never ticked when resolved; not re-checked)
+- [ ] PDF and sheet field tests show identical output (not verified: box was never ticked when resolved; not re-checked)
+- [ ] The sim is untouched (not verified: box was never ticked when resolved; not re-checked)

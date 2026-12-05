@@ -26,6 +26,7 @@ Fonts, the app must not).
 
 This file is kept short. Detail lives in `docs/` (plain links, not `@imports`, so nothing is loaded until you read it).
 Path-scoped rules in `.claude/rules/` load automatically when you touch `src/core`, `src/sim` or `src/data`.
+The `src/data/5e/*.json` snapshot files are single-line files of 0.06-0.7 MB each (`wc -c`): never `cat`, print or grep them whole (use `jq`, `node` or `grep -o` with a short pattern).
 New findings go in the matching `docs/` file (not here); update `docs/status.md` when an item there is done.
 
 | File | Read when |
@@ -81,12 +82,15 @@ Scripts are in `package.json`. What they do not say:
 
 ```
 pnpm check                                    # typecheck, lint, format:check, non-sim tests, gen:weaver --check (the pre-commit hook runs it)
+pnpm check:rust                               # cargo test --lib + clippy (-D warnings) for src-tauri and imagegen-helper; the pre-commit hook runs it only when .rs/Cargo files are staged
 pnpm dev                                      # Vite only, port 1420: no Tauri APIs, so file dialogs fail
 pnpm sim:elementium / sim:baseline / sim:legacy   # rewrite docs/reports/ (and sim:baseline also src/data/baseline.json), WRITE_REPORTS=1
 node scripts/render-docx.ts [outDir]          # render the class docx to PDF/PNG with LibreOffice (SOFFICE env var or %TEMP%\lo-extract)
 pnpm tauri build --no-bundle                  # src-tauri/target/release/elementium.exe (what Elementium.exe launches)
 pnpm tauri build                              # NSIS installer with bgm/ (src-tauri/target/release/bundle/nsis, ~132 MiB)
 ```
+
+`pnpm publish:public` (`scripts/publish-public.mjs`) builds the clean copy for the public GitHub repo (no `bgm/`, `src/data/5e/`, the official sheet PDF or `assets/`; guard fails on banned paths, weights, the owner's email domain). Dry run by default; `--push` commits as the GitHub noreply identity and pushes. Never push local history to the public repo.
 
 Close the running app before rebuilding (Windows locks the exe). `pnpm test` only asserts: it never writes `docs/reports/`.
 Text files are LF everywhere (`.gitattributes`; only `launcher/build.cmd` is CRLF).

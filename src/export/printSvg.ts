@@ -2,6 +2,7 @@ import { BAND_EDGES, EL_NAME, ELEMENTS } from '../core/config';
 import { markerR, nodeNumbers, type Tree, type TreeNode } from '../core/buildTree';
 import type { Character } from '../core/character/character';
 import { implementationFor } from '../core/character/calling';
+import { BODY_FONT, TITLE_FONT } from './printFonts';
 
 const INK = '#111',
   FAINT = '#c8c8c8',
@@ -78,7 +79,7 @@ export function renderPrintSvg(T: Tree, c: Character): string {
   ELEMENTS.forEach((el, k) => {
     const a = ((-90 + 45 * k) * Math.PI) / 180;
     parts.push(
-      `<text x="${f(Math.cos(a) * 395)}" y="${f(Math.sin(a) * 395)}" text-anchor="middle" dominant-baseline="central" font-family="Helvetica" font-size="14" font-weight="bold" letter-spacing="3" fill="${MID}">${EL_NAME[el].toUpperCase()}</text>`,
+      `<text x="${f(Math.cos(a) * 395)}" y="${f(Math.sin(a) * 395)}" text-anchor="middle" dominant-baseline="central" font-family="${TITLE_FONT}" font-size="15" letter-spacing="3" fill="${MID}">${EL_NAME[el].toUpperCase()}</text>`,
     );
   });
   // node numbers go beneath the connections, in the emptiest direction around each one
@@ -87,7 +88,7 @@ export function renderPrintSvg(T: Tree, c: Character): string {
     if (n.kind === 'start') continue;
     const p = labelSpot(T, n, markerR(n) + 6);
     parts.push(
-      `<text x="${f(p.x)}" y="${f(p.y)}" text-anchor="middle" dominant-baseline="central" font-family="Helvetica" font-size="6" fill="${MID}">${num.get(n.id)}</text>`,
+      `<text x="${f(p.x)}" y="${f(p.y)}" text-anchor="middle" dominant-baseline="central" font-family="${BODY_FONT}" font-size="6.5" fill="${MID}">${num.get(n.id)}</text>`,
     );
   }
   for (const e of T.edges) {
@@ -129,13 +130,13 @@ export function renderPrintSvg(T: Tree, c: Character): string {
   ]
     .map(
       ([label, shape], i) =>
-        `<g transform="translate(${-400 + i * 135 + 14},432)">${shape}<text x="20" y="4" font-family="Helvetica" font-size="10" fill="${INK}">${label}</text></g>`,
+        `<g transform="translate(${-400 + i * 135 + 14},432)">${shape}<text x="20" y="4" font-family="${BODY_FONT}" font-size="10.5" fill="${INK}">${label}</text></g>`,
     )
     .join('');
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-450 -470 900 940" width="900" height="940">
 <rect x="-450" y="-470" width="900" height="940" fill="#fff"/>
-<text x="0" y="-442" text-anchor="middle" font-family="Helvetica" font-size="20" font-weight="bold" fill="${INK}">${esc(title)}</text>
+<text x="0" y="-442" text-anchor="middle" font-family="${TITLE_FONT}" font-size="22" fill="${INK}">${esc(title)}</text>
 ${parts.join('\n')}
 ${legend}
 </svg>`;

@@ -1,19 +1,16 @@
-/* Typography foundation: serif (a system font) for small and body text, the bundled sans for titles. */
-:root {
-  --font-serif: Georgia, Cambria, 'Palatino Linotype', 'Book Antiqua', serif;
-  --font-sans: var(--font-ui); /* the bundled Jost, see styles.css */
-}
+/* Typography foundation: --font-display (Modesto) for titles, --font-body (Alegreya) for everything else,
+   --font-hint for hints and explanations. Tokens live in fonts.css. */
 
 /* Titles, subtitles and large objects */
 .t-title {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 1.4rem;
   line-height: 1.25;
   letter-spacing: 0.02em;
 }
 .t-subtitle {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-weight: 500;
   font-size: 1.05rem;
   line-height: 1.3;
@@ -35,12 +32,14 @@
 /* Builder: body copy in serif, headings in sans. Selectors exist in Builder/Section/steps markup. */
 .builder .body p,
 .builder .body li,
-.builder .body small,
+.builder .body small {
+  font-family: var(--font-body);
+}
 .explain {
-  font-family: var(--font-serif);
+  font-family: var(--font-hint);
 }
 .builder h1,
 .builder h2,
 .builder h3 {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
 }

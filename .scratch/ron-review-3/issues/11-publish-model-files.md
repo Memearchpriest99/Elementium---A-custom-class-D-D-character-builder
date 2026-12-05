@@ -10,4 +10,4 @@
 
 - [x] Owner confirmed before upload (2026-12-04)
 - [x] Release exists with all tiers and checksums (models-v1: 34 assets, 4,231,096,442 bytes, equal to the local upload folder; SHA256SUMS.txt matches)
-- [ ] Download address in the app points to it and a fresh download works
+- [x] Download address in the app points to it and a fresh download works (verified in the built app: 1944 MB fp16 downloaded, 11 checksums matched, portrait generated)
